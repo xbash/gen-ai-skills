@@ -1,6 +1,7 @@
 ---
 name: consolidar-sesion-proyecto
 description: "Consolida el estado operativo de una sesión de trabajo en docs/CONTEXT.md, docs/DECISIONS.md y docs/HANDOFF.md para permitir continuidad posterior sin depender de la conversación previa. Usar antes de interrumpir, reiniciar, transferir o cerrar una sesión de trabajo."
+model: sonnet
 ---
 
 # Consolidar sesión de proyecto
@@ -77,12 +78,10 @@ Los artefactos se crean si faltan y se actualizan si existen. No se crean otros 
 ## Procedimiento
 
 1. **Ubicar el proyecto.** Determinar la raíz, leer las instrucciones vigentes del proyecto (por ejemplo `AGENTS.md` y los archivos de instrucciones propios de cada herramienta) y los tres artefactos actuales, si existen.
-2. **Reunir evidencia.** Revisar el estado real: archivos creados o modificados durante la sesión, resultados de pruebas o ejecuciones, estado de Git si existe. Ejecutar sólo lo necesario y sin efectos secundarios; si se corren pruebas, informar el resultado exacto.
-3. **Clasificar lo ocurrido** en: decisión aprobada, propuesta sin aprobar, cambio realizado, resultado verificado, hecho observado y afirmación no verificada. Sólo lo que afecta el trabajo futuro pasa a los artefactos.
-4. **Actualizar los tres artefactos** con las reglas de la sección siguiente.
-5. **Revisar coherencia.** Comprobar que cifras, nombres de archivos y referencias cruzadas coinciden entre los tres artefactos y con la evidencia; corregir las discrepancias o dejarlas declaradas como pendientes.
-6. **Detectar otros rectores afectados.** Si la sesión cambió algo que describe otro archivo rector (resultados de evaluación, fuentes de datos, modelo, riesgos, versión, estado en `README.md`, reglas de `AGENTS.md`), no editarlo: anotarlo para la sección «Salida» y recomendar ejecutar `alinear-rectores-proyecto` antes de consolidar, para que el estado registrado sea coherente con esos rectores.
-7. **Informar** con el formato de la sección «Salida».
+2. **Reunir y clasificar evidencia.** Usar `git log` y `git diff --stat` desde el commit de corte del handoff, y lo ya visto en la sesión; no releer archivos ya leídos ni correr pruebas si no hubo cambios de código. Clasificar en: decisión aprobada, propuesta sin aprobar, cambio realizado, resultado verificado y afirmación no verificada. Sólo lo que afecta el trabajo futuro pasa a los artefactos.
+3. **Actualizar los tres artefactos** con las reglas de la sección siguiente, editando solo las secciones afectadas y comprobando que cifras y referencias coincidan entre ellos.
+4. **Rectores afectados.** Si en la sesión ya se ejecutó `alinear-rectores-proyecto`, omitir este paso. Si no, anotar en «Salida» los rectores que la sesión pudo dejar desactualizados, sin buscarlos exhaustivamente.
+5. **Informar** con el formato de la sección «Salida».
 
 ## Reglas de edición
 
@@ -110,11 +109,9 @@ Los artefactos se crean si faltan y se actualizan si existen. No se crean otros 
 Responder, en español y de forma breve, con:
 
 1. Archivos actualizados y un resumen de qué cambió en cada uno.
-2. Verificaciones realizadas y su resultado (pruebas, lectura de archivos); lo que no se pudo verificar.
+2. Verificaciones realizadas y su resultado (pruebas, lectura de archivos); lo que no se pudo verificar y las discrepancias encontradas.
 3. Estado resultante en una línea y la próxima acción recomendada.
-4. Pendientes de decisión de quien dirige el proyecto.
-5. Discrepancias o límites encontrados al consolidar.
-6. Rectores posiblemente desactualizados: archivo, qué cambió en la sesión y qué habría que revisar, y la recomendación de ejecutar `alinear-rectores-proyecto` para que quien dirige el proyecto autorice su actualización. Omitir si no hay ninguno.
+4. Pendientes de decisión de quien dirige el proyecto y, si los hay, rectores posiblemente desactualizados con la recomendación de ejecutar `alinear-rectores-proyecto`.
 
 ## Criterio de finalización
 
