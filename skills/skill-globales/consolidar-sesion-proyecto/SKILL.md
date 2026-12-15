@@ -1,10 +1,20 @@
 ---
 name: consolidar-sesion-proyecto
-description: "Consolida el estado operativo de una sesión de trabajo en docs/CONTEXT.md, docs/DECISIONS.md y docs/HANDOFF.md para permitir continuidad posterior sin depender de la conversación previa. Usar antes de interrumpir, reiniciar, transferir o cerrar una sesión de trabajo."
+description: "Consolida el estado operativo de una sesión de trabajo en docs/CONTEXT.md, docs/DECISIONS.md y docs/HANDOFF.md para permitir continuidad posterior sin depender de la conversación previa. Usar para el cierre o transferencia de una sesión, o cuando se solicite registrar una decisión aprobada durante la sesión."
 model: sonnet
 ---
 
 # Consolidar sesión de proyecto
+
+## Selección de modalidad
+
+**PUNTUAL**. Cuando se pida registrar una decisión durante la sesión, leer las instrucciones locales y el registro de decisiones vigente. Confirmar que la aprobación, su alcance y su autoría están respaldados por evidencia. Si son ambiguos, presentar el texto candidato y pedir la aclaración indispensable antes de escribir.
+
+1. Comprobar si la decisión ya está registrada. Si coincide, devolver su identificador. Si reemplaza una decisión, conservar la anterior y enlazarlas según la convención local.
+2. Actualizar exclusivamente el registro de decisiones (`docs/DECISIONS.md` por defecto). Conservar formato e identificadores, motivo, alcance, fecha y referencia a la aprobación. Crear solo ese registro si corresponde.
+3. Verificar la entrada y comunicar ruta, identificador y resultado. El corte de continuidad permanece en su fecha previa. Aquí termina PUNTUAL.
+
+**COMPLETA**. Aplicar el procedimiento siguiente cuando se solicite consolidar la sesión, pausarla para transferencia o preparar su cierre. Una entrevista o una propuesta aislada no activa la escritura.
 
 ## Objetivo
 
@@ -37,7 +47,7 @@ El resultado debe ser el mismo independientemente de cuánto tiempo transcurra a
 
 ## Artefactos obligatorios
 
-Toda ejecución debe crear o actualizar exclusivamente los siguientes artefactos de continuidad:
+La modalidad COMPLETA debe crear o actualizar exclusivamente los siguientes artefactos de continuidad:
 
 ```text
 docs/
@@ -61,7 +71,7 @@ Los artefactos se crean si faltan y se actualizan si existen. No se crean otros 
 ### `docs/DECISIONS.md` — qué quedó decidido
 
 - Una entrada por decisión, con identificador estable y correlativo (sin reutilizar ni renumerar), estado (por ejemplo, aprobada, propuesta, reemplazada), fecha, quién la aprobó, motivo y alcance.
-- Sólo se registran decisiones **aprobadas por quien corresponde**. Una propuesta o una suposición se anota como tal, o no se anota; nunca como decisión vigente.
+- Sólo se registran decisiones **aprobadas por quien corresponde**. Mantener las propuestas pendientes de aprobación separadas de las decisiones vigentes.
 - Una decisión que reemplaza a otra la referencia y marca a la anterior como reemplazada, sin borrarla.
 - No se registran detalles de implementación que el código o los documentos ya reflejan.
 
@@ -71,7 +81,7 @@ Los artefactos se crean si faltan y se actualizan si existen. No se crean otros 
 - Estado verificable al cierre: último hito alcanzado y la evidencia que lo sustenta.
 - Ruta de lectura mínima para retomar (qué documentos leer y en qué orden).
 - Próxima acción: una lista corta, priorizada y ejecutable, con dependencias y criterio de cierre cuando existan.
-- Riesgos, bloqueos y discrepancias abiertas; qué falta verificar. Si el proyecto tiene `docs/RISKS.md`, los riesgos se remiten a ese archivo en lugar de repetirlos aquí.
+- Riesgos, bloqueos y discrepancias abiertas; qué falta verificar. Enlazar el registro de riesgos vigente (`RISK.md`, `RISKS.md` o equivalente local). Si coexisten, comprobar alcance y autoridad. Si persiste la ambigüedad, citar ambas rutas como pendiente.
 - Pendientes de decisión de quien dirige el proyecto, separados de las tareas de ejecución.
 - Debe poder leerse sola: quien retoma no necesita la conversación anterior.
 
