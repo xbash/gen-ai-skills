@@ -1,7 +1,7 @@
 # CONTEXT — Estado actual del repositorio
 
-Fecha de corte: 2026-12-15 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. `origin/main` está en `48471a9` (comprobado con `git fetch` el 2026-12-15). La rama local `alinea-rectores-20261215` tiene dos commits más, `22283d7` y `b516182`, sin subir (`git log origin/main..HEAD`; `origin/main` no se volvió a consultar con `git fetch`). El árbol de trabajo tiene cambios sin commit (ver «Estado del árbol de trabajo»).
+Fecha de corte: 2026-12-16 (America/Santiago)
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`, igual a `origin/main` en `121fabc` (comprobado con `git fetch` el 2026-12-16). El PR #2 se fusionó por rebase el 2026-12-16: `22283d7`, `b516182`, `87656e5` y `65ffaaa` pasaron a `ca98fdc`, `672500f`, `91cf0a2` y `121fabc`. La rama `alinea-rectores-20261215` se borró en local y en GitHub.
 
 ## Proyecto activo
 
@@ -10,7 +10,7 @@ Biblioteca modular de instrucciones para asistentes de IA, con dominios bajo `sk
 ## Estado técnico
 
 - Hay 15 skills globales en `skills/skill-globales/`, listadas en su `README.md` (SG-15): `alinear-rectores-proyecto`, `auditar-contratos-proyecto`, `auditoria-software`, `consolidar-sesion-proyecto`, `descubrir-definir-proyecto`, `extraer-base-proyecto`, `find-skills`, `grill-me`, `ingenieria-software`, `planificar-cambios`, `playwright`, `ponytail`, `precheck-publica-repo`, `retomar-sesion-proyecto` y `reverse-engineer-anything`.
-- El repositorio no versiona copias de las skills (SG-13): `.agents/`, `.claude/` y `.gemini/` se eliminaron en `22283d7`. `sincronizar_skills_en_proyecto.ps1` copia la fuente al perfil de usuario o a otros proyectos.
+- El repositorio no versiona copias de las skills (SG-13): `.agents/`, `.claude/` y `.gemini/` se eliminaron en `ca98fdc`. `sincronizar_skills_en_proyecto.ps1` copia la fuente al perfil de usuario o a otros proyectos.
 - `docs/plans/PLAN_actualizacion_skills.md` se ejecutó completo (P01–P13, SG-16) y está en `main` (PR #1, fusionado por rebase el 2026-12-15; commits `061e5b9` y `48471a9`). Sus resultados:
   - frontmatter (`name`, `description`) en los 8 skills de `geoespacial`;
   - eliminada la copia duplicada `skills/ingenieria-software/auditar-contratos-proyecto/`;
@@ -21,9 +21,9 @@ Biblioteca modular de instrucciones para asistentes de IA, con dominios bajo `sk
   - formato de salida en los 6 skills de `emprendimiento/`;
   - `find-skills` reducido a flujo y caso sin resultados.
 - La verificación global P13 del plan fue estática y cubrió los dominios que el plan editó (`geoespacial`, `emprendimiento` y `skill-globales`): todos sus `SKILL.md` tienen frontmatter, no queda `request_user_input`, `CODEX_HOME` ni `AskUserQuestion` en ningún `SKILL.md` de `skill-globales`, se cumplen los límites de líneas y no hay enlaces rotos a `references/` ni a `assets/`. No hay validación funcional de las skills.
-- Rectores alineados con `alinear-rectores-proyecto`: para `b516182`, `CHANGELOG.md` y `grill-me/README.md` (licencia solo en `LICENSE`, activación por `description` y procedencia sin historia git). Antes, en `22283d7`: `CHANGELOG.md` (entradas del plan y sección Removed), `README.md`, `AGENTS.md` (sin copias versionadas), `skills/skill-globales/README.md` (15 skills) y `skills/skill-globales/grill-me/README.md` (instalación por el script).
-- Auditoría de skills del 2026-12-15 en `docs/auditoria/auditoria_skills_20261215.md` y `.html` (sin seguimiento en Git): ranking de 30 skills, hallazgos transversales y plan de mejora en su sección 4. Su puntaje corresponde al estado previo a `b516182`.
-- `docs/plans/PLAN_mejoras_auditoria_skills.md` se ejecutó (P01–P05 y P07–P13, SG-17) en el commit `b516182`. Sus resultados:
+- Rectores alineados con `alinear-rectores-proyecto`: para `672500f`, `CHANGELOG.md` y `grill-me/README.md` (licencia solo en `LICENSE`, activación por `description` y procedencia sin historia git). Antes, en `ca98fdc`: `CHANGELOG.md` (entradas del plan y sección Removed), `README.md`, `AGENTS.md` (sin copias versionadas), `skills/skill-globales/README.md` (15 skills) y `skills/skill-globales/grill-me/README.md` (instalación por el script).
+- Auditoría de skills del 2026-12-15 en `docs/auditoria/auditoria_skills_20261215.md` y `.html` (versionada en `121fabc`, SG-18): ranking de 30 skills, hallazgos transversales y plan de mejora en su sección 4. Su puntaje corresponde al estado previo a `672500f`.
+- `docs/plans/PLAN_mejoras_auditoria_skills.md` se ejecutó (P01–P05 y P07–P13, SG-17) en el commit `672500f`. Sus resultados:
   - `grill-me/SKILL.md` reescrito en inglés (69 líneas), sin licencia incrustada y sujeto a las reglas de autorización del proyecto; los campos de la herramienta de preguntas están en `references/codex.md`;
   - disparos precisados en `ingenieria-software`, `descubrir-definir-proyecto` y `retomar-sesion-proyecto`;
   - sin `model: sonnet` en `consolidar-sesion-proyecto` y sin la convención «in this repo» en `playwright`;
@@ -32,10 +32,10 @@ Biblioteca modular de instrucciones para asistentes de IA, con dominios bajo `sk
   - `playwright` y `extraer-base-proyecto` con sección de salida; `catalogos-stac` usa `items()`.
 - La verificación P13 de ese plan dio `TOTAL OK (24 archivos)` y `git diff --check` limpio. Es estática; no hay validación funcional de las skills.
 - Siguen 9 archivos `agents/openai.yaml` en `skills/skill-globales/` (P06 no autorizado).
-- Dominio `skills/academia/` reorganizado por tareas (SG-12): `notebooks/`, `tesis-mti/` y `evaluacion-cruzada-tesis/`. Está commiteado en `22283d7`. El validador oficial de skills no se pudo ejecutar y no hay ensayo con una tesis real (`docs/migraciones/academia/PLAN.md`).
-- Regla `skills/ingenieria-software/estructura_proyecto_reglas.md` (SG-11), commiteada en `22283d7`.
-- `VERSION` (sin seguimiento en Git) contiene `v0.10.1`. `CHANGELOG.md` mantiene los cambios bajo `[Unreleased]`.
-- Perfil de usuario sincronizado el 2026-12-15 con `sincronizar_skills_en_proyecto.ps1 -Force` en `~/.claude/skills` y `~/.agents/skills`: una segunda ejecución dio «igual» en las 30 copias (15 por destino). Incluye los cambios de origen no verificado del árbol de trabajo (ver abajo). `~/.gemini/skills` no se sincronizó.
+- Dominio `skills/academia/` reorganizado por tareas (SG-12): `notebooks/`, `tesis-mti/` y `evaluacion-cruzada-tesis/`. Está commiteado en `ca98fdc`. El validador oficial de skills no se pudo ejecutar y no hay ensayo con una tesis real (`docs/migraciones/academia/PLAN.md`).
+- Regla `skills/ingenieria-software/estructura_proyecto_reglas.md` (SG-11), commiteada en `ca98fdc`.
+- `VERSION` (versionado en `121fabc`) contiene `v0.10.1`. `CHANGELOG.md` mantiene los cambios bajo `[Unreleased]`.
+- Perfil de usuario sincronizado el 2026-12-15 con `sincronizar_skills_en_proyecto.ps1 -Force` en `~/.claude/skills` y `~/.agents/skills`: una segunda ejecución dio «igual» en las 30 copias (15 por destino). Incluye los cambios previos de `alinear-rectores-proyecto`, `auditar-contratos-proyecto`, `ingenieria-software` y el script, commiteados en `121fabc` (SG-18). `~/.gemini/skills` no se sincronizó.
 
 ## Evidencia operativa vigente
 
@@ -57,9 +57,8 @@ Biblioteca modular de instrucciones para asistentes de IA, con dominios bajo `sk
 
 ## Estado del árbol de trabajo
 
-Sin commit (`git status`, 2026-12-15):
+`git status` (2026-12-16), además de esta consolidación:
 
-- **Modificados:** `docs/CONTEXT.md`, `docs/DECISIONS.md`, `docs/HANDOFF.md` (esta consolidación); `skills/skill-globales/alinear-rectores-proyecto/SKILL.md`, `auditar-contratos-proyecto/SKILL.md` y su `references/matriz_contratos.md`, `ingenieria-software/SKILL.md` (paso 5 de su procedimiento) y `sincronizar_skills_en_proyecto.ps1` (90 inserciones y 32 eliminaciones). El origen de esos cinco cambios es anterior a esta sesión y no está verificado.
-- **Borrados en disco, sin causa conocida:** `CONTRIBUTING.md`, `SECURITY.md` y todo `examples/` (incluido `examples/playwright/`). No los borró ninguna acción de esta sesión; `README.md` y `AGENTS.md` siguen citando `CONTRIBUTING.md` y `SECURITY.md`. Se recuperan con `git restore`.
-- **Sin seguimiento:** `VERSION`, `docs/auditoria/`, `docs/migraciones/`, `prompts/auditoria/` y `prompts/dominios/`.
-- **En disco con CRLF**, aunque en el índice están en LF: los archivos de `playwright` (`LICENSE.txt`, `NOTICE.txt`, `agents/openai.yaml`, el `.svg` y el `.sh`), `grill-me/LICENSE` y `ponytail/SKILL.md`.
+- **Sin seguimiento:** `prompts/dominios/academia/tesis-mti/historicos/auditoria_skill_mrti_resultado.md`, excluido a propósito porque contiene rutas locales (SG-18).
+- **Eliminados del repositorio** por decisión del usuario (SG-18): `CONTRIBUTING.md`, `SECURITY.md` y `examples/`. Las menciones a `SECURITY.md` o `CONTRIBUTING.md` que quedan en otras skills se refieren al proyecto revisado, no a este repositorio.
+- **En disco con CRLF**, aunque en el índice están en LF (`git ls-files --eol`, 38 archivos): entre otros `LICENSE`, `VERSION`, los dos de `prompts/auditoria/`, varios de `prompts/archivados/` y `prompts/mis-prompts/`, los de `playwright` (`LICENSE.txt`, `NOTICE.txt`, `agents/openai.yaml`, el `.svg` y el `.sh`), `grill-me/LICENSE` y `ponytail/SKILL.md`.
