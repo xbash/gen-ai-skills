@@ -1,6 +1,6 @@
 # DECISIONS — Decisiones vigentes
 
-Fecha de corte: 2026-10-23 (America/Santiago)
+Fecha de corte: 2026-12-15 (America/Santiago)
 
 ## Integración de skills globales (IS-GLOBAL-20261011)
 
@@ -15,7 +15,7 @@ Fecha de corte: 2026-10-23 (America/Santiago)
 | ID | Estado | Fecha | Decisión | Motivo |
 |---|---|---|---|---|
 | SG-01 | aprobada | 2026-10-22 | `skills/skill-globales/` es la fuente única de las skills globales; las copias en el perfil de usuario y en cada proyecto son derivadas y se generan con `sincronizar_skills_en_proyecto.ps1`. | Retomar un trabajo con cualquier agente sin depender de lo instalado en `~/.claude/skills` o `~/.codex/skills`. |
-| SG-02 | aprobada | 2026-10-22 | Las copias `.agents/`, `.claude/` y `.gemini/` de este repositorio se versionan y se publican tal como están; no se ignoran. | Es el proyecto madre del uso de IA del usuario. |
+| SG-02 | reemplazada por SG-13 | 2026-10-22 | Las copias `.agents/`, `.claude/` y `.gemini/` de este repositorio se versionan y se publican tal como están; no se ignoran. | Es el proyecto madre del uso de IA del usuario. |
 | SG-03 | aprobada | 2026-10-22 | La versión de referencia de las skills es la de `~/.claude/skills`, validada por el usuario durante meses; el usuario la copia al repositorio. | Skills probadas y bien definidas. |
 | SG-04 | aprobada | 2026-10-23 | LF siempre, en todas las skills y en `AGENTS.md`; se agregan `.editorconfig` y `.gitattributes`. | Evitar saltos de línea mezclados (CRLF/LF). |
 | SG-05 | aprobada | 2026-10-23 | El contenido de las skills es agnóstico a la tecnología: no nombra proveedores ni herramientas. El mapeo de rutas por herramienta vive solo en el README de `skill-globales/` y en el script. | El proyecto debe poder usarse con cualquier agente. |
@@ -24,6 +24,23 @@ Fecha de corte: 2026-10-23 (America/Santiago)
 | SG-08 | aprobada | 2026-10-23 | `alinear-rectores-proyecto` es una skill separada de `consolidar-sesion-proyecto`: la primera detecta y alinea los demás rectores (modo detectar o aplicar con autorización); la segunda escribe solo `CONTEXT`, `DECISIONS` y `HANDOFF`. El orden de cierre consta en la sección «Flujo de cierre» de `AGENTS.md`: sincronizar, alinear rectores, commit, consolidar, commit aparte, precheck y push. | Cada skill responde a un caso distinto; mezclarlas perjudicaría el resto del flujo. |
 | SG-09 | aprobada | 2026-10-23 | `~/.codex/skills/` no se elimina hasta nuevo aviso. | Evitar pérdidas; sus copias antiguas conviven con `~/.agents/skills/`. |
 | SG-10 | aprobada | 2026-10-23 | `docs/archivados/` no se versiona: se agrega a `.gitignore` y se quita del índice de Git; queda solo en el equipo local. Se eliminaron `docs/archivados/eliminar/` y `docs/archivados/sesiones/`, y las rutas de usuario se sustituyen por `<ruta-usuario>`. | El material histórico contenía rutas personales y un correo personal que no deben sincronizarse. El historial ya publicado conserva esos datos; no se reescribe. |
+
+## Estructura de proyectos y dominio academia (2026-10-31 y 2026-11-03)
+
+| ID | Estado | Fecha | Decisión | Motivo |
+|---|---|---|---|---|
+| SG-11 | aprobada | 2026-11-03 | Los proyectos de tipo app, web y data llevan como mínimo los directorios `app`, `data`, `docs`, `src`, `tests`, `logs`, `prompts`, `input`, `output` e `images` (en plural `prompts` e `images`), documentados en `skills/ingenieria-software/estructura_proyecto_reglas.md`. Los proyectos existentes con otros nombres no se renombran por esta regla. | Estructura inicial común y reutilizable por las plantillas. |
+| SG-12 | aprobada | 2026-10-31 | Se integró la skill de tesis MTI en `skills/academia/` y las instrucciones de notebooks pasaron a `academia/notebooks/`; se creó `evaluacion-cruzada-tesis`. `VERSION` no se modifica hasta decidir una publicación y los cambios quedan en `[Unreleased]`. Fuente: autorización expresa registrada en `docs/migraciones/academia/PLAN.md`. | Reorganizar academia por tareas sin compactar módulos ni perder la procedencia histórica. |
+
+## Copias, incorporación de skills y actualización (2026-12-15)
+
+| ID | Estado | Fecha | Decisión | Motivo |
+|---|---|---|---|---|
+| SG-13 | aprobada | 2026-12-15 | Este repositorio no versiona copias de las skills globales: se eliminaron `.agents/`, `.claude/` y `.gemini/` (commit `22283d7`). El script de sincronización copia `skills/skill-globales/` al perfil de usuario (`~/.agents`, `~/.claude`, `~/.gemini`) o a otros proyectos. Reemplaza a SG-02. | El usuario instala las skills desde la fuente en su perfil; las copias en el repositorio eran redundantes. Aprobación expresa del usuario en la sesión. |
+| SG-14 | aprobada | 2026-12-15 | `grill-me` se versiona como archivos propios en `skills/skill-globales/grill-me/`: se eliminó su `.git` anidado (clon de `github.com/enyonee/grill-me`, commit `b241b50`; copia en el respaldo local `respaldo/skills-actualizacion_20261215/`). Deja de actualizarse con `git pull` desde el original. | Un repositorio embebido no se puede versionar como archivos. Aprobación expresa del usuario. |
+| SG-15 | aprobada | 2026-12-15 | Son skills globales, además de las anteriores: `descubrir-definir-proyecto`, `extraer-base-proyecto`, `find-skills`, `grill-me`, `playwright`, `ponytail` y `reverse-engineer-anything` (15 en total, listadas en `skills/skill-globales/README.md`). | Aprobado al autorizar `PLAN_actualizacion_skills` y la acción ALR-03 de la alineación de rectores. |
+| SG-16 | aprobada | 2026-12-15 | Se ejecutó `docs/plans/PLAN_actualizacion_skills.md` (P01–P13) con sus decisiones D1–D10. D8 se corrigió durante la ejecución: tres archivos estaban en CRLF y se convirtieron a LF. | Corregir los hallazgos de la auditoría de skills. Autorización expresa del usuario. |
+| SG-17 | aprobada | 2026-12-15 | Se ejecutó `docs/plans/PLAN_mejoras_auditoria_skills.md` (sección 4 de la auditoría del 2026-12-15) con sus decisiones D1–D8, commit `b516182`. Cada skill conserva su idioma; lo específico de Chile e incendios pasa a `references/` de cada skill geoespacial. P06 (eliminar los `agents/openai.yaml`) no se autorizó y queda pendiente. | Corregir los hallazgos de la auditoría nueva. Autorización expresa del usuario («autorizo ejecutar PLAN_mejoras_auditoria_skills»). |
 
 ## Propuestas sin aprobación explícita (el usuario no las contradijo)
 
