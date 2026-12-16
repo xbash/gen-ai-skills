@@ -40,6 +40,8 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 - Copias de las skills globales en `.agents/`, `.claude/` y `.gemini/`: el repositorio ya no las versiona; el script las genera en el perfil de usuario o en otros proyectos.
 - Copia duplicada `skills/ingenieria-software/auditar-contratos-proyecto/`; la fuente única es `skills/skill-globales/auditar-contratos-proyecto/`.
 - `skills/geoespacial/cr2.md`, vacío, y sus menciones.
+- `CONTRIBUTING.md`, `SECURITY.md` y `examples/`, por decisión del usuario; `README.md` y `AGENTS.md` ya no los citan.
+- Los 9 `agents/openai.yaml` de `skills/skill-globales/`, adaptadores de un proveedor concreto.
 
 ## [geoespacial-v1.0] - 2026-09-09
 

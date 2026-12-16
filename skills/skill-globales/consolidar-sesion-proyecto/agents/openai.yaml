@@ -1,4 +1,0 @@
-interface:
-  display_name: "Consolidar sesión de proyecto"
-  short_description: "Registra una decisión aprobada o consolida una sesión"
-  default_prompt: "Usa $consolidar-sesion-proyecto en la modalidad solicitada. Para una decisión puntual, actualiza solo su registro. Para cierre o transferencia, consolida los tres documentos de continuidad."

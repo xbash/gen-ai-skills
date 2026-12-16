@@ -31,11 +31,11 @@ Biblioteca modular de instrucciones para asistentes de IA, con dominios bajo `sk
   - `reverse-engineer-anything` con un solo enrutador, REA definido, sección de salida y `references/offline-artifact-formats.md`;
   - `playwright` y `extraer-base-proyecto` con sección de salida; `catalogos-stac` usa `items()`.
 - La verificación P13 de ese plan dio `TOTAL OK (24 archivos)` y `git diff --check` limpio. Es estática; no hay validación funcional de las skills.
-- Siguen 9 archivos `agents/openai.yaml` en `skills/skill-globales/` (P06 no autorizado).
+- Los 9 `agents/openai.yaml` de `skills/skill-globales/` se eliminaron (P06, SG-19); ninguna skill global tiene carpeta `agents/`.
 - Dominio `skills/academia/` reorganizado por tareas (SG-12): `notebooks/`, `tesis-mti/` y `evaluacion-cruzada-tesis/`. Está commiteado en `ca98fdc`. El validador oficial de skills no se pudo ejecutar y no hay ensayo con una tesis real (`docs/migraciones/academia/PLAN.md`).
 - Regla `skills/ingenieria-software/estructura_proyecto_reglas.md` (SG-11), commiteada en `ca98fdc`.
 - `VERSION` (versionado en `121fabc`) contiene `v0.10.1`. `CHANGELOG.md` mantiene los cambios bajo `[Unreleased]`.
-- Perfil de usuario sincronizado el 2026-12-15 con `sincronizar_skills_en_proyecto.ps1 -Force` en `~/.claude/skills` y `~/.agents/skills`: una segunda ejecución dio «igual» en las 30 copias (15 por destino). Incluye los cambios previos de `alinear-rectores-proyecto`, `auditar-contratos-proyecto`, `ingenieria-software` y el script, commiteados en `121fabc` (SG-18). `~/.gemini/skills` no se sincronizó.
+- Perfil de usuario sincronizado por última vez el 2026-12-16, tras eliminar los `openai.yaml`, con `sincronizar_skills_en_proyecto.ps1 -Force` en `~/.claude/skills` y `~/.agents/skills`: una segunda ejecución dio «igual» en las 30 copias (15 por destino). Incluye los cambios previos de `alinear-rectores-proyecto`, `auditar-contratos-proyecto`, `ingenieria-software` y el script, commiteados en `121fabc` (SG-18). `~/.gemini/skills` no se sincronizó.
 
 ## Evidencia operativa vigente
 
@@ -61,4 +61,4 @@ Biblioteca modular de instrucciones para asistentes de IA, con dominios bajo `sk
 
 - **Sin seguimiento:** `prompts/dominios/academia/tesis-mti/historicos/auditoria_skill_mrti_resultado.md`, excluido a propósito porque contiene rutas locales (SG-18).
 - **Eliminados del repositorio** por decisión del usuario (SG-18): `CONTRIBUTING.md`, `SECURITY.md` y `examples/`. Las menciones a `SECURITY.md` o `CONTRIBUTING.md` que quedan en otras skills se refieren al proyecto revisado, no a este repositorio.
-- **En disco con CRLF**, aunque en el índice están en LF (`git ls-files --eol`, 38 archivos): entre otros `LICENSE`, `VERSION`, los dos de `prompts/auditoria/`, varios de `prompts/archivados/` y `prompts/mis-prompts/`, los de `playwright` (`LICENSE.txt`, `NOTICE.txt`, `agents/openai.yaml`, el `.svg` y el `.sh`), `grill-me/LICENSE` y `ponytail/SKILL.md`.
+- **En disco con CRLF**, aunque en el índice están en LF (`git ls-files --eol`, 37 archivos): entre otros `LICENSE`, `VERSION`, los dos de `prompts/auditoria/`, varios de `prompts/archivados/` y `prompts/mis-prompts/`, los de `playwright` (`LICENSE.txt`, `NOTICE.txt`, el `.svg` y el `.sh`), `grill-me/LICENSE` y `ponytail/SKILL.md`.

@@ -8,10 +8,11 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`, igual
 - Se ejecutó `docs/plans/PLAN_actualizacion_skills.md` (P01–P13, SG-16) y se fusionó en `main` (PR #1, commits `061e5b9` y `48471a9`).
 - El repositorio ya no versiona copias de las skills (SG-13); `grill-me` se versiona como archivos propios (SG-14); hay 15 skills globales (SG-15).
 - `ca98fdc` alinea los rectores e incluye academia y las nuevas skills globales.
-- `672500f` aplica `docs/plans/PLAN_mejoras_auditoria_skills.md` (SG-17), que corrige la sección 4 de la auditoría `docs/auditoria/auditoria_skills_20261215.md`, y alinea `CHANGELOG.md` y `grill-me/README.md`. P13: `TOTAL OK (24 archivos)`. P06 (eliminar `agents/openai.yaml`) quedó sin autorizar.
+- `672500f` aplica `docs/plans/PLAN_mejoras_auditoria_skills.md` (SG-17), que corrige la sección 4 de la auditoría `docs/auditoria/auditoria_skills_20261215.md`, y alinea `CHANGELOG.md` y `grill-me/README.md`. P13: `TOTAL OK (24 archivos)`. P06 se ejecutó después (SG-19).
 - `121fabc` elimina `CONTRIBUTING.md`, `SECURITY.md` y `examples/` y versiona auditorías, migraciones y prompts (SG-18). Los cuatro commits llegaron a `main` con el PR #2, fusionado por rebase el 2026-12-16 (`ca98fdc`, `672500f`, `91cf0a2` y `121fabc`).
-- Perfil de usuario sincronizado el 2026-12-15 (`~/.claude/skills` y `~/.agents/skills`, segunda ejecución sin diferencias).
-- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-18); evidencia en [CONTEXT.md](CONTEXT.md).
+- Se eliminaron los 9 `agents/openai.yaml` (P06, SG-19).
+- Perfil de usuario sincronizado el 2026-12-16 (`~/.claude/skills` y `~/.agents/skills`, segunda ejecución sin diferencias).
+- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-19); evidencia en [CONTEXT.md](CONTEXT.md).
 
 ## Al retomar
 
@@ -39,7 +40,6 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`, igual
 ## Pendientes de decisión del usuario
 
 - **Destinos del perfil.** Si el script debe sincronizar también `~/.gemini/skills`. Hoy los destinos por defecto propuestos son `~/.claude/skills` y `~/.agents/skills`, y el usuario mencionó `~/.gemini` (SG-13).
-- **Agentes de un proveedor.** Si se eliminan los 9 `agents/openai.yaml` (P06 del plan de mejoras, listo para ejecutar con la frase «elimina los openai.yaml») o se conservan como adaptador opcional.
 - **Versión.** Si se publica una versión, decidir la fuente de verdad entre `VERSION` (`v0.10.1`) y `CHANGELOG.md` `[Unreleased]`.
 - **Validación de `evaluacion-cruzada-tesis`.** Si requiere validación oficial y un ensayo con una tesis real.
 - **Reglas aplicables a `skills/skill-globales/`.** Si es un dominio sujeto a las reglas de `AGENTS.md` sobre `SKILL.md`, o un caso exento (`CONTRIBUTING.md` ya no existe).
