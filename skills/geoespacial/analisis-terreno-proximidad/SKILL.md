@@ -5,12 +5,6 @@ description: "Derivar variables de relieve y proximidad con unidades, escala y m
 
 # Análisis de terreno y proximidad
 
-## Propósito
-Derivar variables de relieve y proximidad con unidades, escala y método explícitos.
-
-## USAR CUANDO
-La pregunta use DEM, pendiente (slope), orientación, rugosidad, distancia a caminos o distancia a poblados.
-
 ## NO USAR CUANDO
 Relieve y proximidad no son pertinentes para la pregunta ni para los predictores.
 

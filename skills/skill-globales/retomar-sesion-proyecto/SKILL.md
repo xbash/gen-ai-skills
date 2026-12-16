@@ -1,6 +1,6 @@
 ---
 name: retomar-sesion-proyecto
-description: Recupera y verifica el contexto operativo vigente de un proyecto al recuperar o retomar una sesión con cualquier agente de IA. Lee las instrucciones del proyecto, documentos de continuidad, planes y estado del repositorio; identifica decisiones, pendientes, bloqueos y la próxima acción sin modificar archivos.
+description: Recupera y verifica el contexto operativo vigente de un proyecto al recuperar o retomar una sesión con cualquier agente de IA. Lee las instrucciones del proyecto, documentos de continuidad, planes y estado del repositorio; identifica decisiones, pendientes, bloqueos y la próxima acción sin modificar archivos. Usar cuando se reanuda un proyecto en una sesión nueva, tras una interrupción o al cambiar de agente.
 ---
 
 # Retomar sesión de proyecto

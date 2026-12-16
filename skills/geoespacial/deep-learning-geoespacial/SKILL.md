@@ -5,12 +5,6 @@ description: "Diseñar experimentos de redes neuronales geoespaciales con baseli
 
 # Deep learning geoespacial
 
-## Propósito
-Diseñar experimentos de redes neuronales geoespaciales con baseline, evaluación y trazabilidad.
-
-## USAR CUANDO
-Existen datos, etiquetas, recursos y un baseline que justifican evaluar una red neuronal.
-
 ## NO USAR CUANDO
 Un baseline simple es suficiente, faltan datos o particiones, o no se han declarado recursos y criterio de éxito.
 
@@ -38,6 +32,3 @@ Redes neuronales como algoritmo especializado dentro de un workflow geoespacial.
 - [ ] Partición y fuga espacial/temporal revisadas.
 - [ ] Métricas, recursos y parada declarados.
 - [ ] Configuración, resultados y límites registrados.
-
-## Restricción de alcance
-Esta skill no crea ni incorpora una skill SAR/radar.

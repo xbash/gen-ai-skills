@@ -32,6 +32,8 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 - `planificar-cambios`, `consolidar-sesion-proyecto` y `reverse-engineer-anything` se dividen en un `SKILL.md` breve y archivos en `references/` o `assets/`.
 - `precheck-publica-repo`, `retomar-sesion-proyecto` y `planificar-cambios` citan el archivo de instrucciones del proyecto (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`); `playwright` usa `SKILL_DIR` y `grill-me` aísla su adaptación de cliente en `references/codex.md`.
 - `consolidar-sesion-proyecto` incorpora la modalidad PUNTUAL para registrar una decisión durante la sesión.
+- Mejoras de la auditoría de skills (`docs/plans/PLAN_mejoras_auditoria_skills.md`): `grill-me` se reescribe en inglés, sin licencia incrustada y respetando las reglas de autorización del proyecto, y lleva los campos de su herramienta de preguntas a `references/codex.md`; `ingenieria-software`, `descubrir-definir-proyecto` y `retomar-sesion-proyecto` precisan cuándo usarlas; `consolidar-sesion-proyecto` quita `model: sonnet`; `playwright` elimina la instalación duplicada y la convención de otro repositorio y define su salida; `reverse-engineer-anything` une sus enrutadores, define REA, define su salida y separa `references/offline-artifact-formats.md`; `extraer-base-proyecto` estructura sus pasos y define su salida.
+- `geoespacial`: las ocho skills quitan `## Propósito` y `## USAR CUANDO`, que repetían el `description`; los ejemplos de Chile e incendios pasan a `references/` de `analisis-espaciotemporal`, `preparacion-datos-geoespaciales` y `teledeteccion-optica`; `teledeteccion-optica` resume sus índices en una tabla y `catalogos-stac` usa `items()`.
 
 ### Removed
 

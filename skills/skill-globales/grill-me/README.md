@@ -17,7 +17,7 @@ Compared with Matt Pocock's original [grill-me entry point](https://github.com/m
 | Area | Original | This fork |
 | --- | --- | --- |
 | Packaging | `grill-me` delegates to a separate `grilling` skill. | The complete procedure lives in one portable `SKILL.md`; client-specific adaptations live in `references/codex.md`. |
-| Activation | The `grill-me` entry point requires user invocation. | Requests automatic use before implementation; explicit invocation remains available. |
+| Activation | The `grill-me` entry point requires user invocation. | Its description triggers it before tasks that change files or run commands; explicit invocation remains available. |
 | Questions | Numbered Markdown rounds with recommended answers. | Interactive choices through the client's question tool, with consequences for each option. |
 | Context | Looks up environmental facts as questions require them. | Starts with reconnaissance and presents a sourced assumptions ledger before the questions. |
 | Decision scope | Walks the decision tree until every branch is visited. | Puts consequential decisions in the question UI and proposes cosmetic choices for the user to veto. |
@@ -26,7 +26,7 @@ Compared with Matt Pocock's original [grill-me entry point](https://github.com/m
 | Ending early | Defines completion as an empty decision frontier. | Also supports accept-all and stop phrases, recording unresolved assumptions before proceeding. |
 | Handoff | Waits for the user to confirm shared understanding before acting. | Starts work once decisions are settled, within the authorized scope. Normal permissions still apply to irreversible or external actions. |
 
-The decision tree, dependency-aware rounds, recommended answers, and rule that the agent finds facts itself come from the original. This repository is a GitHub fork of [mattpocock/skills](https://github.com/mattpocock/skills), with the original history preserved.
+The decision tree, dependency-aware rounds, recommended answers, and rule that the agent finds facts itself come from the original. This copy derives from a GitHub fork of [mattpocock/skills](https://github.com/mattpocock/skills); its git history is not kept here.
 
 ## Install
 
@@ -46,7 +46,7 @@ In **Claude Code**, invoke it as a slash command:
 /grill-me Add team invitations to this app. Inspect the existing auth flow first.
 ```
 
-The skill also asks the agent to activate it automatically before implementation tasks. It skips reading, explanations, status checks, and decisions already settled in the conversation.
+The skill also triggers from its description before tasks that change files or run commands. It skips reading, explanations, status checks, and decisions already settled in the conversation.
 
 Use an interactive session with the agent's question UI.
 
@@ -68,8 +68,8 @@ The actual question appears in the agent's interactive question UI. The next rou
 
 | Say | Effect |
 | --- | --- |
-| `принимаю все рекомендации` (accept all recommendations) | Accept the recommended answers to open decisions and start work. |
-| `делай` (do it), `поехали` (let's go), or `хватит` (enough) | Stop questioning, record the remaining assumptions, and proceed. |
+| `accept all recommendations` | Accept the recommended answers to open decisions and start work. |
+| `do it`, `go ahead`, or `enough` (or the same in your language) | Stop questioning, record the remaining assumptions, and proceed. |
 
 Normal permission requirements still apply to irreversible or external actions.
 
@@ -92,4 +92,4 @@ See [SKILL.md](SKILL.md) for the complete instructions and attribution.
 
 ## License
 
-[MIT](LICENSE). The upstream copyright notice is preserved in both `LICENSE` and the portable `SKILL.md`.
+[MIT](LICENSE). The upstream copyright notice is preserved in `LICENSE`.

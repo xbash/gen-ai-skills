@@ -5,12 +5,6 @@ description: "Diseñar y evaluar modelos supervisados respetando la estructura e
 
 # Modelamiento geoespacial
 
-## Propósito
-Diseñar y evaluar modelos supervisados respetando la estructura espacial y temporal de los datos, con métricas adecuadas al problema y límites de generalización explícitos.
-
-## USAR CUANDO
-Existan variable objetivo, predictores y una decisión o predicción que evaluar con un modelo supervisado.
-
 ## NO USAR CUANDO
 Solo se preparen datos, se consulte un catálogo o se derive un índice sin ajuste de modelo.
 
@@ -56,7 +50,7 @@ Evitar reportar solo accuracy o AUC-ROC como métricas únicas en problemas con 
 Para clasificación tabular con predictores geoespaciales y meteorológicos, las familias más pertinentes son: regresión logística (baseline interpretable), árbol de decisión, Random Forest, XGBoost o LightGBM. Justificar la elección según interpretabilidad, tamaño del dataset y características de los predictores. No seleccionar una familia por tendencia o complejidad; seleccionarla por pertinencia al problema.
 
 ### 7. Registrar configuración, resultados y límites
-Documentar: versión del dataset, partición, hiperparámetros usados, métricas por split y en el conjunto de evaluación final, y limitaciones de generalización. Un resultado sobre una sola comuna piloto no es generalizable a otras comunas sin evidencia adicional.
+Documentar: versión del dataset, partición, hiperparámetros usados, métricas por split y en el conjunto de evaluación final, y limitaciones de generalización. Un resultado sobre una sola área piloto no es generalizable a otras áreas sin evidencia adicional.
 
 ## Salida
 Modelo comparado con baseline, evaluación reproducible con métricas justificadas, configuración trazable y límites de generalización explícitos.
@@ -66,7 +60,6 @@ Modelo comparado con baseline, evaluación reproducible con métricas justificad
 - No reportar solo accuracy en problemas con desbalance de clases.
 - No inventar hiperparámetros ni rankings de modelos.
 - No generalizar resultados más allá del área y período de evaluación.
-- Distinguir: el modelo valida el dataset, no constituye el aporte principal del análisis.
 
 ## Conocimiento incluido
 Baseline, desbalance de clases (class_weight, SMOTE, umbral), métricas para clase minoritaria (precision, recall, F1, curva PR, AP), validación espacial (block cross-validation), validación temporal, Random Forest, XGBoost, LightGBM, regresión logística, scikit-learn.
