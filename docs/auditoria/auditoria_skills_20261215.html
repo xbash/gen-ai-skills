@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría de skills de gen-ai-skills (2026-12-15)</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#1f2328}
+h1{border-bottom:2px solid #d0d7de;padding-bottom:.3rem}h2{border-bottom:1px solid #d0d7de;padding-bottom:.2rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem}th,td{border:1px solid #d0d7de;padding:.35rem .5rem;text-align:left;vertical-align:top}
+th{background:#f6f8fa}tbody tr:nth-child(even){background:#fafbfc}code{background:#eff1f3;padding:.1rem .3rem;border-radius:4px;font-size:.88em}
+</style>
+</head>
+<body>
+<h1>Auditoría y ranking de skills de <code>gen-ai-skills</code></h1>
+<ul><li>
+<strong>Fecha:</strong> 2026-12-15
+</li><li>
+<strong>Alcance:</strong> 30 skills de <code>skills/</code> (<code>skill-globales</code>, <code>geoespacial</code>, <code>emprendimiento</code>, <code>academia</code>). Excluye <code>respaldo/</code> y las copias archivadas.
+</li><li>
+<strong>Método:</strong> lectura completa de cada <code>SKILL.md</code>. De <code>references/</code> y <code>assets/</code> solo se midió el tamaño, sin leer su contenido.
+</li><li>
+<strong>Modo:</strong> solo lectura; no se modificó ningún archivo auditado.
+</li><li>
+<strong>Estado de partida:</strong> posterior a la ejecución de <code>docs/plans/PLAN_actualizacion_skills.md</code> (P01–P13).
+</li></ul>
+<h2>Rúbrica</h2>
+<p>Cada criterio se puntúa de 0 a 5:</p>
+<table><thead><tr><th>Código</th><th>Criterio</th><th>Peso</th></tr></thead><tbody>
+<tr><td>D</td><td>Disparo: el <code>description</code> dice cuándo usar el skill y cuándo no, sin solaparse con otros</td><td>×1</td></tr>
+<tr><td>E</td><td>Estructura y redacción</td><td>×1</td></tr>
+<tr><td>R</td><td>Reglas y restricciones</td><td>×1</td></tr>
+<tr><td>C</td><td>Controles de calidad</td><td>×1</td></tr>
+<tr><td>P</td><td>Portabilidad entre modelos</td><td>×1.5</td></tr>
+<tr><td>Ef</td><td>Eficiencia de tokens</td><td>×1.5</td></tr>
+<tr><td>S</td><td>Formato de salida</td><td>×1</td></tr>
+</tbody></table>
+<p>El total es la suma ponderada dividida por 8. La columna «Tok» indica los tokens aproximados del <code>SKILL.md</code> (caracteres ÷ 4). Los puntajes son juicio del auditor sobre la rúbrica.</p>
+<h2>1. Ranking</h2>
+<table><thead><tr><th>#</th><th>Skill</th><th>D</th><th>E</th><th>R</th><th>C</th><th>P</th><th>Ef</th><th>S</th><th>Total</th><th>Tok</th><th>Veredicto</th></tr></thead><tbody>
+<tr><td>1</td><td>ponytail</td><td>5</td><td>5</td><td>5</td><td>4</td><td>5</td><td>5</td><td>4</td><td>4.8</td><td>870</td><td>Modelo a seguir: corto, imperativo, con salida</td></tr>
+<tr><td>2</td><td>validar-oportunidad-comercial</td><td>4</td><td>4</td><td>5</td><td>4</td><td>5</td><td>5</td><td>5</td><td>4.6</td><td>400</td><td>Umbrales definidos antes de observar; prohíbe acciones externas</td></tr>
+<tr><td>3</td><td>evaluar-negocio-mediano-plazo</td><td>4</td><td>4</td><td>4</td><td>4</td><td>5</td><td>5</td><td>5</td><td>4.5</td><td>570</td><td>Marca «N/D» sin inventar ponderación</td></tr>
+<tr><td>4</td><td>definir-mvp-negocio</td><td>4</td><td>4</td><td>4</td><td>3</td><td>5</td><td>5</td><td>5</td><td>4.4</td><td>420</td><td>Claro; sin «no usar» explícito</td></tr>
+<tr><td>5</td><td>evaluar-monetizacion-corto-plazo</td><td>4</td><td>3</td><td>5</td><td>5</td><td>5</td><td>4</td><td>5</td><td>4.4</td><td>820</td><td>Buen control de faltantes; párrafos densos</td></tr>
+<tr><td>6</td><td>auditoria-software</td><td>4</td><td>4</td><td>5</td><td>5</td><td>4</td><td>4</td><td>5</td><td>4.4</td><td>1190</td><td>Plantilla de hallazgos ejemplar</td></tr>
+<tr><td>7</td><td>find-skills</td><td>4</td><td>5</td><td>4</td><td>4</td><td>4</td><td>5</td><td>4</td><td>4.3</td><td>330</td><td>Mínimo; sin cláusula de «no usar»</td></tr>
+<tr><td>8</td><td>planificar-cambios</td><td>4</td><td>4</td><td>5</td><td>4</td><td>4</td><td>4</td><td>5</td><td>4.3</td><td>920</td><td>Bien dividido; se solapa con grill-me</td></tr>
+<tr><td>9</td><td>catalogos-stac</td><td>5</td><td>4</td><td>4</td><td>4</td><td>5</td><td>4</td><td>4</td><td>4.3</td><td>1130</td><td>Correcto; usa <code>get_items()</code>, obsoleto</td></tr>
+<tr><td>10</td><td>precheck-publica-repo</td><td>5</td><td>4</td><td>4</td><td>5</td><td>4</td><td>3</td><td>5</td><td>4.2</td><td>1460</td><td>Severidades claras; búsquedas extensas</td></tr>
+<tr><td>11</td><td>descubrir-oportunidad-negocio</td><td>3</td><td>4</td><td>4</td><td>4</td><td>5</td><td>4</td><td>5</td><td>4.2</td><td>570</td><td>Se solapa con descubrir-definir-proyecto</td></tr>
+<tr><td>12</td><td>evaluacion-cruzada-tesis</td><td>5</td><td>4</td><td>5</td><td>5</td><td>4</td><td>3</td><td>4</td><td>4.2</td><td>1790</td><td>Controles fuertes; referencia local («base MTI»)</td></tr>
+<tr><td>13</td><td>emprendimiento (enrutador)</td><td>4</td><td>3</td><td>4</td><td>3</td><td>5</td><td>5</td><td>4</td><td>4.1</td><td>550</td><td>La línea 21 repite el formato de salida</td></tr>
+<tr><td>14</td><td>analisis-terreno-proximidad</td><td>5</td><td>4</td><td>4</td><td>3</td><td>5</td><td>4</td><td>3</td><td>4.1</td><td>420</td><td>Salida vaga</td></tr>
+<tr><td>15</td><td>deep-learning-geoespacial</td><td>5</td><td>3</td><td>4</td><td>4</td><td>5</td><td>4</td><td>3</td><td>4.1</td><td>470</td><td>Restos heredados (líneas 42-43)</td></tr>
+<tr><td>16</td><td>reproducibilidad-geoespacial</td><td>4</td><td>4</td><td>4</td><td>4</td><td>5</td><td>3</td><td>5</td><td>4.1</td><td>1250</td><td>Salida concreta; explica cosas sabidas</td></tr>
+<tr><td>17</td><td>descubrir-definir-proyecto</td><td>3</td><td>4</td><td>4</td><td>4</td><td>4</td><td>5</td><td>4</td><td>4.1</td><td>880</td><td>Sin «usar cuando»; se solapa con otras 2</td></tr>
+<tr><td>18</td><td>retomar-sesion-proyecto</td><td>3</td><td>4</td><td>5</td><td>5</td><td>4</td><td>3</td><td>5</td><td>4.1</td><td>1640</td><td>Sólido; <code>description</code> sin «cuándo»</td></tr>
+<tr><td>19</td><td>alinear-rectores-proyecto</td><td>4</td><td>3</td><td>5</td><td>5</td><td>4</td><td>3</td><td>5</td><td>4.1</td><td>1620</td><td>Riguroso; líneas muy densas</td></tr>
+<tr><td>20</td><td>consolidar-sesion-proyecto</td><td>5</td><td>3</td><td>5</td><td>5</td><td>2</td><td>4</td><td>5</td><td>4.0</td><td>1390</td><td><code>model: sonnet</code> en el frontmatter</td></tr>
+<tr><td>21</td><td>auditar-contratos-proyecto</td><td>5</td><td>3</td><td>4</td><td>5</td><td>4</td><td>3</td><td>4</td><td>3.9</td><td>1180</td><td>Matriz de 10.8 K caracteres</td></tr>
+<tr><td>22</td><td>ingenieria-software</td><td>2</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3.8</td><td>1020</td><td>Disparo que cubre todo el software</td></tr>
+<tr><td>23</td><td>preparacion-datos-geoespaciales</td><td>4</td><td>3</td><td>4</td><td>5</td><td>4</td><td>3</td><td>4</td><td>3.8</td><td>1510</td><td>Supuestos de Chile; residuo de <code>cr2.md</code></td></tr>
+<tr><td>24</td><td>modelamiento-geoespacial</td><td>4</td><td>4</td><td>3</td><td>4</td><td>4</td><td>3</td><td>4</td><td>3.7</td><td>1510</td><td>Regla de tesis presentada como universal</td></tr>
+<tr><td>25</td><td>analisis-espaciotemporal</td><td>4</td><td>4</td><td>4</td><td>5</td><td>3</td><td>3</td><td>3</td><td>3.6</td><td>1710</td><td>Atado a incendios en Chile</td></tr>
+<tr><td>26</td><td>teledeteccion-optica</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td><td>4</td><td>3.4</td><td>1940</td><td>Material de libro de texto (fórmulas de índices)</td></tr>
+<tr><td>27</td><td>extraer-base-proyecto</td><td>4</td><td>2</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>3.4</td><td>1260</td><td>Muros de texto</td></tr>
+<tr><td>28</td><td>playwright</td><td>4</td><td>3</td><td>4</td><td>3</td><td>3</td><td>3</td><td>2</td><td>3.1</td><td>920</td><td>Instalación duplicada; sin formato de salida</td></tr>
+<tr><td>29</td><td>reverse-engineer-anything</td><td>4</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2.6</td><td>680</td><td>Depende de REA; referencias de ~34 K tokens</td></tr>
+<tr><td>30</td><td>grill-me</td><td>2</td><td>2</td><td>2</td><td>4</td><td>1</td><td>1</td><td>3</td><td>2.0</td><td>2600</td><td>Ruso, campos de una herramienta concreta, disparo invasivo</td></tr>
+</tbody></table>
+<h3>Evidencia de los puntajes ≤ 2</h3>
+<p>Rutas relativas a <code>skills/skill-globales/</code> salvo que se indique otra cosa.</p>
+<ul><li>
+<strong>grill-me</strong>
+<ul><li>
+<strong>Disparo:</strong> «Invoke automatically for every such request» (<code>grill-me/SKILL.md:3</code>).
+</li><li>
+<strong>Estructura:</strong> texto en ruso en las líneas 61-79, 89-90, 118, 135, 149-160 y 179.
+</li><li>
+<strong>Reglas:</strong> «No confirmation gate» (<code>:52-56</code>) choca con el <code>AGENTS.md</code> del repositorio, que exige autorización explícita, y con <code>planificar-cambios</code>, que no ejecuta.
+</li><li>
+<strong>Portabilidad:</strong> exige campos propios de una herramienta de preguntas concreta: <code>header</code> ≤ 12, «Other» automático y <code>preview</code> (<code>:138-142</code>). También fija un límite de 4 preguntas (<code>:104</code>) y usa el scratchpad del prompt de sistema (<code>:44</code>).
+</li><li>
+<strong>Eficiencia:</strong> 232 líneas, de las cuales la licencia MIT ocupa <code>:207-231</code> y las atribuciones <code>:17-21</code>.
+</li></ul>
+</li><li>
+<strong>reverse-engineer-anything</strong>
+<ul><li>
+<strong>Portabilidad:</strong> depende de herramientas REA (<code>close_binary</code>, <code>:47</code>), y REA nunca se define.
+</li><li>
+<strong>Eficiencia:</strong> <code>references/</code> suma 135 K caracteres; solo <code>native-and-artifacts.md</code> pesa 38 K.
+</li><li>
+<strong>Salida:</strong> solo pide explicar «in plain language» (<code>:44</code>).
+</li></ul>
+</li><li>
+<strong>consolidar-sesion-proyecto:</strong> <code>model: sonnet</code> (<code>SKILL.md:4</code>).
+</li><li>
+<strong>ingenieria-software:</strong> el <code>description</code> de <code>SKILL.md:3</code> abarca analizar, diseñar, implementar, probar y mantener. Se solapa con <code>auditoria-software</code>, <code>planificar-cambios</code> y <code>ponytail</code>.
+</li><li>
+<strong>extraer-base-proyecto:</strong> <code>SKILL.md:19-20</code> tiene unos 900 caracteres por línea.
+</li><li>
+<strong>teledeteccion-optica</strong> (<code>skills/geoespacial/</code>): <code>SKILL.md:31-43</code> explica fórmulas de NDVI, NDWI y NBR que el modelo ya conoce.
+</li><li>
+<strong>playwright:</strong> no define qué entregar.
+</li></ul>
+<h2>2. Top 3 y bottom 3</h2>
+<p><strong>Top 3</strong></p>
+<ul><li>
+<strong>ponytail:</strong> el disparo dice cuándo activarse (<code>:3-8</code>). Las reglas son verificables (<code>:34-44</code>), tiene niveles (<code>:48-52</code>) y fija el cierre de la respuesta (<code>:15</code>).
+</li><li>
+<strong>validar-oportunidad-comercial:</strong> exige definir el umbral antes de observar (<code>:10</code>). Prohíbe contactar, publicar o gastar sin solicitud (<code>:12</code>) y tiene salida de 6 ítems (<code>:14-21</code>).
+</li><li>
+<strong>evaluar-negocio-mediano-plazo:</strong> «No inventes una ponderación ni un total» (<code>:12</code>). La salida separa evidencia y confianza por criterio.
+</li></ul>
+<p><strong>Bottom 3</strong></p>
+<ul><li>
+<strong>grill-me:</strong> ver la evidencia anterior. Además, el <code>description</code> (507 caracteres) se activa en casi cualquier tarea.
+</li><li>
+<strong>reverse-engineer-anything:</strong> tiene dos enrutadores que se solapan (<code>:14-23</code> y <code>:25-40</code>) y referencias desproporcionadas para un <code>SKILL.md</code> de 47 líneas.
+</li><li>
+<strong>playwright:</strong>
+<ul><li>
+La instalación aparece dos veces (<code>:22-30</code> y <code>:56-59</code>).
+</li><li>
+«When capturing artifacts in this repo, use <code>output/playwright/</code>» (<code>:144</code> y <code>references/workflows.md:5</code>) es una convención de otro repositorio.
+</li><li>
+No tiene formato de salida.
+</li></ul>
+</li></ul>
+<h2>3. Hallazgos transversales</h2>
+<ol><li>
+<strong>Disparos que se pisan.</strong>
+<ul><li>
+<code>grill-me</code> (automático), <code>ingenieria-software</code> (todo el software) y <code>ponytail</code> (todo el código) compiten en cualquier tarea.
+</li><li>
+<code>descubrir-definir-proyecto</code> y <code>descubrir-oportunidad-negocio</code> usan ambos «aclara una idea mediante entrevista».
+</li></ul>
+</li><li>
+<strong>Residuos de proveedor.</strong>
+<ul><li>
+Hay 10 archivos <code>agents/openai.yaml</code>.
+</li><li>
+<code>model: sonnet</code> en <code>consolidar-sesion-proyecto</code>.
+</li><li>
+<code>grill-me</code> usa campos de una herramienta concreta.
+</li><li>
+<code>playwright</code> arrastra una convención de otro repositorio.
+</li></ul>
+</li><li>
+<strong>Proyecto filtrado en skills genéricas.</strong>
+<ul><li>
+Ejemplos de Chile, incendios y CONAF en <code>analisis-espaciotemporal:28-32</code>, <code>teledeteccion-optica:50</code> y <code>modelamiento-geoespacial:59,69</code>.
+</li><li>
+Además, <code>evaluacion-cruzada-tesis:30</code> menciona la «base MTI» y <code>preparacion-datos-geoespaciales:86</code> menciona <code>cr2.md</code>.
+</li></ul>
+</li><li>
+<strong>Triple redundancia en geoespacial.</strong> El <code>description</code>, <code>## Propósito</code> y <code>## USAR CUANDO</code> repiten el mismo texto (por ejemplo, <code>analisis-terreno-proximidad:3,9,12</code>). La introdujo el paso P03 del plan de actualización, que copió ese texto al <code>description</code> sin retirar las secciones.
+</li><li>
+<strong>Idioma y densidad mezclados.</strong>
+<ul><li>
+Conviven skills en español y en inglés, y <code>grill-me</code> tiene texto en ruso.
+</li><li>
+Quedan restos de versión en <code>extraer-base-proyecto:5</code> y <code>descubrir-definir-proyecto:4-5</code>.
+</li><li>
+Hay párrafos de más de 600 caracteres en <code>extraer-base-proyecto</code>, <code>alinear-rectores-proyecto</code> y <code>auditar-contratos-proyecto</code>.
+</li></ul>
+</li></ol>
+<h2>4. Plan de mejora priorizado (sin aplicar)</h2>
+<table><thead><tr><th>Prioridad</th><th>Skill o grupo</th><th>Cambio concreto</th></tr></thead><tbody>
+<tr><td>P0</td><td>grill-me</td><td>Bajar a menos de 100 líneas: traducir el ruso; mover a <code>references/codex.md</code> los campos de la herramienta concreta (<code>:104</code>, <code>:138-142</code>) y la ruta del scratchpad (<code>:44</code>); pasar la licencia a un archivo <code>LICENSE</code>; quitar «Invoke automatically for every such request»; sustituir «No confirmation gate» por «respeta las reglas de autorización del proyecto».</td></tr>
+<tr><td>P0</td><td>Disparos</td><td>Añadir al <code>description</code> de <code>ingenieria-software</code>: «No usar para auditar (auditoria-software) ni planificar (planificar-cambios)». Añadir al de <code>descubrir-definir-proyecto</code>: «No usar para ideas de negocio (descubrir-oportunidad-negocio)». Añadir «Usar cuando…» a <code>retomar-sesion-proyecto</code> y <code>descubrir-definir-proyecto</code>.</td></tr>
+<tr><td>P1</td><td>Residuos de proveedor</td><td>Quitar <code>model: sonnet</code> (<code>consolidar-sesion-proyecto:4</code>). Eliminar la mención «in this repo» en <code>playwright:144</code> y <code>references/workflows.md:5</code>. Decidir si los 10 <code>agents/openai.yaml</code> se conservan como adaptador opcional o se eliminan.</td></tr>
+<tr><td>P1</td><td>Geoespacial</td><td>Eliminar <code>## Propósito</code> y <code>## USAR CUANDO</code>, que duplican el <code>description</code> (unos 100 tokens por skill). Mover los ejemplos de Chile e incendios a <code>references/</code>. Quitar <code>modelamiento-geoespacial:69</code>, <code>preparacion-datos-geoespaciales:86</code> y <code>deep-learning-geoespacial:42-43</code>. En <code>teledeteccion-optica</code>, reducir las fórmulas a una tabla.</td></tr>
+<tr><td>P1</td><td>reverse-engineer-anything</td><td>Unir los dos enrutadores en una sola tabla, definir REA en una línea, añadir formato de salida y partir <code>native-and-artifacts.md</code>.</td></tr>
+<tr><td>P2</td><td>playwright</td><td>Borrar la instalación duplicada (<code>:54-59</code>) y añadir sección de salida.</td></tr>
+<tr><td>P2</td><td>extraer-base-proyecto</td><td>Convertir <code>:19-20</code> en listas, quitar la versión del título y añadir sección de salida.</td></tr>
+<tr><td>P2</td><td>catalogos-stac</td><td>Reemplazar <code>get_items()</code> por <code>items()</code>.</td></tr>
+</tbody></table>
+<h2>Límites</h2>
+<ul><li>
+No se leyó el contenido de <code>references/</code> ni de <code>assets/</code> (solo su tamaño), así que eficiencia y controles no consideran errores internos de esos archivos.
+</li><li>
+Los puntajes son juicio del auditor sobre la rúbrica, no una medición automática.
+</li></ul>
+</body>
+</html>

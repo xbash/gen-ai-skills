@@ -59,7 +59,7 @@ Determina el tipo por evidencia (dependencias y SDK, directorios como `prompts/`
 | `docs/EVALUATION.md` (métricas, casos, criterios, línea base) | Recomendado | Recomendado | Recomendado |
 | `docs/DATA.md` (origen, licencia, versión, datos personales) | Condicional a datos propios | Recomendado (corpus) | Recomendado |
 | `docs/MODEL.md` (modelo, versión, parámetros, usos y límites) | Recomendado | Recomendado (embeddings y generador) | Recomendado |
-| `docs/RISKS.md` (riesgos y mitigaciones) | Recomendado | Recomendado | Recomendado |
+| `docs/RISK.md` o `docs/RISKS.md` (riesgos y mitigaciones) | Recomendado | Recomendado | Recomendado |
 
 ### Nivel 3: según entorno
 
@@ -75,7 +75,8 @@ Para cada contrato presente, evalúa en solo lectura:
 - **Valores faltantes:** campos sin valor; `HANDOFF.md` sin fecha, estado o próxima acción; `DECISIONS.md` sin motivo o alternativas; versiones o fechas ausentes.
 - **Coherencia cruzada:** `VERSION`, `CHANGELOG.md`, manifiesto y etiqueta Git concuerdan (registra la fuente de verdad); `HANDOFF.md` es consistente con el historial Git; los archivos de instrucciones propios de cada herramienta, si existen, remiten a `AGENTS.md` sin contradecirlo; `.env.example` cubre las variables que usa el código; `.env` está cubierto por `.gitignore` sin abrir su contenido.
 - **Terminaciones de línea y codificación:** los archivos de texto usan LF y UTF-8 sin BOM, y `.gitattributes` y `.editorconfig` lo fijan. Archivos con CRLF, BOM o terminaciones mezcladas son una brecha (convención de esta skill, no norma). Comprueba con `git ls-files --eol` o leyendo los bytes iniciales; no modifiques archivos.
-- **Nombres en inglés:** los archivos rectores y los Markdown de gobernanza llevan nombre en inglés (`PLAN.md`, `CONTEXT.md`, `DECISIONS.md`, `HANDOFF.md`, `EVALUATION.md`, `DATA.md`, `MODEL.md`, `RISKS.md`). Un equivalente en otro idioma (por ejemplo `ESTRATEGIA.md`) o un plan que no se llame `PLAN.md` es una brecha de convención (criterio de esta skill, no norma). Si coexisten varios archivos con función de plan, `PLAN.md` es el rector. Evalúa la función antes de señalar la brecha y propón el renombre solo como acción que requiere confirmación, incluyendo la actualización de las referencias.
+- **Nombres y autoridad del plan.** Verifica el contrato del componente y las referencias al plan vigente. Conserva la recomendación de nombres en inglés para rectores nuevos cuando falte una convención propia. En ausencia de convención, el nombre sugerido para un plan nuevo es `docs/PLAN.md`. Una variante reconocida cumple la misma función. Si hay dos posibles rectores con contenido incompatible, registra la discrepancia y cita ambos.
+- **Registro de riesgos.** Identifica el registro por función, alcance y referencias. Acepta `RISK.md`, `RISKS.md` o el equivalente local. Si coexisten, verifica si cubren componentes distintos o cuál es canónico. Si la evidencia es ambigua, informa ambas rutas. Conserva nombres e identificadores y evita proponer un duplicado.
 - **Situaciones no declaradas:** dependencias, servicios, variables, datos o modelos que el código o la configuración evidencian y los documentos no mencionan.
 
 Evalúa variantes con otros nombres, idiomas o ubicaciones por su función antes de recomendar un archivo nuevo. Comprueba también `AGENTS.md` anidados, skills y convenciones del proyecto cuando existan. Para VERSION, changelog y metadatos de versión, registra cuál es la fuente de verdad real antes de señalar contradicciones. Las afirmaciones sobre estándares externos, herramientas o compatibilidad entre agentes de IA concretos requieren una fuente verificable; en su ausencia, marca el punto `NO_VERIFICADO`.

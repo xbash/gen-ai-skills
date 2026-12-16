@@ -1,0 +1,330 @@
+{
+  "date": "2026-10-31",
+  "status": "APLICADO_VALIDADO_ESTATICAMENTE",
+  "source_package": "gen-ai-skills-mgtr-ti",
+  "files": [
+    {
+      "source": "gen-ai-skills-mgtr-ti/CHANGELOG.md",
+      "destination": "docs/migraciones/tesis-mti/origen/CHANGELOG.md",
+      "source_sha256": "8040e44400cdb37bf9288978aec43cd6f908d307937e329a65950d0d50507e0f",
+      "target_sha256": "8040e44400cdb37bf9288978aec43cd6f908d307937e329a65950d0d50507e0f",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/CONTRIBUTING.md",
+      "destination": "docs/migraciones/tesis-mti/origen/CONTRIBUTING.md",
+      "source_sha256": "7ba2a9de88f0023f3656f10935307efb4f9a2e29b0dc119b0c2d6011e6ad8c6d",
+      "target_sha256": "7ba2a9de88f0023f3656f10935307efb4f9a2e29b0dc119b0c2d6011e6ad8c6d",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/docs/auditoria_tesis-mti_20260913.md",
+      "destination": "docs/migraciones/tesis-mti/historico/auditoria_tesis-mti_20260913.md",
+      "source_sha256": "216e2474173936869ecd87d1203ad8ef51a448abb6b2e5476f21beaa0598d586",
+      "target_sha256": "62e19b0729eccb14611f9be4b2e99f51b9ad1ef84cb5ddab09663f1236044e0f",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/docs/ejecucion_tesis-mti_20260913.md",
+      "destination": "docs/migraciones/tesis-mti/historico/ejecucion_tesis-mti_20260913.md",
+      "source_sha256": "75e33f5c35311d2f820507f73ae9a9ef02243038adcb17152d2ae6a8ae23d05d",
+      "target_sha256": "75e33f5c35311d2f820507f73ae9a9ef02243038adcb17152d2ae6a8ae23d05d",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/docs/estado_tesis-mti_20260913.md",
+      "destination": "docs/migraciones/tesis-mti/historico/estado_tesis-mti_20260913.md",
+      "source_sha256": "7e6c4c8688e71a0bb4782bb47ecaf2f18729be437cd8baf635f665ec8efb13ee",
+      "target_sha256": "7e6c4c8688e71a0bb4782bb47ecaf2f18729be437cd8baf635f665ec8efb13ee",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/docs/plan_refactor_tesis-mti_luna_20260913.md",
+      "destination": "docs/migraciones/tesis-mti/historico/plan_refactor_tesis-mti_luna_20260913.md",
+      "source_sha256": "3a9b698b250ffa1a701ad02402f3f3a9fb9de913eba3e50808ce9c4857eb7bda",
+      "target_sha256": "b7530c00908448bcf473413338dd1b2299d094b7e1b0a7c4868af4162661a590",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/docs/post_auditoria_tesis-mti_20260913.md",
+      "destination": "docs/migraciones/tesis-mti/historico/post_auditoria_tesis-mti_20260913.md",
+      "source_sha256": "9592102f1aa05f6f735dcf2e807e5d624ff3bbcb1741aa511934a71f5afc7fab",
+      "target_sha256": "9592102f1aa05f6f735dcf2e807e5d624ff3bbcb1741aa511934a71f5afc7fab",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/docs/precheck_tesis-mti_20260913.md",
+      "destination": "docs/migraciones/tesis-mti/historico/precheck_tesis-mti_20260913.md",
+      "source_sha256": "45c655bab5d2116205a5e1a8ff81bd74d2a17139a4f2af12dcf62033948f46df",
+      "target_sha256": "3abe2f07f36b284db5714c2d47eb7dd172a19ed295a35b53083e20966ffd90b8",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/docs/validacion_tesis-mti_20260913.md",
+      "destination": "docs/migraciones/tesis-mti/historico/validacion_tesis-mti_20260913.md",
+      "source_sha256": "adb8fa04cc342a302ce2f4d6c2cfdf7456fec29458a93fcc324e520939ce878a",
+      "target_sha256": "aaeb5b3c4c9fb187d9e0e2761352fbd3591402ab6becd45912abca177a626429",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/prompts/auditoria_skill_mrti.md",
+      "destination": "prompts/dominios/academia/tesis-mti/historicos/auditoria_skill_mrti.md",
+      "source_sha256": "a195cf27c92cdf97fc8864afa02514df5a7edb83f8ca9d6e2e8f999cfaccead2",
+      "target_sha256": "952341321df7a2454b8f67e14a564c3809f44bd6ff747992fa34610fbc7d8402",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/prompts/auditoria_skill_mrti_resultado.md",
+      "destination": "prompts/dominios/academia/tesis-mti/historicos/auditoria_skill_mrti_resultado.md",
+      "source_sha256": "223deefe09bc9f4abe57e0ed8a3d024901f64508c68f7c3decf35009969e14b2",
+      "target_sha256": "d9b1853cecc4511f6de39105c7858e7e1c3b25b13082732f4c84096ac074bfd6",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/prompts/paso1-precheck.md",
+      "destination": "prompts/dominios/academia/tesis-mti/historicos/paso1-precheck.md",
+      "source_sha256": "fc168a3f07605223018a891ec0008c3209879b218d1e6f4031ae0b9705b73d2d",
+      "target_sha256": "edbf14903ad9aa442f7dd8527fccb108757d47bd57301746283d66403a78341a",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/prompts/paso2-auditoria.md",
+      "destination": "prompts/dominios/academia/tesis-mti/historicos/paso2-auditoria.md",
+      "source_sha256": "800e5ed539c627feb5ad224f707f7341ca30095ae3b52757ec9e2e89ab63d295",
+      "target_sha256": "be1055397e79c354436b4c06ae7dac04ce56da5a6aa1ad7d05e313c86f8fdbf4",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/prompts/paso3-refactorizar.md",
+      "destination": "prompts/dominios/academia/tesis-mti/historicos/paso3-refactorizar.md",
+      "source_sha256": "fdb0244b70d9f19dd1778a8577458d0ae88c53629fa85a812599c74f911f8df8",
+      "target_sha256": "e2315d9ab278e25a5e9349cd9ceaf6c29e49603bc5ee4a8dfca935a15c69ef5a",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/prompts/paso4-validacion.md",
+      "destination": "prompts/dominios/academia/tesis-mti/historicos/paso4-validacion.md",
+      "source_sha256": "03e991025c79560a6f74c4d5f284ed35d392b156bc2f24c2ac545392e4fc76b6",
+      "target_sha256": "bbbc1f289779c776185c441937d218834cb081fc283e67d731ec6404f728be59",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/prompts/paso5-post-audit.md",
+      "destination": "prompts/dominios/academia/tesis-mti/historicos/paso5-post-audit.md",
+      "source_sha256": "307893335720c9ea1defa202e25ffa42402bcd128c5cf35b25fcfddb694fcbc3",
+      "target_sha256": "398a022740da65ce2401f6f0b79e6f53eb60c70532439a0e6ecd9841de13bc70",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/README.md",
+      "destination": "skills/academia/tesis-mti/README.md",
+      "source_sha256": "aeb4a2f0862144e509dad88c6c5ea49da195ddd8c17dfff29bd5b4f3cfc685e4",
+      "target_sha256": "668c0a1f8a4b25eb71aa382c4de479d44060ab0e9dd6bceb27fccc1cd08fab3a",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": true
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/skills/checklist_tesis_mti.md",
+      "destination": "skills/academia/tesis-mti/checklist_tesis_mti.md",
+      "source_sha256": "d5f649340118db439700ed01d05d5ba77ae3d0993b5ad0d7354f1818f92003f7",
+      "target_sha256": "ffb13a0fd8a3200d601017d5a53f92c49046aa390004f5dec6906be25c24bfd2",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/skills/citas_referencias_antiplagio_reglas.md",
+      "destination": "skills/academia/tesis-mti/citas_referencias_antiplagio_reglas.md",
+      "source_sha256": "cb279d7e18256f324143fe49cd45603eebab3d1e493bdcfbe97eddc5fcc667b7",
+      "target_sha256": "ba42fbcf89e1b2458d357b99d4cd85aa1ea1a0b085987acde5e34d7559736f84",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/skills/datos_fuentes_chile_reglas.md",
+      "destination": "skills/academia/tesis-mti/datos_fuentes_chile_reglas.md",
+      "source_sha256": "26022764560c2e2ae6e7afc85c310166bfc5c97154e2aa5c1aff6da8f022cf09",
+      "target_sha256": "31cbffb2bb1a1249b8bfda731e5e5a8cbaac43d2d21907b782dd54e91bee0ba1",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/skills/discusion_conclusiones_limitaciones_reglas.md",
+      "destination": "skills/academia/tesis-mti/discusion_conclusiones_limitaciones_reglas.md",
+      "source_sha256": "28c2843137b5765b7ef93857d1eb2536270fde4ce9a32ac929e19b64dc2b5384",
+      "target_sha256": "bedbc3c9f19d452a95fa77f19fb0271471094259969922592690041db7d97c40",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/skills/diseno_software_scripts_reglas.md",
+      "destination": "skills/academia/tesis-mti/diseno_software_scripts_reglas.md",
+      "source_sha256": "be660717dc8abdf6f17dbb93a0ecf7d03d845d3fff793cdbfac04741913e0d64",
+      "target_sha256": "011d037a4c7aa3f3d68715341f3d2a0769136f542e22543e9ba6662b701c2560",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/skills/instrucciones_base_tesis_mti.md",
+      "destination": "skills/academia/tesis-mti/instrucciones_base_tesis_mti.md",
+      "source_sha256": "6c9df9b9cdb4c7df37a16790a28be10d539f1bc7a9f3447becf5dde0362316a0",
+      "target_sha256": "068a3b4c9110991c5ef0d4d8a77770f6d29c7e7347ce2b94182dd216e84d78f6",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": true
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/skills/metodologia_investigacion_reglas.md",
+      "destination": "skills/academia/tesis-mti/metodologia_investigacion_reglas.md",
+      "source_sha256": "2afa2d10552663a28951bc62694b234ae9540880b4640c3b8e55618dd8435694",
+      "target_sha256": "eccd848f11da296e3e79f9edadd236c05bb8cf2db1301268a34ff79f31b87a0b",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/skills/metodologia_tecnica_pipeline_reglas.md",
+      "destination": "skills/academia/tesis-mti/metodologia_tecnica_pipeline_reglas.md",
+      "source_sha256": "b2e6901ea9a1392e2bd955dafbf55ad4931765d21c07ef2289e2b251008b4598",
+      "target_sha256": "b2e6901ea9a1392e2bd955dafbf55ad4931765d21c07ef2289e2b251008b4598",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/skills/problema_objetivos_alcance_reglas.md",
+      "destination": "skills/academia/tesis-mti/problema_objetivos_alcance_reglas.md",
+      "source_sha256": "ddbf9f589798c4f5e4d9c17a7755901895174b85a79cd1cbccb6a7462e1351f8",
+      "target_sha256": "f5ac6c83b920ba72f613258dea8d93587bc5c55c18b369e74e1f6932150cba9c",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/skills/redaccion_academica_tesis_reglas.md",
+      "destination": "skills/academia/tesis-mti/redaccion_academica_tesis_reglas.md",
+      "source_sha256": "3fbb0748ee00a0e871086ef5f49a22be594af85abd4b8e631af53d52d0e60e6e",
+      "target_sha256": "c29d7f6f7ac6e2c3d5a28782750f24b3ee54ec38fbd06c7d05834e0cfbacb400",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/skills/revision_bibliografica_matriz_reglas.md",
+      "destination": "skills/academia/tesis-mti/revision_bibliografica_matriz_reglas.md",
+      "source_sha256": "2e456e33d60e04e6a3926cb0f6213d829c80bf49259f798d680b1641f14fd47e",
+      "target_sha256": "f54bcceb46011d3e0490965a4c1579415827a9612d8fc9760f04410d76ffd5b9",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/templates/chatgpt.md",
+      "destination": "docs/migraciones/tesis-mti/origen/templates/chatgpt.md",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "target_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/templates/claude.md",
+      "destination": "docs/migraciones/tesis-mti/origen/templates/claude.md",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "target_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/templates/gemini.md",
+      "destination": "docs/migraciones/tesis-mti/origen/templates/gemini.md",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "target_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/templates/lmstudio.md",
+      "destination": "docs/migraciones/tesis-mti/origen/templates/lmstudio.md",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "target_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/templates/ollama.md",
+      "destination": "docs/migraciones/tesis-mti/origen/templates/ollama.md",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "target_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/templates/openwebui.md",
+      "destination": "docs/migraciones/tesis-mti/origen/templates/openwebui.md",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "target_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    },
+    {
+      "source": "gen-ai-skills-mgtr-ti/VERSION",
+      "destination": "docs/migraciones/tesis-mti/origen/VERSION",
+      "source_sha256": "41700bdb75c06a307069eeff41448a19fa63cc1e4a2ff8904757317305e37870",
+      "target_sha256": "490f3b68dcd1b06214f871011defea830c154b7afb8384470dcfd34bc7f96e4e",
+      "normalization": "UTF-8 sin BOM, LF, sin espacios finales; contenido histórico preservado",
+      "adapted": false
+    }
+  ],
+  "notebooks": [
+    {
+      "source": "skills/academia/analisis_notebook_ciberseguridad.md",
+      "destination": "skills/academia/notebooks/analisis_notebook_ciberseguridad.md",
+      "source_sha256": "001edc45c01f5a091f9c3536c0dbaa40e28ed161051719cca586d2ce483266c9"
+    },
+    {
+      "source": "skills/academia/analisis_notebook_datos_estadistica.md",
+      "destination": "skills/academia/notebooks/analisis_notebook_datos_estadistica.md",
+      "source_sha256": "5f19d7a18d276a42e81d0cc7391afba7dfa7ebaf772aee464cf1d8453c453383"
+    },
+    {
+      "source": "skills/academia/analisis_notebook_ia.md",
+      "destination": "skills/academia/notebooks/analisis_notebook_ia.md",
+      "source_sha256": "779c6b499a8e13d3621d3d8c7f95684c6540522b28561ff64c8b32fb6ff9a6d6"
+    },
+    {
+      "source": "skills/academia/analisis_notebook_matematicas.md",
+      "destination": "skills/academia/notebooks/analisis_notebook_matematicas.md",
+      "source_sha256": "a6aea1723085acf971d52180d11b51978eef0634357e7b8be134d6e847dcc990"
+    },
+    {
+      "source": "skills/academia/analisis_notebook_programacion.md",
+      "destination": "skills/academia/notebooks/analisis_notebook_programacion.md",
+      "source_sha256": "b3024baaa788300473af0c77d73dd9ca109da62d3c54fdcbcc24a1c8dcc614e2"
+    },
+    {
+      "source": "skills/academia/checklist_revision_notebook.md",
+      "destination": "skills/academia/notebooks/checklist_revision_notebook.md",
+      "source_sha256": "9eaf5a0e4be901663dba672bda418d9619e5906f6e92a5cc5710c3c1ad2054dc"
+    },
+    {
+      "source": "skills/academia/instrucciones_base_academia.md",
+      "destination": "skills/academia/notebooks/instrucciones_base_academia.md",
+      "source_sha256": "1d6792e9c69ce3b2dae6c00ffb5e5eddfe8dbec3f2c852c7c678f4324c7357e5"
+    },
+    {
+      "source": "skills/academia/README.md",
+      "destination": "skills/academia/notebooks/README.md",
+      "source_sha256": "65606ca7a3fd23293ee3d43f49049a828c454e62368c0d354fa5dc9c7255cc88"
+    }
+  ],
+  "retirement": "EJECUTADO 2026-10-31: origen completo trasladado a respaldo/gen-ai-skills-mgtr-ti_20261031 mediante Move-Item tras verificar destinos; 35 hashes originales comprobados en el respaldo; origen activo ausente."
+}
