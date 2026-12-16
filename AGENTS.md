@@ -34,7 +34,6 @@ Directorios raíz y su función:
 | `examples/` | Paquetes de integración de referencia para plataformas específicas |
 | `checklists/` | Reservado; sin contenido actualmente |
 | `agents/` | Reservado para uso futuro; sin contenido actualmente |
-| `.agents/`, `.claude/`, `.gemini/` | Copias de `skills/skill-globales/` para Codex y Gemini CLI, Claude Code y Gemini CLI respectivamente; no se editan a mano |
 | `.codex/` | Reservado para uso futuro; sin contenido actualmente |
 
 ## Invariantes de trabajo
@@ -99,7 +98,7 @@ Antes de pedir razonamiento a un modelo, prefiere herramientas deterministas cua
 Orden para llevar un conjunto de cambios a GitHub con los archivos rectores alineados:
 
 1. Editar solo las fuentes (`skills/skill-globales/`, nunca las copias).
-2. Sincronizar las copias con `skills/skill-globales/sincronizar_skills_en_proyecto.ps1` y comprobar que una segunda ejecución no muestra diferencias.
+2. Sincronizar las copias del perfil de usuario (o de otros proyectos) con `skills/skill-globales/sincronizar_skills_en_proyecto.ps1` y comprobar que una segunda ejecución no muestra diferencias. Este repositorio no versiona copias.
 3. Ejecutar `alinear-rectores-proyecto`: detectar, autorizar y aplicar sobre los rectores afectados (`README.md`, `CHANGELOG.md` y los que apunten a rutas modificadas).
 4. Hacer commit del trabajo.
 5. Ejecutar `consolidar-sesion-proyecto`, citando ese commit.
@@ -113,7 +112,7 @@ El flujo no autoriza por sí solo las ediciones, los commits ni el push: cada un
 
 - Mantén texto en UTF-8 sin BOM, LF (siempre, nunca CRLF), newline final y sin espacios finales, conforme a `.editorconfig` y `.gitattributes`.
 - Las skills globales son agnósticas a la tecnología: su contenido no nombra proveedores ni herramientas concretas; el mapeo de rutas por herramienta vive solo en `skills/skill-globales/README.md` y en el script de sincronización.
-- Edita las skills globales solo en `skills/skill-globales/` y luego sincroniza las copias de `.agents/`, `.claude/` y `.gemini/` con `skills/skill-globales/sincronizar_skills_en_proyecto.ps1`.
+- Edita las skills globales solo en `skills/skill-globales/` y luego sincroniza las copias del perfil de usuario o de otros proyectos con `skills/skill-globales/sincronizar_skills_en_proyecto.ps1`; este repositorio no versiona copias.
 - Antes y después de un cambio, revisa el alcance con Git.
 - Ejecuta `git diff --check` para cambios rastreados y verifica rutas, referencias y criterios de aceptación aplicables.
 - Ejecuta validaciones específicas solo cuando estén documentadas para el artefacto afectado o definidas en el plan.

@@ -6,14 +6,38 @@ Skills que todo agente o LLM de trabajo debe tener disponibles, sin importar la 
 
 | Skill | Función |
 |---|---|
+| `descubrir-definir-proyecto` | Define una idea, revisa un cambio de alcance o valida una definición, mediante entrevista en solo lectura |
 | `retomar-sesion-proyecto` | Recupera el contexto operativo de un proyecto (solo lectura) |
 | `alinear-rectores-proyecto` | Detecta y alinea los demás archivos rectores con los cambios, antes de consolidar |
-| `consolidar-sesion-proyecto` | Deja `docs/CONTEXT.md`, `DECISIONS.md` y `HANDOFF.md` para continuar después |
+| `consolidar-sesion-proyecto` | Registra una decisión aprobada o prepara los tres documentos de continuidad para el cierre |
 | `planificar-cambios` | Genera planes atómicos y verificables, sin implementar |
 | `ingenieria-software` | Adaptador del dominio rector `skills/ingenieria-software/` |
 | `auditoria-software` | Auditoría técnica de solo lectura |
 | `auditar-contratos-proyecto` | Auditoría documental de contratos y gobernanza |
 | `precheck-publica-repo` | Revisión previa a publicar un repositorio |
+| `extraer-base-proyecto` | Extrae los fundamentos verificables de un proyecto para reiniciarlo sin heredar soluciones previas |
+| `grill-me` | Interroga la solicitud antes de actuar: investiga, expone supuestos y fija las decisiones que importan |
+| `ponytail` | Busca el cambio más pequeño que resuelve por completo una tarea de código |
+| `find-skills` | Busca, verifica e instala skills de terceros |
+| `playwright` | Automatiza un navegador real desde la terminal |
+| `reverse-engineer-anything` | Ingeniería inversa de binarios, paquetes y aplicaciones a partir de artefactos y evidencia de ejecución |
+
+## Cuándo activar cada skill
+
+Elige por la petición y la evidencia disponible. Las transiciones de esta tabla son independientes y pueden omitirse.
+
+| Solicitud o condición | Acción |
+|---|---|
+| Idea con objetivos abiertos, cambio de alcance incierto o validación conceptual solicitada | Usar descubrimiento en INICIAR, REVISAR o VALIDAR. Leer primero lo que el proyecto ya resolvió. |
+| Recuperar el estado de una sesión anterior | Usar `retomar-sesion-proyecto` en lectura. |
+| Diseñar un cambio suficientemente definido | Usar `planificar-cambios` y el contrato de planificación local. |
+| Ejecutar un plan aprobado o una corrección acotada ya definida | Usar `ingenieria-software` dentro de lo autorizado. Reabrir solo la decisión que impide avanzar. |
+| Evaluar pertinencia y coherencia de documentos / auditar comportamiento técnico | Elegir `auditar-contratos-proyecto` para documentos o `auditoria-software` para código. Un hallazgo puede justificar una propuesta posterior. |
+| Contrastar rectores con cambios concretos | Usar `alinear-rectores-proyecto` en DETECTAR. Para APLICAR, identificar rectores y cambios autorizados. |
+| Registrar un acuerdo aprobado / transferir la sesión | Usar `consolidar-sesion-proyecto` en PUNTUAL o COMPLETA respectivamente. |
+| Preparar la publicación de un repositorio | Usar `precheck-publica-repo` dentro del alcance solicitado. Publicar requiere una instrucción propia. |
+
+Una consulta breve o una corrección localizada puede resolverse directamente. Una recomendación de otra skill es una sugerencia de continuidad. La activación respeta la política del agente y la autorización de la tarea.
 
 ## Flujo
 
@@ -25,13 +49,17 @@ Skills que todo agente o LLM de trabajo debe tener disponibles, sin importar la 
 # En un proyecto: crea .agents\skills, .claude\skills y .gemini\skills en su raíz
 .\sincronizar_skills_en_proyecto.ps1 -Proyecto C:\ruta\al\proyecto -WhatIf   # muestra qué copiaría
 .\sincronizar_skills_en_proyecto.ps1 -Proyecto C:\ruta\al\proyecto           # copia las nuevas; omite con aviso las que difieren
-.\sincronizar_skills_en_proyecto.ps1 -Proyecto C:\ruta\al\proyecto -Force    # sobrescribe las que difieren
+.\sincronizar_skills_en_proyecto.ps1 -Proyecto C:\ruta\al\proyecto -Force    # guarda la versión anterior completa y reemplaza las que difieren
 
 # En el perfil de usuario (~\.claude\skills y ~\.agents\skills)
 .\sincronizar_skills_en_proyecto.ps1
 ```
 
 Solo se copian los directorios que contienen `SKILL.md`. El script no borra skills ajenas en los destinos.
+
+Con `-Force`, cada sustitución deja la instalación anterior, incluidos archivos locales exclusivos y ocultos, en `<destino>/.skill-sync/<id>/<skill>/`. El script muestra la ruta exacta. Prepara la copia entrante y verifica sus archivos con SHA-256 antes de reemplazar. `-WhatIf -Force` permite revisar el alcance sin escribir. Para recuperar una versión, mueve la instalación actual a una carpeta aparte y devuelve el directorio respaldado a su ruta anterior. Revisa los respaldos antes de compartir o versionar el destino, ya que pueden contener material local.
+
+En el perfil de usuario, Gemini CLI descubre la copia de `~/.agents/skills/` que ya instala el comando sin parámetros. Si prefieres exclusivamente la ruta propia de Gemini, utiliza `-Destinos "$HOME/.gemini/skills"`. Este parámetro reemplaza todos los destinos predeterminados. En un proyecto se mantienen las tres ubicaciones históricas. Dentro del mismo nivel, Gemini da prioridad al alias `.agents/skills/`. Comprueba lo que tu sesión descubrió con `/skills reload` y `/skills list`. [Documentación de Gemini CLI](https://geminicli.com/docs/cli/skills/)
 
 ## Dónde lee cada agente (documentación oficial, consultada 2026-10-22)
 
