@@ -1,7 +1,6 @@
 ---
 name: consolidar-sesion-proyecto
 description: "Consolida el estado operativo de una sesión de trabajo en docs/CONTEXT.md, docs/DECISIONS.md y docs/HANDOFF.md para permitir continuidad posterior sin depender de la conversación previa. Usar para el cierre o transferencia de una sesión, o cuando se solicite registrar una decisión aprobada durante la sesión."
-model: sonnet
 ---
 
 # Consolidar sesión de proyecto

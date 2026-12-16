@@ -2,7 +2,7 @@
 
 Use the wrapper script and snapshot often.
 Assume `PWCLI` is set and `pwcli` is an alias for `"$PWCLI"`.
-In this repo, run commands from `output/playwright/<label>/` to keep artifacts contained.
+Run commands from a dedicated output folder (for example `output/playwright/<label>/`) to keep artifacts contained.
 
 ## Standard interaction loop
 

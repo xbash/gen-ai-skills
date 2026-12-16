@@ -5,12 +5,6 @@ description: "Seleccionar assets geoespaciales desde un catálogo STAC de forma 
 
 # Catálogos STAC
 
-## Propósito
-Seleccionar assets geoespaciales desde un catálogo STAC de forma reproducible, y publicar datasets geoespaciales con metadatos STAC para facilitar su descubrimiento e interoperabilidad.
-
-## USAR CUANDO
-La adquisición o selección de datos se realiza mediante un catálogo STAC, o cuando se publique un dataset geoespacial que deba ser descubierto y consumido por terceros de forma interoperable.
-
 ## NO USAR CUANDO
 Los datos ya fueron entregados con procedencia suficiente, la fuente no es STAC, o la publicación no requiere interoperabilidad.
 
@@ -36,7 +30,7 @@ results = catalog.search(
     datetime="2020-01-01/2020-12-31",
     query={"eo:cloud_cover": {"lt": 20}}
 )
-items = list(results.get_items())
+items = list(results.items())
 ```
 
 Registrar: URL del catálogo, colección, parámetros de búsqueda y número de Items devueltos.

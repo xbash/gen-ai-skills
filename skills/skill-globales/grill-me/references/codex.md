@@ -1,4 +1,6 @@
-# Codex adaptations
+# Client adaptations
+
+## Codex
 
 When running in Codex, apply these adaptations to the procedure below.
 They take precedence where tool names, limits, or scratchpad handling differ.
@@ -22,3 +24,17 @@ They take precedence where tool names, limits, or scratchpad handling differ.
   current Codex UI; never invent an unavailable tool.
 - Announce activation in commentary, including whether it caused recon, a
   question round, or a pause.
+
+## Structured question tools
+
+When the client's question tool exposes these fields, apply them:
+
+- At most four questions per call; a wider frontier takes back-to-back calls
+  in the same round.
+- A `header` of 12 characters or fewer, and option labels of 1–5 words.
+- Free-form answers arrive through the tool's automatic "Other"; never add an
+  "Other" option manually.
+- Use `preview` when the options are things to look at: layouts, message
+  formats, competing snippets, directory shapes.
+- Draft `plan.md` in the session scratchpad directory named in the system
+  prompt, when there is one.

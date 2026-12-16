@@ -1,6 +1,6 @@
 ---
 name: descubrir-definir-proyecto
-description: Aclara una idea de proyecto, revisa una decisión que cambió o valida si una definición permite avanzar. Usa una entrevista proporcional cuando la incertidumbre afecta el alcance o la aceptación. Opera en solo lectura.
+description: Aclara una idea de proyecto, revisa una decisión que cambió o valida si una definición permite avanzar. Usa una entrevista proporcional cuando la incertidumbre afecta el alcance o la aceptación. Opera en solo lectura. Usar cuando una idea, un cambio de decisión o una definición todavía no permiten fijar alcance ni criterios de aceptación. No usar para ideas de negocio (descubrir-oportunidad-negocio).
 metadata:
   version: "0.1"
 ---

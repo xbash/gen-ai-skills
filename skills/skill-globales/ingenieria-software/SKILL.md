@@ -1,6 +1,6 @@
 ---
 name: ingenieria-software
-description: "Aplica el dominio rector skills/ingenieria-software para analizar, diseñar, implementar, corregir, probar, documentar, desplegar o mantener software. Úsala en tareas técnicas de ingeniería de software; selecciona solo las reglas pertinentes y respeta las instrucciones locales del proyecto."
+description: "Aplica el dominio rector skills/ingenieria-software para analizar, diseñar, implementar, corregir, probar, documentar, desplegar o mantener software. Úsala en tareas técnicas de ingeniería de software; selecciona solo las reglas pertinentes y respeta las instrucciones locales del proyecto. No usar para auditar artefactos existentes (auditoria-software) ni para planificar cambios (planificar-cambios)."
 ---
 
 # Ingeniería de software

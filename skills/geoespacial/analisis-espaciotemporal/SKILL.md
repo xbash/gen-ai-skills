@@ -5,12 +5,6 @@ description: "Integrar series geoespaciales y covariables temporales de múltipl
 
 # Análisis espaciotemporal
 
-## Propósito
-Integrar series geoespaciales y covariables temporales de múltiples fuentes en una unidad de análisis común, sin incoherencias de escala, frecuencia ni fuga temporal.
-
-## USAR CUANDO
-La pregunta depende de cambio, estacionalidad, seguimiento, series o covariables meteorológicas. También cuando deba construirse una unidad de análisis compuesta como celda-día u otra combinación espaciotemporal.
-
 ## NO USAR CUANDO
 Solo existe una fecha relevante o la dimensión temporal no participa en la decisión analítica.
 
@@ -25,11 +19,7 @@ Establecer explícitamente: unidad espacial (celda de grilla, polígono, punto),
 ### 2. Inventariar frecuencias y resoluciones por fuente
 Para cada fuente registrar: resolución espacial nativa, frecuencia de actualización, zona horaria de los timestamps y cobertura disponible. Las fuentes no pueden combinarse sin armonizar estas dimensiones primero.
 
-Fuentes de referencia habituales para Chile:
-- **ERA5** (ECMWF Reanalysis v5): reanálisis atmosférico global, grilla ~31 km, frecuencia horaria desde 1940. Variables: temperatura 2m, viento a 10m, humedad relativa, precipitación. Al integrarla a una grilla comunal de 200 m, se requiere interpolación espacial o asignación de valor de celda ERA5 más cercana; documentar la decisión.
-- **Sentinel-2**: resolución 10-20 m, revisita ~5 días por satélite (~2-3 días combinado), afectado por nubosidad y humo.
-- **VIIRS I-Band 375 m**: detecciones diarias (hasta 2 veces/día) de anomalías térmicas. Timestamp en UTC; convertir a hora local antes de asignar a un día calendario.
-- **Registros de incendios (CONAF)**: fecha y localización con precisión variable; pueden incluir hora o solo fecha.
+Ejemplo de inventario de fuentes (reanálisis, óptica, fuego activo y registros oficiales): `references/fuentes-ejemplo-chile.md`.
 
 ### 3. Definir reglas de agregación temporal
 Especificar cómo se resume cada variable desde su frecuencia nativa a la frecuencia de la unidad de análisis. Documentar por cada variable: función de agregación, ventana temporal, zona horaria usada y criterio de tratamiento de faltantes.

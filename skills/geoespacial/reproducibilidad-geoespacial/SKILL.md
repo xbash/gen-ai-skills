@@ -5,12 +5,6 @@ description: "Hacer trazables las fuentes, transformaciones, ejecuciones y artef
 
 # Reproducibilidad geoespacial
 
-## Propósito
-Hacer trazables las fuentes, transformaciones, ejecuciones y artefactos geoespaciales para que el dataset, análisis o modelo pueda reconstruirse, auditarse y reutilizarse.
-
-## USAR CUANDO
-Se creen datasets derivados, pipelines, modelos o entregables geoespaciales que deban repetirse, auditarse o compartirse.
-
 ## NO USAR CUANDO
 La actividad sea una exploración efímera sin artefacto reutilizable.
 

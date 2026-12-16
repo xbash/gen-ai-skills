@@ -51,13 +51,6 @@ Use the wrapper script:
 "$PWCLI" screenshot
 ```
 
-If the user prefers a global install, this is also valid:
-
-```bash
-npm install -g @playwright/cli@latest
-playwright-cli --help
-```
-
 ## Core workflow
 
 1. Open the page.
@@ -141,5 +134,13 @@ Open only what you need:
 - Prefer explicit commands over `eval` and `run-code` unless needed.
 - When you do not have a fresh snapshot, use placeholder refs like `eX` and say why; do not bypass refs with `run-code`.
 - Use `--headed` when a visual check will help.
-- When capturing artifacts in this repo, use `output/playwright/` and avoid introducing new top-level artifact folders.
+- When capturing artifacts, use one dedicated output folder (for example `output/playwright/`) and avoid introducing new top-level artifact folders.
 - Default to CLI commands and workflows, not Playwright test specs.
+
+## Output
+
+Report briefly:
+
+- The commands run, in order, and the page or flow they reached.
+- Artifacts saved (screenshots, PDFs, traces) with their paths.
+- What was verified on the page and what could not be checked (stale refs, blocked pages, missing `npx`).

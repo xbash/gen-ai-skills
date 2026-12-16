@@ -5,12 +5,6 @@ description: "Preparar y verificar datos raster y vector para un uso analítico 
 
 # Preparación de datos geoespaciales
 
-## Propósito
-Preparar y verificar datos raster y vector para un uso analítico explícito, garantizando coherencia de CRS, grilla, resolución, nodata y metadatos entre fuentes.
-
-## USAR CUANDO
-Se inspeccionen, conviertan, recorten, reproyecten, remuestreen o alineen datos, o deban comprobarse CRS, grilla, nodata o metadatos antes de integrar fuentes heterogéneas.
-
 ## NO USAR CUANDO
 El dato ya está validado y la tarea solo requiere modelamiento, catálogo STAC o análisis temporal.
 
@@ -29,7 +23,7 @@ Herramientas de inspección:
 No asumir CRS ni unidades; verificar siempre en los metadatos del archivo.
 
 ### 2. Definir el sistema de referencia de trabajo
-Elegir un CRS métrico apropiado para el área de estudio. Para Chile: EPSG:32719 (UTM zona 19S) o EPSG:5361 (SIRGAS-Chile). Definir la grilla objetivo: extensión, resolución y origen. Todas las fuentes deben alinearse a esta grilla antes de integrar.
+Elegir un CRS métrico apropiado para el área de estudio. Por ejemplo, la zona UTM del área o el sistema geodésico oficial del país (ejemplo para Chile en `references/crs-ejemplo-chile.md`). Definir la grilla objetivo: extensión, resolución y origen. Todas las fuentes deben alinearse a esta grilla antes de integrar.
 
 ### 3. Transformaciones raster
 **Reproyección**: usar `gdalwarp -t_srs EPSG:xxxxx` o `rasterio.warp.reproject`. Especificar siempre el CRS de destino.
