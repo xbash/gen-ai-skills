@@ -35,7 +35,7 @@ Biblioteca modular de instrucciones para asistentes de IA, con dominios bajo `sk
 - Dominio `skills/academia/` reorganizado por tareas (SG-12): `notebooks/`, `tesis-mti/` y `evaluacion-cruzada-tesis/`. Está commiteado en `ca98fdc`. El validador oficial de skills no se pudo ejecutar y no hay ensayo con una tesis real (`docs/migraciones/academia/PLAN.md`).
 - Regla `skills/ingenieria-software/estructura_proyecto_reglas.md` (SG-11), commiteada en `ca98fdc`.
 - `VERSION` (versionado en `121fabc`) contiene `v0.10.1`. `CHANGELOG.md` mantiene los cambios bajo `[Unreleased]`.
-- Perfil de usuario sincronizado por última vez el 2026-12-16, tras eliminar los `openai.yaml`, con `sincronizar_skills_en_proyecto.ps1 -Force` en `~/.claude/skills` y `~/.agents/skills`: una segunda ejecución dio «igual» en las 30 copias (15 por destino). Incluye los cambios previos de `alinear-rectores-proyecto`, `auditar-contratos-proyecto`, `ingenieria-software` y el script, commiteados en `121fabc` (SG-18). `~/.gemini/skills` no se sincronizó.
+- Perfil de usuario sincronizado el 2026-12-16 con `sincronizar_skills_en_proyecto.ps1 -Force` en `~/.claude/skills` y `~/.agents/skills` (destinos por defecto) y, con `-Destinos "$HOME\.gemini\skills"`, en `~/.gemini/skills`. Una segunda ejecución dio «igual» en las 45 copias (15 por destino). Incluye los cambios previos de `alinear-rectores-proyecto`, `auditar-contratos-proyecto`, `ingenieria-software` y el script, commiteados en `121fabc` (SG-18). Gemini CLI encuentra cada skill en `~/.gemini/skills` y en `~/.agents/skills`; qué copia carga no se comprobó (`/skills list`).
 
 ## Evidencia operativa vigente
 
