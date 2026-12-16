@@ -1,3 +1,8 @@
+---
+name: reproducibilidad-geoespacial
+description: "Hacer trazables las fuentes, transformaciones, ejecuciones y artefactos geoespaciales para que el dataset, análisis o modelo pueda reconstruirse, auditarse y reutilizarse. Usar cuando se creen datasets derivados, pipelines, modelos o entregables geoespaciales que deban repetirse, auditarse o compartirse."
+---
+
 # Reproducibilidad geoespacial
 
 ## Propósito

@@ -1,3 +1,8 @@
+---
+name: preparacion-datos-geoespaciales
+description: "Preparar y verificar datos raster y vector para un uso analítico explícito, garantizando coherencia de CRS, grilla, resolución, nodata y metadatos entre fuentes. Usar cuando se inspeccionen, conviertan, recorten, reproyecten, remuestreen o alineen datos, o deban comprobarse CRS, grilla, nodata o metadatos antes de integrar fuentes heterogéneas."
+---
+
 # Preparación de datos geoespaciales
 
 ## Propósito
@@ -78,7 +83,7 @@ Datos raster y vector con CRS, grilla y metadatos coherentes entre sí; contrato
 - Verificar nodata tanto en metadatos como en los valores reales del archivo.
 
 ## Conocimiento incluido
-Raster (GeoTIFF, COG), vector (GeoPackage, GeoParquet, Shapefile, GeoJSON), GDAL, rasterio, geopandas, pyproj, shapely, CRS (UTM, SIRGAS), proyecciones, reproyección, recorte, remuestreo (bilinear, nearest neighbor), alineación de grilla, nodata, QA/QC de datasets geoespaciales. `cr2.md` es ambiguo y no se interpreta.
+Raster (GeoTIFF, COG), vector (GeoPackage, GeoParquet, Shapefile, GeoJSON), GDAL, rasterio, geopandas, pyproj, shapely, CRS (UTM, SIRGAS), proyecciones, reproyección, recorte, remuestreo (bilinear, nearest neighbor), alineación de grilla, nodata, QA/QC de datasets geoespaciales.
 
 ## Checklist
 - [ ] CRS, unidades, resolución y nodata verificados en cada fuente.

@@ -1,6 +1,6 @@
 ---
 name: retomar-sesion-proyecto
-description: Recupera y verifica el contexto operativo vigente de un proyecto al iniciar o retomar una sesión con cualquier agente de IA. Lee las instrucciones del proyecto, documentos de continuidad, planes y estado del repositorio; identifica decisiones, pendientes, bloqueos y la próxima acción sin modificar archivos.
+description: Recupera y verifica el contexto operativo vigente de un proyecto al recuperar o retomar una sesión con cualquier agente de IA. Lee las instrucciones del proyecto, documentos de continuidad, planes y estado del repositorio; identifica decisiones, pendientes, bloqueos y la próxima acción sin modificar archivos.
 ---
 
 # Retomar sesión de proyecto
@@ -11,14 +11,14 @@ Reconstruir, desde evidencia verificable, el estado operativo necesario para con
 
 ## Activación y alcance
 
-Aplicar cuando se solicite iniciar, reanudar, recuperar contexto o preparar la continuación de una sesión. Trabajar sobre el workspace activo; si contiene varios proyectos, delimitar el proyecto pertinente a partir de la solicitud y la estructura visible. No asumir rutas absolutas ni que todos los proyectos tienen los mismos documentos.
+Aplicar cuando se solicite recuperar el estado de un proyecto existente o preparar su continuación. Una idea nueva que requiere definir alcance corresponde a descubrimiento. Trabajar sobre el workspace activo; si contiene varios proyectos, delimitar el proyecto pertinente a partir de la solicitud y la estructura visible. No asumir rutas absolutas ni que todos los proyectos tienen los mismos documentos.
 
 ## Procedimiento
 
 ### 1. Identificar el proyecto y sus instrucciones
 
 1. Determinar la raíz del proyecto o subproyecto de trabajo.
-2. Leer las instrucciones `AGENTS.md` aplicables, globales y locales, siguiendo su alcance y precedencia. Si existen archivos de instrucciones propios de cada herramienta, leerlos también y señalar si contradicen a `AGENTS.md`; no asumir cuál prevalece. No interpretar un documento de continuidad como autorización para contrariar esas instrucciones.
+2. Leer las instrucciones aplicables, globales y locales, del archivo de instrucciones del proyecto (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), siguiendo su alcance y precedencia. Si coexisten varios de estos archivos, leerlos todos y señalar si se contradicen; no asumir cuál prevalece. No interpretar un documento de continuidad como autorización para contrariar esas instrucciones.
 3. Identificar nombre, objetivo, componentes relevantes y situación de Git, si existe.
 
 ### 2. Recuperar documentación de continuidad
@@ -28,7 +28,7 @@ Localizar y leer, cuando existan, en este orden funcional:
 - `docs/DECISIONS.md`: acuerdos, restricciones y decisiones aprobadas.
 - `docs/HANDOFF.md`: punto de interrupción, pendientes y bloqueos.
 - `docs/CONTEXT.md`: descripción y estado técnico vigente.
-- `docs/PLAN.md`: acciones, dependencias y criterios de verificación.
+- Plan vigente según el contrato local (`docs/PLAN.md` por defecto): acciones, dependencias y criterios de verificación.
 - `README.md`: alcance, estructura y operación del proyecto.
 - `CHANGELOG.md`: cambios registrados más recientes.
 
@@ -71,7 +71,7 @@ Si el contexto no permite recomendar una acción con confianza, explicitar la in
 - No actualizar `CONTEXT.md`, `DECISIONS.md` ni `HANDOFF.md`: esa responsabilidad pertenece al cierre o consolidación de sesión.
 - No asumir decisiones, resultados, fechas, versiones ni pruebas inexistentes.
 - No divulgar secretos ni reproducir credenciales detectadas durante la inspección.
-- Respetar las instrucciones de seguridad y el alcance de `AGENTS.md`.
+- Respetar las instrucciones de seguridad y el alcance del archivo de instrucciones del proyecto.
 - Esperar autorización explícita antes de ejecutar cambios.
 
 ## Criterio de finalización

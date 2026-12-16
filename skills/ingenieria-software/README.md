@@ -15,12 +15,13 @@ Dominio para diseñar, construir, corregir, revisar, probar, documentar, despleg
 | Refactorizacion | Base + diseno y arquitectura + pruebas y calidad |
 | CI/CD, release o despliegue | Base + DevOps y CI/CD |
 | Revision defensiva | Base + seguridad de codigo + skill tecnica afectada |
-| Auditoría de contratos documentales y gobernanza | Base + `auditar-contratos-proyecto/SKILL.md`; consulta su matriz y plantilla solo al auditar |
+| Auditoría de contratos documentales y gobernanza | Base + `../skill-globales/auditar-contratos-proyecto/SKILL.md`; consulta su matriz y plantilla solo al auditar |
 | Entrega o revision final | Checklist, junto con las skills aplicables |
 | Notebook reproducible (pipeline de datos) | Base + notebooks reproducibles |
 | Script o CLI de pipeline de datos | Base + CLI pipeline |
 | Dashboard de exploración o validación de datos | Base + dashboard de datos |
 | Empaquetar pipeline en Docker | Base + contenedor pipeline |
+| Crear o revisar la estructura de un proyecto app, web o data | Base + estructura de proyecto |
 
 Carga solo las skills tematicas necesarias. No es necesario cargar todo el dominio para una tarea acotada.
 
@@ -48,7 +49,8 @@ Carga solo las skills tematicas necesarias. No es necesario cargar todo el domin
 | `cli_pipeline_reglas.md` | Scripts y herramientas CLI para ejecutar pipelines de datos de forma parametrizable y trazable. |
 | `dashboard_datos_reglas.md` | Dashboards interactivos (Streamlit, Dash, Panel) para explorar y validar datasets. |
 | `contenedor_pipeline_reglas.md` | Empaquetado de pipelines de datos con Docker para reproducibilidad de entorno. |
-| `auditar-contratos-proyecto/SKILL.md` | Auditoría documental contextual de solo lectura; separada de la auditoría técnica general. |
+| `estructura_proyecto_reglas.md` | Directorios mínimos obligatorios (`app`, `data`, `docs`, `src`, `tests`, `logs`, `prompts`, `input`, `output`, `images`) para proyectos app, web y data. |
+| `../skill-globales/auditar-contratos-proyecto/SKILL.md` | Auditoría documental contextual de solo lectura; separada de la auditoría técnica general. |
 
 ## Recomendación práctica
 

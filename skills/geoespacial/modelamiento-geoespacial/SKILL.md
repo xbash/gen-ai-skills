@@ -1,3 +1,8 @@
+---
+name: modelamiento-geoespacial
+description: "Diseñar y evaluar modelos supervisados respetando la estructura espacial y temporal de los datos, con métricas adecuadas al problema y límites de generalización explícitos. Usar cuando existan variable objetivo, predictores y una decisión o predicción que evaluar con un modelo supervisado."
+---
+
 # Modelamiento geoespacial
 
 ## Propósito
