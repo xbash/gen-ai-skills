@@ -1,0 +1,4 @@
+interface:
+  display_name: "Descubrir y definir un proyecto"
+  short_description: "Aclara alcance, revisa acuerdos y valida requisitos"
+  default_prompt: "Usa $descubrir-definir-proyecto para aclarar o validar la definición de mi proyecto a partir de la evidencia disponible."

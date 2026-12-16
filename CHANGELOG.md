@@ -6,12 +6,21 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 
 ### Added
 
+- `skills/academia/tesis-mti/`: integración de los once módulos MTI, con historial y procedencia conservados.
+- `skills/academia/evaluacion-cruzada-tesis/`: preparación neutral de revisión integral por otros LLM y contraste posterior de informes independientes.
+- `skills/ingenieria-software/estructura_proyecto_reglas.md`: estructura mínima de directorios para proyectos app, web y data (`app`, `data`, `docs`, `src`, `tests`, `logs`, `prompts`, `input`, `output`, `images`), enrutada desde el README del dominio.
+
 - Dominio `skills/skill-globales/`: fuente única de las skills globales que todo agente debe tener (8 skills), con `README.md` y el script `sincronizar_skills_en_proyecto.ps1`, que las copia a `.agents/`, `.claude/` y `.gemini/` (versionadas) o al perfil de usuario.
 - Skill `alinear-rectores-proyecto`: detecta y alinea los archivos rectores con los cambios desde el último corte, antes de consolidar la sesión.
 - `.editorconfig` y `.gitattributes` (LF y UTF-8 sin BOM) y la sección «Flujo de cierre» en `AGENTS.md`.
 - `.gitignore` en la raíz (secretos y configuración local, artefactos generados, bases locales, entornos, herramientas locales y archivos del sistema).
+- Dominio `skills/emprendimiento/`: enrutador y cinco skills (descubrir oportunidad, evaluar monetización de corto plazo y negocio de mediano plazo, validar oportunidad comercial y definir MVP), cada una con formato de salida.
+- Skills globales `grill-me`, `playwright`, `reverse-engineer-anything`, `find-skills`, `extraer-base-proyecto` y `ponytail` en `skills/skill-globales/`.
 
 ### Changed
+
+- `academia` se organiza por tareas en `notebooks/`, `tesis-mti/` y `evaluacion-cruzada-tesis/`; el router distingue sus bases y condiciones de carga.
+- Las instrucciones existentes de notebooks se trasladan a `academia/notebooks/` y se actualizan las referencias activas del README raíz.
 
 - Las skills globales se movieron desde `examples/` a `skills/skill-globales/`; su contenido es agnóstico a proveedores y herramientas.
 - `auditar-contratos-proyecto` incorpora contratos rectores de continuidad por nivel, nombres en inglés y criterio de terminaciones de línea; `planificar-cambios` fija `PLAN.md` como plan canónico; `retomar-sesion-proyecto`, `consolidar-sesion-proyecto` y `precheck-publica-repo` cierran huecos de fechas, historial y carpetas de agentes.
@@ -19,6 +28,16 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 - `docs/archivados/` se agrega a `.gitignore` y se quita del índice: el material histórico queda solo en el equipo local. Se eliminaron `docs/archivados/eliminar/` y `docs/archivados/sesiones/`, y las rutas de usuario y un correo personal se depuraron del árbol (el historial ya publicado los conserva).
 - Actualización de documentación y prompts del workflow por dominio, con separación Planner → Executor → Validator.
 - Normalización de los archivos Markdown del proyecto a finales de línea LF. La ejecución documentada se encuentra en `docs/dominios/vision-computadora/normalizacion_markdown_lf_20260910.md`.
+- `geoespacial`: los ocho skills llevan frontmatter (`name`, `description`); los conceptos de `catalogos-stac` pasan a `references/`.
+- `planificar-cambios`, `consolidar-sesion-proyecto` y `reverse-engineer-anything` se dividen en un `SKILL.md` breve y archivos en `references/` o `assets/`.
+- `precheck-publica-repo`, `retomar-sesion-proyecto` y `planificar-cambios` citan el archivo de instrucciones del proyecto (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`); `playwright` usa `SKILL_DIR` y `grill-me` aísla su adaptación de cliente en `references/codex.md`.
+- `consolidar-sesion-proyecto` incorpora la modalidad PUNTUAL para registrar una decisión durante la sesión.
+
+### Removed
+
+- Copias de las skills globales en `.agents/`, `.claude/` y `.gemini/`: el repositorio ya no las versiona; el script las genera en el perfil de usuario o en otros proyectos.
+- Copia duplicada `skills/ingenieria-software/auditar-contratos-proyecto/`; la fuente única es `skills/skill-globales/auditar-contratos-proyecto/`.
+- `skills/geoespacial/cr2.md`, vacío, y sus menciones.
 
 ## [geoespacial-v1.0] - 2026-09-09
 

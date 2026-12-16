@@ -23,7 +23,6 @@ La biblioteca permite cargar solo los archivos necesarios según la tarea, sin m
 gen-ai-skills/
 |-- docs/          # continuidad (CONTEXT, DECISIONS, HANDOFF); archivados/ es local y no se versiona
 |-- examples/      # paquetes y ejemplos de referencia
-|-- .agents/, .claude/, .gemini/  # copias de las skills globales por agente
 |-- prompts/       # prompts de tareas y fases del workflow
 |-- skills/        # dominios reutilizables
 |   |-- skill-globales/  # skills que todo agente debe tener (fuente única)
@@ -41,7 +40,7 @@ gen-ai-skills/
 ## Uso básico
 
 1. **Elige un dominio** en `skills/` y lee su `README.md` para entender qué módulos incluye y cuándo cargar cada uno.
-2. **Carga las instrucciones base** del dominio (`instrucciones_base_*.md`). Establecen el comportamiento general.
+2. **Sigue el router y carga la base pertinente** (`instrucciones_base_*.md`) cuando corresponda. En `academia`, elegir notebooks, tesis MTI o evaluación independiente; esta última no recibe contexto interno de la tesis.
 3. **Agrega el módulo específico** que necesitas para la tarea concreta (p. ej. un archivo `*_reglas.md` o un `SKILL.md`).
 4. **Usa el checklist** al cerrar o revisar (`checklist_*.md`).
 
@@ -49,12 +48,12 @@ gen-ai-skills/
 
 ```
 skills/academia/README.md                        ← punto de entrada
-skills/academia/instrucciones_base_academia.md   ← instrucciones base
-skills/academia/analisis_notebook_ia.md          ← módulo específico
-skills/academia/checklist_revision_notebook.md   ← cierre
+skills/academia/notebooks/instrucciones_base_academia.md   ← instrucciones base
+skills/academia/notebooks/analisis_notebook_ia.md          ← módulo específico
+skills/academia/notebooks/checklist_revision_notebook.md   ← cierre
 ```
 
-Para dominios compuestos (`geoespacial`, `desarrollo-ia`), el `README.md` del dominio actúa como router e indica qué subdirectorios y skills cargar.
+Para dominios compuestos (`academia`, `geoespacial`, `desarrollo-ia`), el `README.md` del dominio actúa como router e indica qué subdirectorios y skills cargar.
 
 Para dominios sensibles (medicina, bienestar, derecho, seguridad, finanzas), los módulos incluyen reglas de prudencia, derivación y límites profesionales que deben mantenerse activos.
 
@@ -70,6 +69,7 @@ Los dominios principales viven en `skills/`:
 - `desarrollo-humano`
 - `desarrollo-ia` (dominio compuesto)
 - `economia-finanzas`
+- `emprendimiento`
 - `filosofia`
 - `fotografias`
 - `geoespacial` (dominio compuesto)
@@ -99,7 +99,7 @@ Los dominios principales viven en `skills/`:
 
 ## Skills globales
 
-[`skills/skill-globales/`](skills/skill-globales/) contiene las skills que todo agente debe tener para retomar, planificar, auditar y cerrar un trabajo, con independencia de la herramienta. Es la fuente única: las copias por agente (`.agents/`, `.claude/`, `.gemini/`) se generan con `sincronizar_skills_en_proyecto.ps1`. Ver [`skills/skill-globales/README.md`](skills/skill-globales/README.md).
+[`skills/skill-globales/`](skills/skill-globales/) contiene las skills que todo agente debe tener para retomar, planificar, auditar y cerrar un trabajo, con independencia de la herramienta. Es la fuente única: las copias por agente se generan con `sincronizar_skills_en_proyecto.ps1` en el perfil de usuario o en otros proyectos; este repositorio no las versiona. Ver [`skills/skill-globales/README.md`](skills/skill-globales/README.md).
 
 ## Ejemplos
 

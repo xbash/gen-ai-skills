@@ -16,9 +16,9 @@ Compared with Matt Pocock's original [grill-me entry point](https://github.com/m
 
 | Area | Original | This fork |
 | --- | --- | --- |
-| Packaging | `grill-me` delegates to a separate `grilling` skill. | The complete procedure and Codex adaptations live in one portable `SKILL.md`. |
+| Packaging | `grill-me` delegates to a separate `grilling` skill. | The complete procedure lives in one portable `SKILL.md`; client-specific adaptations live in `references/codex.md`. |
 | Activation | The `grill-me` entry point requires user invocation. | Requests automatic use before implementation; explicit invocation remains available. |
-| Questions | Numbered Markdown rounds with recommended answers. | Interactive choices through `request_user_input` in Codex or `AskUserQuestion` in Claude Code, with consequences for each option. |
+| Questions | Numbered Markdown rounds with recommended answers. | Interactive choices through the client's question tool, with consequences for each option. |
 | Context | Looks up environmental facts as questions require them. | Starts with reconnaissance and presents a sourced assumptions ledger before the questions. |
 | Decision scope | Walks the decision tree until every branch is visited. | Puts consequential decisions in the question UI and proposes cosmetic choices for the user to veto. |
 | Plan | Does not require a plan artifact. | Drafts and revises a session plan with scope, decisions, and verification steps; Codex keeps it in the conversation when no scratchpad is named. |
@@ -30,27 +30,7 @@ The decision tree, dependency-aware rounds, recommended answers, and rule that t
 
 ## Install
 
-Choose the agent you use. The commands below install the skill for your user account and require Git.
-
-### Codex
-
-```bash
-mkdir -p ~/.agents/skills
-git clone --depth 1 https://github.com/enyonee/grill-me.git ~/.agents/skills/grill-me
-```
-
-The path follows the [official Codex skill documentation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills). If the skill does not appear, restart Codex.
-
-### Claude Code
-
-```bash
-mkdir -p ~/.claude/skills
-git clone --depth 1 https://github.com/enyonee/grill-me.git ~/.claude/skills/grill-me
-```
-
-This is the personal skill location documented by [Claude Code](https://code.claude.com/docs/en/skills#choose-where-skills-load).
-
-You can also install manually: place [SKILL.md](SKILL.md) in a folder named `grill-me` inside your agent's skill directory. The file includes the complete procedure and its license notice.
+This copy is maintained in `skills/skill-globales/grill-me/` of `gen-ai-skills`. Install or update it with `skills/skill-globales/sincronizar_skills_en_proyecto.ps1`, which copies the global skills to the user profile or to a project. See `skills/skill-globales/README.md`.
 
 ## Usage
 
@@ -68,7 +48,7 @@ In **Claude Code**, invoke it as a slash command:
 
 The skill also asks the agent to activate it automatically before implementation tasks. It skips reading, explanations, status checks, and decisions already settled in the conversation.
 
-Use an interactive session with the agent's question UI. In Codex, the skill pauses if `request_user_input` is unavailable; follow its instruction to switch to Plan mode and retry.
+Use an interactive session with the agent's question UI.
 
 ### Example question
 
@@ -100,18 +80,6 @@ Normal permission requirements still apply to irreversible or external actions.
 3. **Resolve consequential decisions.** Ask through the host's question UI, with a recommended answer and the consequences of each option. Defer questions until their prerequisites are settled. Keep cosmetic choices out of the interview.
 4. **Update the plan.** Record the answers and remaining assumptions. Explain what changed.
 5. **Start the work.** Once the decisions are resolved, proceed within the authorized scope without a redundant final confirmation.
-
-## Update
-
-Run the command for your installation:
-
-```bash
-# Codex
-git -C ~/.agents/skills/grill-me pull --ff-only
-
-# Claude Code
-git -C ~/.claude/skills/grill-me pull --ff-only
-```
 
 ## Credits
 

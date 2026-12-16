@@ -1,0 +1,6 @@
+interface:
+  display_name: "Evaluación cruzada de tesis"
+  short_description: "Prepara revisiones independientes y contrasta hallazgos"
+  default_prompt: "Usa $evaluacion-cruzada-tesis en modo PREPARAR para generar un paquete neutral de revisión del manuscrito completo por otro LLM, sin transferir conversaciones ni decisiones internas."
+policy:
+  allow_implicit_invocation: false
