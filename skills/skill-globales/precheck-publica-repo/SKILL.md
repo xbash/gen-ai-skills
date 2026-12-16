@@ -18,7 +18,7 @@ Usar esta skill antes de publicar un repositorio o abrirlo a terceros. El objeti
 ## Flujo recomendado
 
 1. Identificar raíz del repositorio, estado Git, archivos ignorados y remoto de destino.
-2. Revisar `AGENTS.md`, `README.md`, `LICENSE`, `.gitignore`, docs y archivos de configuración.
+2. Revisar el archivo de instrucciones del proyecto (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), `README.md`, `LICENSE`, `.gitignore`, docs y archivos de configuración.
 3. Determinar qué se publicaría realmente: `git ls-files` para lo versionado y `git status --short` para lo pendiente.
 4. Buscar secretos y datos privados con patrones textuales, en el árbol y en el historial.
 5. Buscar artefactos locales o generados que no deban publicarse.

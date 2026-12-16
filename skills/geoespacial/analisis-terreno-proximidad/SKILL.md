@@ -1,3 +1,8 @@
+---
+name: analisis-terreno-proximidad
+description: "Derivar variables de relieve y proximidad con unidades, escala y método explícitos. Usar cuando la pregunta use DEM, pendiente (slope), orientación, rugosidad, distancia a caminos o distancia a poblados."
+---
+
 # Análisis de terreno y proximidad
 
 ## Propósito

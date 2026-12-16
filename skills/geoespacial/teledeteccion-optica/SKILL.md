@@ -1,3 +1,8 @@
+---
+name: teledeteccion-optica
+description: "Construir productos ópticos comparables desde imágenes multiespectrales, incluyendo índices de vegetación, condición superficial e indicadores de fuego activo o área quemada. Usar cuando se procesen bandas, máscaras de nubes, composiciones, normalización o índices espectrales. También cuando se necesite interpretar productos de teledetección en contexto de incendios: fuego activo, área quemada o condición de vegetación."
+---
+
 # Teledetección óptica
 
 ## Propósito

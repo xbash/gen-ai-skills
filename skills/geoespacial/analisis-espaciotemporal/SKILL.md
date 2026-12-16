@@ -1,3 +1,8 @@
+---
+name: analisis-espaciotemporal
+description: "Integrar series geoespaciales y covariables temporales de múltiples fuentes en una unidad de análisis común, sin incoherencias de escala, frecuencia ni fuga temporal. Usar cuando la pregunta depende de cambio, estacionalidad, seguimiento, series o covariables meteorológicas. También cuando deba construirse una unidad de análisis compuesta como celda-día u otra combinación espaciotemporal."
+---
+
 # Análisis espaciotemporal
 
 ## Propósito

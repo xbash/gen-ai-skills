@@ -1,3 +1,8 @@
+---
+name: deep-learning-geoespacial
+description: "Diseñar experimentos de redes neuronales geoespaciales con baseline, evaluación y trazabilidad. Usar cuando existen datos, etiquetas, recursos y un baseline que justifican evaluar una red neuronal."
+---
+
 # Deep learning geoespacial
 
 ## Propósito

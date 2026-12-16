@@ -36,4 +36,4 @@ Carga este README y una skill primaria; añade solo dependencias concretas.
 - Si una red neuronal ya está justificada por datos, recursos y baseline, usa `deep-learning-geoespacial/SKILL.md` como skill primaria; carga modelamiento solo si también se requiere comparación o diseño de familias generales fuera de su contrato.
 - Carga otras skills solo cuando su trigger sea necesario para la tarea.
 
-Distingue hechos, supuestos, resultados, recomendaciones y límites; no inventes CRS, fuentes, endpoints, disponibilidad, benchmarks, hiperparámetros, costos ni resultados. Los formatos, sensores y algoritmos se eligen según el caso y evidencia disponible. `cr2.md` no tiene significado asignado; no se interpreta.
+Distingue hechos, supuestos, resultados, recomendaciones y límites; no inventes CRS, fuentes, endpoints, disponibilidad, benchmarks, hiperparámetros, costos ni resultados. Los formatos, sensores y algoritmos se eligen según el caso y evidencia disponible.
