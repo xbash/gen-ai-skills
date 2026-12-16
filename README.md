@@ -22,7 +22,6 @@ La biblioteca permite cargar solo los archivos necesarios según la tarea, sin m
 ```text
 gen-ai-skills/
 |-- docs/          # continuidad (CONTEXT, DECISIONS, HANDOFF); archivados/ es local y no se versiona
-|-- examples/      # paquetes y ejemplos de referencia
 |-- prompts/       # prompts de tareas y fases del workflow
 |-- skills/        # dominios reutilizables
 |   |-- skill-globales/  # skills que todo agente debe tener (fuente única)
@@ -101,14 +100,8 @@ Los dominios principales viven en `skills/`:
 
 [`skills/skill-globales/`](skills/skill-globales/) contiene las skills que todo agente debe tener para retomar, planificar, auditar y cerrar un trabajo, con independencia de la herramienta. Es la fuente única: las copias por agente se generan con `sincronizar_skills_en_proyecto.ps1` en el perfil de usuario o en otros proyectos; este repositorio no las versiona. Ver [`skills/skill-globales/README.md`](skills/skill-globales/README.md).
 
-## Ejemplos
-
-[`examples/`](examples/) contiene paquetes de integración para plataformas específicas. Ver [`examples/README.md`](examples/README.md).
-
 ## Documentación adicional
 
-- [`CONTRIBUTING.md`](CONTRIBUTING.md): reglas de contribución, diseño de dominios y flujo de cambios.
-- [`SECURITY.md`](SECURITY.md): límites de seguridad y tratamiento de contenido externo.
 - [`docs/`](docs/): documentos de continuidad del repositorio (`CONTEXT.md`, `DECISIONS.md` y `HANDOFF.md`). El material histórico (auditorías, planes y reportes por dominio) está en `docs/archivados/`, que se ignora en `.gitignore` y no se sincroniza con GitHub: solo existe en el equipo local.
 
 ## Workflow de mantenimiento

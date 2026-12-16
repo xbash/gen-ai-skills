@@ -12,8 +12,6 @@ Consulta solo lo necesario para la tarea:
 
 - `README.md`: propósito, estructura y uso de la biblioteca.
 - `skills/skill-globales/README.md`: skills globales, flujo de sincronización y rutas por agente.
-- `CONTRIBUTING.md`: reglas de contribución y cambio de dominios.
-- `SECURITY.md`: límites de seguridad y tratamiento de contenido externo.
 - `workflows/workflow_skills_dominio_v1.1.md`: flujo para auditar o evolucionar un dominio bajo `skills/`.
 - `prompts/GUIA_EJECUCION_PROMPTS.md`: punto de entrada operacional del workflow; mapa de prompts por fase, modelo y esfuerzo.
 
@@ -31,7 +29,6 @@ Directorios raíz y su función:
 | `workflows/` | Workflows documentados del proceso de mantenimiento |
 | `templates/` | Plantillas de carga adaptadas por plataforma |
 | `docs/` | Documentos de continuidad (`CONTEXT.md`, `DECISIONS.md`, `HANDOFF.md`); `docs/archivados/` es histórico local y no se versiona |
-| `examples/` | Paquetes de integración de referencia para plataformas específicas |
 | `checklists/` | Reservado; sin contenido actualmente |
 | `agents/` | Reservado para uso futuro; sin contenido actualmente |
 | `.codex/` | Reservado para uso futuro; sin contenido actualmente |

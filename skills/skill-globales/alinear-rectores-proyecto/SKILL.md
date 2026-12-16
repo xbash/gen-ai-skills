@@ -24,14 +24,14 @@ Si la solicitud no indica el modo, usa DETECTAR. Una recomendación o un plan no
 ## Procedimiento
 
 1. **Ubicar el proyecto.** Determina la raíz, los componentes (subdirectorios con README, instrucciones o documentación propios), las instrucciones aplicables (`AGENTS.md` y los archivos de instrucciones propios de cada herramienta) y el estado Git. Si el proyecto declara un mapa de dependencias entre archivos y documentos (por ejemplo una tabla «qué alimenta qué», un manifiesto o un documento de estructura), úsalo como fuente.
-2. **Fijar el punto de corte.** Usa el commit o la fecha de corte de `docs/HANDOFF.md` y `docs/CONTEXT.md`. Si no constan, usa la fecha de la última modificación de esos documentos. Si no hay ninguna referencia, decláralo y acota el alcance con quien dirige el proyecto; no inventes un corte.
-3. **Listar lo cambiado desde el corte.** Con Git: `git diff --name-status <corte>..HEAD` y `git status --short`. Sin Git: archivos modificados después de la fecha de corte. Agrupa los cambios por componente.
+2. **Determinar la base de comparación.** Identifica el corte solicitado o el declarado en el handoff y el contexto vigentes del componente. Para un commit, resuélvelo a un SHA con `git rev-parse --verify <ref>^{commit}` y verifica su pertenencia a la historia actual con `git merge-base --is-ancestor <sha> HEAD` (salida 0). Comprueba también si el corte incluía cambios locales. Un commit solo reproduce lo que estaba confirmado. Si los documentos discrepan, falta historia o el commit pertenece a otra rama, declara la incertidumbre y usa únicamente evidencia atribuible.
+3. **Inventariar cambios y cobertura.** Con base confirmada, revisar `git diff --name-status <sha> HEAD` y `git status --short --untracked-files=all` para distinguir cambios confirmados, preparados, sin preparar y archivos nuevos. Con una fecha explícita, registra zona y precisión, y corrobora con historial, inventario o copias fechadas. La fecha de modificación del documento por sí sola es un indicio débil. Sin base verificable, reporta «corte no verificado», usa un rango o lista aportada y limita las conclusiones a los cambios observables. Sin Git, contrasta inventarios cuando existan y declara qué eliminaciones o renombres quedan sin verificar. Agrupa por componente.
 4. **Localizar los rectores afectados**, con herramientas deterministas antes que con razonamiento:
    - el rector del componente: README, instrucciones y `docs/` del componente, subiendo por el árbol;
    - los documentos que citan la ruta, el script, la función, la variable, el parámetro o el identificador (requisito, decisión, tarea) que cambió, mediante búsqueda de texto;
    - los rectores transversales según el tipo de cambio: changelog y versión (cambio de comportamiento o publicable), requisitos (cambio de alcance o de criterio de aceptación), guías de flujos u operación (scripts, pasos, comandos), estructura o manifiesto (archivos agregados, movidos o eliminados), datos, modelo o riesgos (según el proyecto).
 
-   Evalúa variantes de nombre y de ubicación por su función.
+   Identifica el registro de riesgos por su función y alcance, incluidos `RISK.md` y `RISKS.md`. Si coexisten sin autoridad clara, informa ambas rutas y deja pendiente la acción afectada.
 5. **Contrastar cada rector candidato con la evidencia** (código, configuración, salidas, otros documentos). Clasifícalo: `ACTUALIZADO` (ya refleja el cambio), `DESACTUALIZADO` (omite o contradice lo cambiado), `NO_VERIFICADO` (evidencia insuficiente) o `NO_AFECTADO`.
 6. **Elaborar el plan.** Una acción por rector, con identificador `ALR-NN`, y estos campos: rector, cambio observado y su evidencia (archivo o commit), texto que debe cambiar, cambio mínimo propuesto, prioridad (`P0`, `P1`, `P2`), estado (`READY`, `REQUIRES_CONFIRMATION`, `BLOCKED`) y criterio de aceptación verificable. Una acción `READY` no debe depender de decisiones abiertas.
 7. **En modo APLICAR**, ejecuta solo las acciones aprobadas: edita lo mínimo, conserva el formato, los identificadores y el estilo del archivo, y comprueba cada criterio de aceptación. En un changelog se agregan entradas; no se reordena ni se reescribe lo existente. No hagas commit.
@@ -51,7 +51,7 @@ Si la solicitud no indica el modo, usa DETECTAR. Una recomendación o un plan no
 
 Responde en español, de forma breve, con:
 
-1. Alcance y punto de corte, con la evidencia que lo sustenta.
+1. Alcance, base utilizada, procedencia y confianza (confirmada, aproximada o no verificada), con su justificación.
 2. Cambios desde el corte, agrupados por componente.
 3. Tabla de rectores evaluados con su estado y el plan `ALR-NN`.
 4. Cobertura y límites: qué se buscó, qué no y qué quedó `NO_VERIFICADO`.
@@ -60,4 +60,4 @@ Responde en español, de forma breve, con:
 
 ## Criterio de finalización
 
-En DETECTAR: cada cambio relevante desde el corte está asociado a rectores evaluados o declarado sin rector. En APLICAR: los rectores aprobados reflejan la evidencia y no quedan acciones `READY` sin ejecutar.
+En DETECTAR: cada cambio relevante dentro de la cobertura verificable está asociado a rectores evaluados o declarado sin rector. En APLICAR: los rectores aprobados reflejan la evidencia y no quedan acciones `READY` sin ejecutar.

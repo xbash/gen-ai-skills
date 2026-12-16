@@ -32,7 +32,8 @@ Actuar como adaptador de activación y flujo para el dominio técnico rector `sk
 2. Aplica las instrucciones de mayor prioridad y del proyecto o componente antes que las pautas generales del dominio.
 3. Carga progresivamente README del dominio, base, módulo principal y complementos solo por dependencia concreta.
 4. Si se solicita una auditoría estructurada de artefactos existentes, usa `auditoria-software` cuando esté disponible; esta skill cubre el trabajo de ingeniería más amplio.
-5. No amplíes la tarea a rediseños o refactorizaciones adyacentes sin autorización.
+5. Para ejecutar un plan aprobado o una corrección localizada con alcance claro, continúa con la implementación autorizada. Si aparece una decisión crítica, acota la consulta a esa decisión.
+6. No amplíes la tarea a rediseños o refactorizaciones adyacentes sin autorización.
 
 ## Cierre con evidencia
 
