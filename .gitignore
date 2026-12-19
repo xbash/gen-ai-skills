@@ -7,6 +7,7 @@
 *.p12
 *.pfx
 settings.local.json
+.claude/settings.json
 
 # Artefactos generados
 __pycache__/
