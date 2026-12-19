@@ -16,6 +16,7 @@
 - Un solo estado vigente: se **reemplaza** lo obsoleto, no se acumula «actualización del día X» encima de lo anterior.
 - Lo que se resuelve sale de «pendientes»; lo que deja de ser cierto se corrige o se elimina.
 - Lo que no se puede comprobar se rotula «no verificado» o «por confirmar»; no se completa con suposiciones.
+- La consolidación se escribe antes de su propio commit y de cualquier envío al remoto. Se registra el último commit verificado y se indica que la consolidación va en el commit siguiente. Un envío pendiente figura como próxima acción, no como estado: no se afirma una situación del remoto que el envío dejará obsoleta (por ejemplo, «N commits sin subir»).
 - Cada cifra o afirmación de estado cita, cuando es posible, el archivo o la ejecución que la respalda.
 - Se conservan los identificadores existentes (decisiones, tareas, riesgos) tal como figuran en el proyecto.
 - Se respeta el formato y el estilo de los artefactos existentes; se modifican sólo las secciones afectadas.

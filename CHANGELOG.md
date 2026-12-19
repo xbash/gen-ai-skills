@@ -39,6 +39,7 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 - `AGENTS.md` define cuatro roles independientes del proveedor (Analizador/Diseñador, Planificador, Ejecutor y Revisor/Verificador) en lugar de tres; el modelo de cada rol se asigna en la configuración de cada herramienta. `workflows/workflow_skills_dominio_v1.1.md` y `prompts/ajusta-skills/GUIA_EJECUCION_PROMPTS.md` usan los nuevos roles.
 - `.gitignore` ignora `setup-skills/`.
 - `.gitignore` ignora `.claude/settings.json`, configuración local del agente.
+- `consolidar-sesion-proyecto` registra el último commit verificado y deja el envío al remoto como próxima acción, sin afirmar un estado del remoto que ese envío dejará obsoleto.
 
 ### Removed
 
