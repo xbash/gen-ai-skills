@@ -1,7 +1,7 @@
 # HANDOFF — Punto de entrada para la siguiente sesión
 
 Fecha de corte: 2026-12-19 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `3082c8d`, igual a `origin/main`; esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `ab96980`; esta consolidación va en el commit siguiente. El envío a `origin` es la próxima acción 1. Detalle del árbol en `docs/CONTEXT.md`.
 
 ## Estado actual
 
@@ -10,11 +10,12 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `30
 - Cinco skills globales retiradas; quedan 10 (SG-22). `consolidar-sesion-proyecto` vuelve a no tener `model:` (coincide con `HEAD`).
 - `setup-skills/` y `.claude/settings.json` ignorados (SG-23, SG-25).
 - Cuatro roles en `AGENTS.md` y en el workflow v1.1 (SG-24); subagentes `planificador`, `ejecutor` y `revisor` en `~/.claude/agents/`, probados en Claude Code con una tarea corta cada uno: respetaron su rol (detalle en `docs/CONTEXT.md`); el modelo efectivo de cada uno no se comprobó.
-- Perfil sincronizado el 2026-12-19 en los tres destinos; segunda ejecución sin diferencias (30 copias). Reiniciar la sesión del agente para usar las copias nuevas.
+- Perfil sincronizado el 2026-12-19 en los tres destinos tras `ab96980`; segunda ejecución sin diferencias (30 copias). Reiniciar la sesión del agente para usar las copias nuevas.
+- Flujo de cierre probado en `mgtr-ti-tesis-v43` (2026-12-19): consolidación, commit `1f13ee9`, `precheck-publica-repo` sin hallazgos críticos ni altos y push, cada paso autorizado. La prueba mostró que la consolidación anterior de ese proyecto afirmaba «2 commits sin subir», falso tras el push; de ahí la regla SG-27 en `consolidar-sesion-proyecto` (`ab96980`).
 - Rectores alineados (ALR-01 a ALR-11): `git grep` sin rutas antiguas de `prompts/` ni la sección «Selección eficiente», `git diff --check` limpio y LF en los archivos tocados. Solo validación estática.
 - Publicado: `precheck-publica-repo` sin hallazgos bloqueantes; PR #3 fusionado con merge commit `b4c9b2f` (conserva `c2a69ce` y `13ed1a3`); rama borrada.
 - Roles homologados en Codex CLI y Antigravity (SG-26): reglas globales, subagentes por rol y modelo por defecto de la sesión principal (Astra High, Carbon High).
-- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-26); evidencia en [CONTEXT.md](CONTEXT.md).
+- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-27); evidencia en [CONTEXT.md](CONTEXT.md).
 
 ## Al retomar
 
@@ -24,9 +25,9 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `30
 
 ## Próximas acciones
 
-1. **Commit y push de esta consolidación** en `main` (requiere autorización). Cierre: `main` igual a `origin/main` y árbol limpio.
+1. **Commit de esta consolidación y push de `ab96980` y de ella** en `main` (requiere autorización). Cierre: `main` igual a `origin/main` y árbol limpio.
 2. **Probar los subagentes en Codex CLI y Antigravity** (los prueba el usuario): una tarea corta por rol en cada herramienta. Cierre: cada subagente respeta su rol y se observa qué modelo usó.
-3. **Pendiente anterior que sigue vigente:** probar el flujo `alinear-rectores-proyecto` y `consolidar-sesion-proyecto` en `mgtr-ti-root`. Cierre: resultado observado.
+3. **Observar SG-27** en la próxima consolidación de otro proyecto con envío pendiente. Cierre: el traspaso no afirma un estado del remoto que el envío deje obsoleto.
 
 ## Riesgos, bloqueos y discrepancias
 
