@@ -38,6 +38,7 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 - `prompts/` se reorganiza: los prompts del workflow por fase y su guía pasan a `prompts/ajusta-skills/`; `prompts/archivados/auditoria-dominios/` pasa a `prompts/audita-dominios/`, `prompts/auditoria/` a `prompts/audita-skills/` y `prompts/archivados/auditoria-varios/` a `prompts/audita-skills2/`. `AGENTS.md`, `README.md` y la guía citan las nuevas rutas.
 - `AGENTS.md` define cuatro roles independientes del proveedor (Analizador/Diseñador, Planificador, Ejecutor y Revisor/Verificador) en lugar de tres; el modelo de cada rol se asigna en la configuración de cada herramienta. `workflows/workflow_skills_dominio_v1.1.md` y `prompts/ajusta-skills/GUIA_EJECUCION_PROMPTS.md` usan los nuevos roles.
 - `.gitignore` ignora `setup-skills/`.
+- `.gitignore` ignora `.claude/settings.json`, configuración local del agente.
 
 ### Removed
 
