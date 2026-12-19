@@ -1,6 +1,6 @@
 Aplica estrictamente:
 
-prompts/00_iniciar_workflow_dominio.md
+prompts/ajusta-skills/00_iniciar_workflow_dominio.md
 
 Proyecto:
 C:/rutinas-local/gen-ai-skills-root/gen-ai-skills

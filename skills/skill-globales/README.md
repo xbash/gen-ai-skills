@@ -16,11 +16,6 @@ Skills que todo agente o LLM de trabajo debe tener disponibles, sin importar la 
 | `auditar-contratos-proyecto` | Auditoría documental de contratos y gobernanza |
 | `precheck-publica-repo` | Revisión previa a publicar un repositorio |
 | `extraer-base-proyecto` | Extrae los fundamentos verificables de un proyecto para reiniciarlo sin heredar soluciones previas |
-| `grill-me` | Interroga la solicitud antes de actuar: investiga, expone supuestos y fija las decisiones que importan |
-| `ponytail` | Busca el cambio más pequeño que resuelve por completo una tarea de código |
-| `find-skills` | Busca, verifica e instala skills de terceros |
-| `playwright` | Automatiza un navegador real desde la terminal |
-| `reverse-engineer-anything` | Ingeniería inversa de binarios, paquetes y aplicaciones a partir de artefactos y evidencia de ejecución |
 
 ## Cuándo activar cada skill
 

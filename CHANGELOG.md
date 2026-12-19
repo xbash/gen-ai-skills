@@ -16,6 +16,7 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 - `.gitignore` en la raíz (secretos y configuración local, artefactos generados, bases locales, entornos, herramientas locales y archivos del sistema).
 - Dominio `skills/emprendimiento/`: enrutador y cinco skills (descubrir oportunidad, evaluar monetización de corto plazo y negocio de mediano plazo, validar oportunidad comercial y definir MVP), cada una con formato de salida.
 - Skills globales `grill-me`, `playwright`, `reverse-engineer-anything`, `find-skills`, `extraer-base-proyecto` y `ponytail` en `skills/skill-globales/`.
+- Dominio `skills/arquitectura-soluciones/`: README, base, cuatro módulos (negocio y requisitos, alternativas y decisión, integración y datos, vistas y documentación) y checklist de revisión.
 
 ### Changed
 
@@ -34,6 +35,9 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 - `consolidar-sesion-proyecto` incorpora la modalidad PUNTUAL para registrar una decisión durante la sesión.
 - Mejoras de la auditoría de skills (`docs/plans/PLAN_mejoras_auditoria_skills.md`): `grill-me` se reescribe en inglés, sin licencia incrustada y respetando las reglas de autorización del proyecto, y lleva los campos de su herramienta de preguntas a `references/codex.md`; `ingenieria-software`, `descubrir-definir-proyecto` y `retomar-sesion-proyecto` precisan cuándo usarlas; `consolidar-sesion-proyecto` quita `model: sonnet`; `playwright` elimina la instalación duplicada y la convención de otro repositorio y define su salida; `reverse-engineer-anything` une sus enrutadores, define REA, define su salida y separa `references/offline-artifact-formats.md`; `extraer-base-proyecto` estructura sus pasos y define su salida.
 - `geoespacial`: las ocho skills quitan `## Propósito` y `## USAR CUANDO`, que repetían el `description`; los ejemplos de Chile e incendios pasan a `references/` de `analisis-espaciotemporal`, `preparacion-datos-geoespaciales` y `teledeteccion-optica`; `teledeteccion-optica` resume sus índices en una tabla y `catalogos-stac` usa `items()`.
+- `prompts/` se reorganiza: los prompts del workflow por fase y su guía pasan a `prompts/ajusta-skills/`; `prompts/archivados/auditoria-dominios/` pasa a `prompts/audita-dominios/`, `prompts/auditoria/` a `prompts/audita-skills/` y `prompts/archivados/auditoria-varios/` a `prompts/audita-skills2/`. `AGENTS.md`, `README.md` y la guía citan las nuevas rutas.
+- `AGENTS.md` define cuatro roles independientes del proveedor (Analizador/Diseñador, Planificador, Ejecutor y Revisor/Verificador) en lugar de tres; el modelo de cada rol se asigna en la configuración de cada herramienta. `workflows/workflow_skills_dominio_v1.1.md` y `prompts/ajusta-skills/GUIA_EJECUCION_PROMPTS.md` usan los nuevos roles.
+- `.gitignore` ignora `setup-skills/`.
 
 ### Removed
 
@@ -42,6 +46,8 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 - `skills/geoespacial/cr2.md`, vacío, y sus menciones.
 - `CONTRIBUTING.md`, `SECURITY.md` y `examples/`, por decisión del usuario; `README.md` y `AGENTS.md` ya no los citan.
 - Los 9 `agents/openai.yaml` de `skills/skill-globales/`, adaptadores de un proveedor concreto.
+- Skills globales `grill-me`, `ponytail`, `find-skills`, `playwright` y `reverse-engineer-anything` de `skills/skill-globales/` y de su README.
+- `prompts/mis-prompts/`, `prompts/dominios/academia/tesis-mti/historicos/` y `prompts/archivados/README.md`.
 
 ## [geoespacial-v1.0] - 2026-09-09
 

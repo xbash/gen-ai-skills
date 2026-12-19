@@ -7,24 +7,25 @@ Principio: **Observar → clasificar → razonar → decidir → ejecutar → va
 
 ## Política de modelos
 
-Roles independientes del proveedor (ver `AGENTS.md` sección «Selección eficiente de modelos»):
+Roles independientes del proveedor (ver `AGENTS.md` sección «Roles de trabajo y selección de modelos»):
+- **Analizador/Diseñador**: razonamiento alto — diseño, auditoría y decisiones de impacto.
+- **Planificador**: razonamiento medio — plan determinista, ordenado y verificable.
 - **Ejecutor**: razonamiento bajo — tareas mecánicas, deterministas, alta velocidad.
-- **Analista**: razonamiento medio — análisis acotado, equilibrio costo/calidad.
-- **Arquitecto**: razonamiento alto — diseño, decisiones de impacto, revisión sustantiva.
+- **Revisor/Verificador**: razonamiento alto — revisión sustantiva posterior a la ejecución.
 
 | Trabajo | Rol | Esfuerzo |
 |---|---|---|
 | Inicio/router | Ejecutor | Bajo |
 | PRECHECK | Ejecutor | Bajo |
-| Diseño | Arquitecto | Medio |
-| Auditoría funcional/híbrida | Arquitecto | Medio |
-| Plan determinista | Arquitecto | Medio |
+| Diseño | Analizador | Medio |
+| Auditoría funcional/híbrida | Analizador | Medio |
+| Plan determinista | Planificador | Medio |
 | Ejecución | Ejecutor | Medio |
 | Validación mecánica | Ejecutor | Bajo |
-| Post-refactor | Arquitecto | Medio |
-| Gate excepcional | Arquitecto | Alto |
+| Post-refactor | Revisor | Medio |
+| Gate excepcional | Analizador | Alto |
 
-Arquitecto en esfuerzo alto no es una fase estándar; usar solo ante alto impacto + baja confianza.
+Analizador en esfuerzo alto no es una fase estándar; usar solo ante alto impacto + baja confianza.
 
 ## Parámetros estándar
 ```text
