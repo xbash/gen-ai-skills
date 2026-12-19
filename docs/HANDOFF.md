@@ -1,7 +1,7 @@
 # HANDOFF — Punto de entrada para la siguiente sesión
 
 Fecha de corte: 2026-12-19 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `04294d7`, igual a `origin/main`; esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `4e61601`, igual a `origin/main`; esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
 
 ## Estado actual
 
@@ -13,7 +13,8 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `04
 - Perfil sincronizado el 2026-12-19 en los tres destinos; segunda ejecución sin diferencias (30 copias). Reiniciar la sesión del agente para usar las copias nuevas.
 - Rectores alineados (ALR-01 a ALR-11): `git grep` sin rutas antiguas de `prompts/` ni la sección «Selección eficiente», `git diff --check` limpio y LF en los archivos tocados. Solo validación estática.
 - Publicado: `precheck-publica-repo` sin hallazgos bloqueantes; PR #3 fusionado con merge commit `b4c9b2f` (conserva `c2a69ce` y `13ed1a3`); rama borrada.
-- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-25); evidencia en [CONTEXT.md](CONTEXT.md).
+- Roles homologados en Codex CLI y Antigravity (SG-26): reglas globales, subagentes por rol y modelo por defecto de la sesión principal (Astra High, Carbon High).
+- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-26); evidencia en [CONTEXT.md](CONTEXT.md).
 
 ## Al retomar
 
@@ -24,7 +25,7 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `04
 ## Próximas acciones
 
 1. **Commit y push de esta consolidación** en `main` (requiere autorización). Cierre: `main` igual a `origin/main` y árbol limpio.
-2. **Probar los subagentes** tras reiniciar Claude Code: una tarea corta por rol. Cierre: resultado observado.
+2. **Probar los subagentes** en Claude Code (tras reiniciar), Codex CLI y Antigravity: una tarea corta por rol en cada herramienta. Cierre: cada subagente responde con su modelo y respeta su rol (resultado observado).
 3. **Pendiente anterior que sigue vigente:** probar el flujo `alinear-rectores-proyecto` y `consolidar-sesion-proyecto` en `mgtr-ti-root`. Cierre: resultado observado.
 
 ## Riesgos, bloqueos y discrepancias
@@ -37,6 +38,9 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `04
 - **Material local que no se versiona.** `docs/archivados/` no se versiona, así que un clon nuevo no tiene el plan de IS-GLOBAL.
 - **Prompts sin revisar.** El contenido de los prompts movidos a `prompts/audita-dominios/` y `prompts/audita-skills2/` no se revisó; solo se corrigieron las rutas a `00_iniciar_workflow_dominio.md`. `workflows/workflow_skills_dominio_v1.md` (reemplazado por v1.1) cita prompts que ya no existen en la raíz.
 - **Tres destinos en el perfil.** `~/.gemini/skills` no está entre los destinos por defecto del script: tras cada cambio hay que ejecutar además `-Destinos "$HOME\.gemini\skills" -Force`, o la copia de Gemini quedará desfasada respecto de `~/.agents/skills`.
+- **Reglas de roles duplicadas.** La tabla de roles está copiada en `AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` y `~/.gemini/GEMINI.md`, sin sincronización automática: un cambio exige editar las cuatro.
+- **Roles sin control real de permisos.** En Codex el sandbox de los subagentes se hereda de la sesión principal, y en Antigravity no se verificaron los nombres de herramientas: «solo lectura» del planificador y el revisor depende de sus instrucciones. Tampoco se verificó qué modelo concreto usa Antigravity para `pro` y `flash`.
+- **Nombres de modelos volátiles.** Los modelos de SG-26 cambian cada pocos meses (en diciembre de 2026 se retiraron GPT-5.6 y Gemini 4 Argon); revisar la homologación con cada generación.
 - **Precedencia por agente.** Con el mismo nombre de skill en varios niveles, cada agente resuelve la precedencia de forma distinta.
 
 ## Pendientes de decisión del usuario
@@ -47,5 +51,4 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `04
 - **Dependencia diferida.** Cuándo retomar la dependencia de `ingenieria-software` y `auditoria-software` respecto de `skills/ingenieria-software/` (SG-07).
 - **`~/.codex/skills`.** Cuándo retirarlo (SG-09).
 - **Copias retiradas en el perfil.** Si se borran de `~/.claude/skills` y `~/.agents/skills` las copias de las cinco skills globales retiradas (algunas, como `ponytail`, también llegan por plugins). El script no las borra.
-- **Roles en Gemini.** Qué modelos Gemini cumplen cada rol, tras verificar sus nombres en la documentación oficial, y si se configuran en `~/.gemini/GEMINI.md`.
 - **Historial público.** Si se reescribe el historial para retirar los datos personales ya publicados (no se recomienda por defecto).
