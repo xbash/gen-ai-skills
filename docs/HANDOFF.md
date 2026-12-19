@@ -1,19 +1,19 @@
 # HANDOFF — Punto de entrada para la siguiente sesión
 
 Fecha de corte: 2026-12-19 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `arquitectura-soluciones-roles`: el trabajo está en `c2a69ce` y esta consolidación en el commit siguiente. La rama sale de `main` (`3598147`, igual a la referencia local de `origin/main`), no está publicada ni fusionada. Detalle del árbol en `docs/CONTEXT.md`.
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `04294d7`, igual a `origin/main`; esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
 
 ## Estado actual
 
 - Dominio nuevo `skills/arquitectura-soluciones/` (SG-20).
 - `prompts/` reorganizado en `ajusta-skills/`, `audita-dominios/`, `audita-skills/` y `audita-skills2/` (SG-21); se eliminaron los prompts antiguos.
 - Cinco skills globales retiradas; quedan 10 (SG-22). `consolidar-sesion-proyecto` vuelve a no tener `model:` (coincide con `HEAD`).
-- `setup-skills/` ignorado (SG-23).
+- `setup-skills/` y `.claude/settings.json` ignorados (SG-23, SG-25).
 - Cuatro roles en `AGENTS.md` y en el workflow v1.1 (SG-24); subagentes `planificador`, `ejecutor` y `revisor` creados en `~/.claude/agents/`, sin probar con una tarea.
 - Perfil sincronizado el 2026-12-19 en los tres destinos; segunda ejecución sin diferencias (30 copias). Reiniciar la sesión del agente para usar las copias nuevas.
 - Rectores alineados (ALR-01 a ALR-11): `git grep` sin rutas antiguas de `prompts/` ni la sección «Selección eficiente», `git diff --check` limpio y LF en los archivos tocados. Solo validación estática.
-- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-24); evidencia en [CONTEXT.md](CONTEXT.md).
-- Desvío del «Flujo de cierre» de `AGENTS.md`: la consolidación se redactó antes del commit del trabajo y el perfil se sincronizó después; luego se actualizó para citar `c2a69ce`. `.claude/` quedó fuera del commit.
+- Publicado: `precheck-publica-repo` sin hallazgos bloqueantes; PR #3 fusionado con merge commit `b4c9b2f` (conserva `c2a69ce` y `13ed1a3`); rama borrada.
+- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-25); evidencia en [CONTEXT.md](CONTEXT.md).
 
 ## Al retomar
 
@@ -23,10 +23,9 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `arquitectura
 
 ## Próximas acciones
 
-1. **`precheck-publica-repo`** sobre la rama antes de publicarla. Cierre: sin hallazgos bloqueantes.
-2. **Publicar e integrar** (requiere autorización): push de `arquitectura-soluciones-roles` y fusión en `main`, por PR o avance rápido. Cierre: `main` igual a `origin/main` con ambos commits.
-3. **Probar los subagentes** tras reiniciar Claude Code: una tarea corta por rol. Cierre: resultado observado.
-4. **Pendiente anterior que sigue vigente:** probar el flujo `alinear-rectores-proyecto` y `consolidar-sesion-proyecto` en `mgtr-ti-root`. Cierre: resultado observado.
+1. **Commit y push de esta consolidación** en `main` (requiere autorización). Cierre: `main` igual a `origin/main` y árbol limpio.
+2. **Probar los subagentes** tras reiniciar Claude Code: una tarea corta por rol. Cierre: resultado observado.
+3. **Pendiente anterior que sigue vigente:** probar el flujo `alinear-rectores-proyecto` y `consolidar-sesion-proyecto` en `mgtr-ti-root`. Cierre: resultado observado.
 
 ## Riesgos, bloqueos y discrepancias
 
@@ -47,7 +46,6 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `arquitectura
 - **Reglas aplicables a `skills/skill-globales/`.** Si es un dominio sujeto a las reglas de `AGENTS.md` sobre `SKILL.md`, o un caso exento (`CONTRIBUTING.md` ya no existe).
 - **Dependencia diferida.** Cuándo retomar la dependencia de `ingenieria-software` y `auditoria-software` respecto de `skills/ingenieria-software/` (SG-07).
 - **`~/.codex/skills`.** Cuándo retirarlo (SG-09).
-- **`.claude/settings.json`.** Si se versiona, se ignora o se elimina.
 - **Copias retiradas en el perfil.** Si se borran de `~/.claude/skills` y `~/.agents/skills` las copias de las cinco skills globales retiradas (algunas, como `ponytail`, también llegan por plugins). El script no las borra.
 - **Roles en Gemini.** Qué modelos Gemini cumplen cada rol, tras verificar sus nombres en la documentación oficial, y si se configuran en `~/.gemini/GEMINI.md`.
 - **Historial público.** Si se reescribe el historial para retirar los datos personales ya publicados (no se recomienda por defecto).

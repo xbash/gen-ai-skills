@@ -1,7 +1,7 @@
 # CONTEXT — Estado actual del repositorio
 
 Fecha de corte: 2026-12-19 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `arquitectura-soluciones-roles` en `c2a69ce`, creada desde `main` (`3598147`, igual a la referencia local de `origin/main`; sin `git fetch` en esta sesión). La rama no está publicada ni fusionada en `main`. El PR #2 se fusionó por rebase el 2026-12-16: `22283d7`, `b516182`, `87656e5` y `65ffaaa` pasaron a `ca98fdc`, `672500f`, `91cf0a2` y `121fabc`.
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `04294d7`, igual a `origin/main` (comprobado tras el push del 2026-12-19). El PR #3 (rama `arquitectura-soluciones-roles`, commits `c2a69ce` y `13ed1a3`) se fusionó con merge commit `b4c9b2f`, que conserva sus hashes; la rama se borró en local y en GitHub. `04294d7` ignora `.claude/settings.json` (SG-25). El PR #2 se fusionó por rebase el 2026-12-16: `22283d7`, `b516182`, `87656e5` y `65ffaaa` pasaron a `ca98fdc`, `672500f`, `91cf0a2` y `121fabc`.
 
 ## Proyecto activo
 
@@ -60,10 +60,9 @@ Biblioteca modular de instrucciones para asistentes de IA, con dominios bajo `sk
 
 ## Estado del árbol de trabajo
 
-`git status` (2026-12-19), tras el commit `c2a69ce` y además de esta consolidación:
+`git status` (2026-12-19): limpio, además de esta consolidación.
 
-- **Sin seguimiento:** `.claude/` (`settings.json` y `settings.local.json`; el segundo está en `.gitignore`), excluido del commit a propósito hasta decidir su destino.
 - El archivo local `auditoria_skill_mrti_resultado.md` (SG-18) ya no existe en disco.
-- **Ignorados:** `setup-skills/` (SG-23).
+- **Ignorados:** `setup-skills/` (SG-23) y `.claude/settings.json` y `settings.local.json` (SG-25).
 - **En disco con CRLF**, aunque en el índice están en LF (`git ls-files --eol`): `LICENSE` y `VERSION`.
 - Las menciones a `SECURITY.md` o `CONTRIBUTING.md` que quedan en otras skills se refieren al proyecto revisado, no a este repositorio (SG-18).
