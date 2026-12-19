@@ -26,6 +26,7 @@ node_modules/
 
 # Herramientas locales
 .playwright-mcp/
+setup-skills/
 
 # Sistema operativo
 desktop.ini

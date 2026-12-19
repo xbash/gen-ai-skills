@@ -61,6 +61,7 @@ Para dominios sensibles (medicina, bienestar, derecho, seguridad, finanzas), los
 Los dominios principales viven en `skills/`:
 
 - `academia`
+- `arquitectura-soluciones`
 - `arte-musical`
 - `bienestar`
 - `ciencia-ingenieria-datos`
@@ -106,4 +107,4 @@ Los dominios principales viven en `skills/`:
 
 ## Workflow de mantenimiento
 
-Esta sección es para mantenedores y contribuidores. El flujo vigente parte de [`prompts/GUIA_EJECUCION_PROMPTS.md`](prompts/GUIA_EJECUCION_PROMPTS.md); fases, prompts y gates están documentados en [`workflows/workflow_skills_dominio_v1.1.md`](workflows/workflow_skills_dominio_v1.1.md).
+Esta sección es para mantenedores y contribuidores. El flujo vigente parte de [`prompts/ajusta-skills/GUIA_EJECUCION_PROMPTS.md`](prompts/ajusta-skills/GUIA_EJECUCION_PROMPTS.md); fases, prompts y gates están documentados en [`workflows/workflow_skills_dominio_v1.1.md`](workflows/workflow_skills_dominio_v1.1.md).

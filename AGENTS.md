@@ -13,7 +13,7 @@ Consulta solo lo necesario para la tarea:
 - `README.md`: propósito, estructura y uso de la biblioteca.
 - `skills/skill-globales/README.md`: skills globales, flujo de sincronización y rutas por agente.
 - `workflows/workflow_skills_dominio_v1.1.md`: flujo para auditar o evolucionar un dominio bajo `skills/`.
-- `prompts/GUIA_EJECUCION_PROMPTS.md`: punto de entrada operacional del workflow; mapa de prompts por fase, modelo y esfuerzo.
+- `prompts/ajusta-skills/GUIA_EJECUCION_PROMPTS.md`: punto de entrada operacional del workflow; mapa de prompts por fase, modelo y esfuerzo.
 
 Los archivos bajo `docs/` que contienen contexto, handoff, auditorías, planes, decisiones, pendientes o bitácoras son históricos u operacionales. `docs/archivados/` es material histórico local: está en `.gitignore` y no existe en un clon nuevo. Úsalos solo cuando la tarea requiera explícitamente ese contexto; no los conviertas en reglas permanentes ni los actualices por defecto.
 
@@ -25,7 +25,7 @@ Directorios raíz y su función:
 |---|---|
 | `skills/` | Dominios de instrucciones reutilizables; unidad organizativa principal |
 | `skills/skill-globales/` | Skills que todo agente debe tener (fuente única); se distribuyen con `sincronizar_skills_en_proyecto.ps1` |
-| `prompts/` | Prompts operacionales del workflow, organizados por fase (`*.md` numerados) y por dominio (`dominios/<dominio>/`) |
+| `prompts/` | Prompts operacionales: workflow por fase (`ajusta-skills/`), auditorías por dominio (`audita-dominios/<dominio>/`) y auditoría de skills (`audita-skills/`, `audita-skills2/`) |
 | `workflows/` | Workflows documentados del proceso de mantenimiento |
 | `templates/` | Plantillas de carga adaptadas por plataforma |
 | `docs/` | Documentos de continuidad (`CONTEXT.md`, `DECISIONS.md`, `HANDOFF.md`); `docs/archivados/` es histórico local y no se versiona |
@@ -48,7 +48,7 @@ Directorios raíz y su función:
 - La unidad organizativa normal es `skills/<dominio>/`.
 - En dominios Markdown simples, conserva responsabilidades separadas entre `README.md`, `instrucciones_base_*.md`, módulos `*_reglas.md` y `checklist_*.md`.
 - Carga progresivamente: router o README del dominio, instrucción base, un módulo principal, complementos solo por dependencia concreta y checklist únicamente para revisión o cierre.
-- `prompts/` contiene los prompts operacionales del workflow: archivos numerados por fase en la raíz (`00_*.md` a `10_*.md`) y prompts específicos por dominio en `prompts/dominios/<dominio>/`. El punto de entrada es `prompts/GUIA_EJECUCION_PROMPTS.md`.
+- `prompts/` contiene los prompts operacionales: los del workflow, numerados por fase (`00_*.md` a `10_*.md`), en `prompts/ajusta-skills/`; los de auditoría por dominio en `prompts/audita-dominios/<dominio>/`; y los de auditoría de skills en `prompts/audita-skills/` y `prompts/audita-skills2/`. El punto de entrada es `prompts/ajusta-skills/GUIA_EJECUCION_PROMPTS.md`.
 - No crees `SKILL.md`, subdirectorios, fusiones ni divisiones solo por uniformidad estética.
 - No elimines ni compactes conocimiento especializado sin destino trazable, análisis de referencias, validación y rollback definido.
 
@@ -64,31 +64,23 @@ Para auditorías, rediseños, refactorizaciones o eliminaciones en `skills/`, ap
 
 No infieras beneficios de calidad, cobertura o ahorro de contexto/tokens a partir de una auditoría estática. Requieren tareas representativas y evidencia observada.
 
-## Selección eficiente de modelos
+## Roles de trabajo y selección de modelos
 
-Este proyecto es independiente del proveedor. Usa cualquier modelo estándar clasificándolo por rol según la naturaleza de la tarea. Los tres roles son:
+Este proyecto es independiente del proveedor. El trabajo se reparte en cuatro roles. Cada herramienta asigna a cada rol un modelo concreto en su configuración de usuario, no en este repositorio.
 
-- **Ejecutor**: modelo de razonamiento bajo, optimizado para tareas mecánicas, deterministas y de alta velocidad.
-- **Analista**: modelo de razonamiento medio, equilibrio entre análisis acotado y eficiencia de costo.
-- **Arquitecto**: modelo de razonamiento alto, para diseño, decisiones de impacto, análisis transversal y revisión sustantiva.
+| Rol | Responsabilidad | Razonamiento | Entrega |
+| --- | --- | --- | --- |
+| **Analizador/Diseñador** | Causa raíz, arquitectura, alternativas, trade-offs y decisiones | Alto; medio en iteraciones | Diagnóstico, alternativas y decisión propuesta |
+| **Planificador** | Descomposición en pasos atómicos, dependencias entre archivos y orden de ejecución | Medio; alto si el plan es extenso o riesgoso | Plan verificable con criterios de aceptación |
+| **Ejecutor** | Ediciones ya definidas, scripts, configuración y cambios repetitivos | Bajo; medio en cambios acotados relacionados | Cambios aplicados y su verificación inmediata |
+| **Revisor/Verificador** | Revisión cruzada, casos límite, reproducción, validación y cierre | Alto | Hallazgos con evidencia y puerta `APROBADO`, `CONDICIONADO` o `BLOQUEADO` |
 
-Prefiere siempre el rol menos costoso que pueda completar correctamente la tarea. Distingue volumen de trabajo de complejidad cognitiva: muchos archivos no justifican por sí solos un modelo de mayor capacidad.
-
-| Tipo de trabajo | Rol | Esfuerzo |
-| --- | --- | --- |
-| Inventario, búsqueda, formateo, cambios repetitivos definidos, boilerplate, comandos conocidos y verificaciones mecánicas | Ejecutor | Bajo |
-| Cambios relacionados acotados, análisis local, localización de dependencias, refactor pequeño delimitado o ejecución de un plan aprobado | Ejecutor | Medio |
-| Arquitectura, alternativas, causa raíz compleja, riesgos, impactos, diseño de refactorización, migraciones y revisión técnica sustantiva | Arquitecto | Medio |
-| Alto impacto con baja confianza, evidencia contradictoria, eliminación de conocimiento especializado o cambios metodológicos o de seguridad | Arquitecto | Alto, mediante gate explícito |
-
-Para tareas complejas:
-
-1. usa el Arquitecto para analizar y producir un plan concreto;
-2. divide el plan en operaciones pequeñas y verificables;
-3. asigna al Ejecutor las operaciones mecánicas ya definidas;
-4. vuelve al Arquitecto solo ante ambigüedad relevante, decisiones no cubiertas o problemas arquitectónicos.
-
-Antes de pedir razonamiento a un modelo, prefiere herramientas deterministas cuando resuelvan el problema: búsqueda, Git, validadores, linters, tests, scripts y comprobaciones de formato.
+- Usa el rol menos costoso que pueda completar correctamente la tarea. Distingue volumen de trabajo de complejidad cognitiva: muchos archivos no justifican por sí solos un rol superior.
+- Para tareas complejas: Analizador → Planificador → Ejecutor → Revisor. Las tareas simples pueden omitir fases.
+- El Ejecutor no decide: ante ambigüedad relevante, una decisión no cubierta o una validación fallida, se detiene y devuelve el caso al Analizador.
+- El Revisor no revisa su propio trabajo; cuando sea posible, usa un modelo o proveedor distinto del que ejecutó. El cierre registra qué modelo cumplió cada rol.
+- Alto impacto con baja confianza, evidencia contradictoria, eliminación de conocimiento especializado o cambios metodológicos o de seguridad: Analizador con razonamiento alto, mediante gate explícito. Escala a un modelo de mayor capacidad solo ante bloqueos persistentes.
+- Antes de pedir razonamiento a un modelo, prefiere herramientas deterministas cuando resuelvan el problema: búsqueda, Git, validadores, linters, tests, scripts y comprobaciones de formato.
 
 ## Flujo de cierre
 
