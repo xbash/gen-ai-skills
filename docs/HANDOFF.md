@@ -1,7 +1,7 @@
 # HANDOFF — Punto de entrada para la siguiente sesión
 
 Fecha de corte: 2026-12-19 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `4e61601`, igual a `origin/main`; esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `3082c8d`, igual a `origin/main`; esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
 
 ## Estado actual
 
@@ -9,7 +9,7 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `4e
 - `prompts/` reorganizado en `ajusta-skills/`, `audita-dominios/`, `audita-skills/` y `audita-skills2/` (SG-21); se eliminaron los prompts antiguos.
 - Cinco skills globales retiradas; quedan 10 (SG-22). `consolidar-sesion-proyecto` vuelve a no tener `model:` (coincide con `HEAD`).
 - `setup-skills/` y `.claude/settings.json` ignorados (SG-23, SG-25).
-- Cuatro roles en `AGENTS.md` y en el workflow v1.1 (SG-24); subagentes `planificador`, `ejecutor` y `revisor` creados en `~/.claude/agents/`, sin probar con una tarea.
+- Cuatro roles en `AGENTS.md` y en el workflow v1.1 (SG-24); subagentes `planificador`, `ejecutor` y `revisor` en `~/.claude/agents/`, probados en Claude Code con una tarea corta cada uno: respetaron su rol (detalle en `docs/CONTEXT.md`); el modelo efectivo de cada uno no se comprobó.
 - Perfil sincronizado el 2026-12-19 en los tres destinos; segunda ejecución sin diferencias (30 copias). Reiniciar la sesión del agente para usar las copias nuevas.
 - Rectores alineados (ALR-01 a ALR-11): `git grep` sin rutas antiguas de `prompts/` ni la sección «Selección eficiente», `git diff --check` limpio y LF en los archivos tocados. Solo validación estática.
 - Publicado: `precheck-publica-repo` sin hallazgos bloqueantes; PR #3 fusionado con merge commit `b4c9b2f` (conserva `c2a69ce` y `13ed1a3`); rama borrada.
@@ -25,7 +25,7 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `4e
 ## Próximas acciones
 
 1. **Commit y push de esta consolidación** en `main` (requiere autorización). Cierre: `main` igual a `origin/main` y árbol limpio.
-2. **Probar los subagentes** en Claude Code (tras reiniciar), Codex CLI y Antigravity: una tarea corta por rol en cada herramienta. Cierre: cada subagente responde con su modelo y respeta su rol (resultado observado).
+2. **Probar los subagentes en Codex CLI y Antigravity** (los prueba el usuario): una tarea corta por rol en cada herramienta. Cierre: cada subagente respeta su rol y se observa qué modelo usó.
 3. **Pendiente anterior que sigue vigente:** probar el flujo `alinear-rectores-proyecto` y `consolidar-sesion-proyecto` en `mgtr-ti-root`. Cierre: resultado observado.
 
 ## Riesgos, bloqueos y discrepancias

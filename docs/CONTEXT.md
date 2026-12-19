@@ -1,7 +1,7 @@
 # CONTEXT — Estado actual del repositorio
 
 Fecha de corte: 2026-12-19 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `4e61601`, igual a `origin/main` (comprobado tras el push del 2026-12-19). El PR #3 (rama `arquitectura-soluciones-roles`, commits `c2a69ce` y `13ed1a3`) se fusionó con merge commit `b4c9b2f`, que conserva sus hashes; la rama se borró en local y en GitHub. `04294d7` ignora `.claude/settings.json` (SG-25) y `4e61601` lo registra en `CHANGELOG.md`. El PR #2 se fusionó por rebase el 2026-12-16: `22283d7`, `b516182`, `87656e5` y `65ffaaa` pasaron a `ca98fdc`, `672500f`, `91cf0a2` y `121fabc`.
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `3082c8d`, igual a `origin/main` (comprobado con `git fetch` el 2026-12-19). El PR #3 (rama `arquitectura-soluciones-roles`, commits `c2a69ce` y `13ed1a3`) se fusionó con merge commit `b4c9b2f`, que conserva sus hashes; la rama se borró en local y en GitHub. `04294d7` ignora `.claude/settings.json` (SG-25) y `4e61601` lo registra en `CHANGELOG.md`; `7adcb7a` consolida la homologación de roles y `3082c8d` corrige en `docs/HANDOFF.md` la nota sobre CRLF. El PR #2 se fusionó por rebase el 2026-12-16: `22283d7`, `b516182`, `87656e5` y `65ffaaa` pasaron a `ca98fdc`, `672500f`, `91cf0a2` y `121fabc`.
 
 ## Proyecto activo
 
@@ -12,7 +12,7 @@ Biblioteca modular de instrucciones para asistentes de IA, con dominios bajo `sk
 - Hay 10 skills globales en `skills/skill-globales/`, listadas en su `README.md` (SG-15, SG-22): `alinear-rectores-proyecto`, `auditar-contratos-proyecto`, `auditoria-software`, `consolidar-sesion-proyecto`, `descubrir-definir-proyecto`, `extraer-base-proyecto`, `ingenieria-software`, `planificar-cambios`, `precheck-publica-repo` y `retomar-sesion-proyecto`. `grill-me`, `ponytail`, `find-skills`, `playwright` y `reverse-engineer-anything` se retiraron en `c2a69ce`; los resultados de los planes descritos abajo que las mencionan son históricos.
 - Dominio `skills/arquitectura-soluciones/` (SG-20, commit `c2a69ce`): README, base, cuatro módulos y checklist. Comprobación estática: rutas citadas existentes, LF, sin BOM ni espacios finales. Sin validación funcional.
 - `prompts/` se organiza en `ajusta-skills/`, `audita-dominios/`, `audita-skills/` y `audita-skills2/` (SG-21, commit `c2a69ce`); `AGENTS.md`, `README.md`, la guía y dos `paso0-inicio-router.md` citan las rutas nuevas.
-- Roles de trabajo (SG-24): `AGENTS.md` define cuatro roles agnósticos y el workflow v1.1 y su guía los usan. Fuera del repositorio, `~/.claude/CLAUDE.md` lleva la tabla completa y asigna los modelos de Claude, y `~/.claude/agents/` contiene `planificador`, `ejecutor` y `revisor`; Claude Code los listó como tipos de agente disponibles. Homologación en Codex CLI y Antigravity (SG-26): `~/.codex/AGENTS.md`, `~/.codex/agents/*.toml` (TOML validado con `tomllib`), `~/.codex/config.toml` con `gpt-6.3-astra`/`high` (respaldo `config.toml.bak-20261219`), `~/.gemini/GEMINI.md`, `~/.gemini/config/agents/*.md` y `~/.gemini/antigravity-cli/settings.json` con `"Gemini Carbon (High)"`. Ningún subagente se ha probado con una tarea en ninguna de las tres herramientas.
+- Roles de trabajo (SG-24): `AGENTS.md` define cuatro roles agnósticos y el workflow v1.1 y su guía los usan. Fuera del repositorio, `~/.claude/CLAUDE.md` lleva la tabla completa y asigna los modelos de Claude, y `~/.claude/agents/` contiene `planificador`, `ejecutor` y `revisor`; Claude Code los listó como tipos de agente disponibles. Homologación en Codex CLI y Antigravity (SG-26): `~/.codex/AGENTS.md`, `~/.codex/agents/*.toml` (TOML validado con `tomllib`), `~/.codex/config.toml` con `gpt-6.3-astra`/`high` (respaldo `config.toml.bak-20261219`), `~/.gemini/GEMINI.md`, `~/.gemini/config/agents/*.md` y `~/.gemini/antigravity-cli/settings.json` con `"Gemini Carbon (High)"`. En Claude Code los tres subagentes se probaron el 2026-12-19 con tareas cortas reales: `planificador` entregó un plan sin editar archivos (aplicar los roles en `buscador-normas`); `revisor` revisó ese cambio en solo lectura, dio `CONDICIONADO` con tres hallazgos y, tras corregirlos, `APROBADO`; `ejecutor` aplicó la corrección de `3082c8d` y sus cinco verificaciones, comprobadas después por la sesión principal. No se comprobó qué modelo concreto ejecutó cada subagente. En Codex CLI y Antigravity no se han probado.
 - El repositorio no versiona copias de las skills (SG-13): `.agents/`, `.claude/` y `.gemini/` se eliminaron en `ca98fdc`. `sincronizar_skills_en_proyecto.ps1` copia la fuente al perfil de usuario o a otros proyectos.
 - `docs/plans/PLAN_actualizacion_skills.md` se ejecutó completo (P01–P13, SG-16) y está en `main` (PR #1, fusionado por rebase el 2026-12-15; commits `061e5b9` y `48471a9`). Sus resultados:
   - frontmatter (`name`, `description`) en los 8 skills de `geoespacial`;
@@ -60,7 +60,7 @@ Biblioteca modular de instrucciones para asistentes de IA, con dominios bajo `sk
 
 ## Estado del árbol de trabajo
 
-`git status` (2026-12-19): limpio, además de esta consolidación.
+`git status` (2026-12-19): limpio en `3082c8d`, además de esta consolidación.
 
 - El archivo local `auditoria_skill_mrti_resultado.md` (SG-18) ya no existe en disco.
 - **Ignorados:** `setup-skills/` (SG-23) y `.claude/settings.json` y `settings.local.json` (SG-25).
