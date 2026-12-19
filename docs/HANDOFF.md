@@ -32,7 +32,7 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `4e
 
 - **Cambios previos sin revisión.** Los cambios de `alinear-rectores-proyecto`, `auditar-contratos-proyecto` y su matriz, `ingenieria-software` (paso 5) y el script `.ps1` se commitearon en `121fabc` a pedido del usuario, sin revisión de contenido en esta sesión.
 - **Merge por rebase y hashes nuevos.** Los PR #1 y #2 reescribieron los commits de sus ramas (`002655e`→`69949ba`, `bcc6913`→`c994421`; `22283d7`→`ca98fdc`, `b516182`→`672500f`, `87656e5`→`91cf0a2`, `65ffaaa`→`121fabc`). Ningún archivo versionado cita ya los hashes viejos (`git grep`); solo están en el reflog.
-- **CRLF en disco.** `LICENSE` y `VERSION` siguen en CRLF fuera del índice; Git los normaliza al tocarlos. Las herramientas de edición de Claude en este equipo escriben CRLF: normalizar a LF tras editar.
+- **CRLF en disco.** `LICENSE` y `VERSION` siguen en CRLF fuera del índice; Git los normaliza al tocarlos. Para verificar saltos de línea, usar `git ls-files --eol`: en este Bash, `grep -c $'\r'` dentro de `$(...)` da conteos falsos.
 - **Rutas no verificadas por ejecución.** Las rutas por agente no se comprobaron ejecutando cada agente, y las de Gemini CLI bajo su reemplazo anunciado tampoco están verificadas.
 - **Datos personales en el historial.** Los ya publicados siguen en el historial de `origin/main`; limpiarlo exigiría reescribirlo.
 - **Material local que no se versiona.** `docs/archivados/` no se versiona, así que un clon nuevo no tiene el plan de IS-GLOBAL.
