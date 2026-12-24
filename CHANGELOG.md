@@ -17,6 +17,7 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 - Dominio `skills/emprendimiento/`: enrutador y cinco skills (descubrir oportunidad, evaluar monetización de corto plazo y negocio de mediano plazo, validar oportunidad comercial y definir MVP), cada una con formato de salida.
 - Skills globales `grill-me`, `playwright`, `reverse-engineer-anything`, `find-skills`, `extraer-base-proyecto` y `ponytail` en `skills/skill-globales/`.
 - Dominio `skills/arquitectura-soluciones/`: README, base, cuatro módulos (negocio y requisitos, alternativas y decisión, integración y datos, vistas y documentación) y checklist de revisión.
+- Dominio `skills/oracle-dba-admin/`: operación y diagnóstico de Oracle Database 19c en producción. README (router), base, checklist de cambio y ocho módulos (instalación y actualización, administración, respaldo y recuperación, multitenant, ASM, rendimiento, Data Guard y RAC), redactados a partir de la documentación oficial 19c. Validación estática y revisión por agente; los comandos no se han ejecutado contra una base.
 
 ### Changed
 
@@ -38,6 +39,7 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 - `prompts/` se reorganiza: los prompts del workflow por fase y su guía pasan a `prompts/ajusta-skills/`; `prompts/archivados/auditoria-dominios/` pasa a `prompts/audita-dominios/`, `prompts/auditoria/` a `prompts/audita-skills/` y `prompts/archivados/auditoria-varios/` a `prompts/audita-skills2/`. `AGENTS.md`, `README.md` y la guía citan las nuevas rutas.
 - `AGENTS.md` define cuatro roles independientes del proveedor (Analizador/Diseñador, Planificador, Ejecutor y Revisor/Verificador) en lugar de tres; el modelo de cada rol se asigna en la configuración de cada herramienta. `workflows/workflow_skills_dominio_v1.1.md` y `prompts/ajusta-skills/GUIA_EJECUCION_PROMPTS.md` usan los nuevos roles.
 - `.gitignore` ignora `setup-skills/`.
+- `operaciones-tecnologia/bases_datos_operacion_reglas.md` remite a `oracle-dba-admin` para administración y diagnóstico DBA de Oracle 19c; `README.md` lista el dominio nuevo.
 - `.gitignore` ignora `.claude/settings.json`, configuración local del agente.
 - `consolidar-sesion-proyecto` registra el último commit verificado y deja el envío al remoto como próxima acción, sin afirmar un estado del remoto que ese envío dejará obsoleto.
 

@@ -17,7 +17,7 @@ Aplicar cuando la tarea involucre consultas SQL, operación de bases de datos, O
 
 ## Operación por motor
 
-- En Oracle, considerar `TO_DATE`, NLS, servicios/SCAN, tablespaces, esquemas, sesiones, locks, permisos y planes de ejecución.
+- En Oracle, considerar `TO_DATE`, NLS, servicios/SCAN, tablespaces, esquemas, sesiones, locks, permisos y planes de ejecución. Para administración y diagnóstico DBA de Oracle 19c, usar [`oracle-dba-admin`](../oracle-dba-admin/README.md).
 - En PostgreSQL, considerar `EXPLAIN`, locks, autovacuum, schemas, roles, conexiones, índices y transacciones largas.
 - En SQL Server, considerar planes, locks, isolation level, jobs, linked servers, índices, estadísticas y permisos.
 - Para cualquier motor, validar ambiente antes de ejecutar: QA, staging, producción u otro.

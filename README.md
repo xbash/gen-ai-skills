@@ -80,6 +80,7 @@ Los dominios principales viven en `skills/`:
 - `lenguaje-castellano`
 - `medicina`
 - `operaciones-tecnologia`
+- `oracle-dba-admin`
 - `precheck-publica-repo`
 - `seguridad-appsec`
 - `seguridad-opsec`
