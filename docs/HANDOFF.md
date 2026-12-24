@@ -1,10 +1,11 @@
 # HANDOFF — Punto de entrada para la siguiente sesión
 
-Fecha de corte: 2026-12-19 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `ab96980`; esta consolidación va en el commit siguiente. El envío a `origin` es la próxima acción 1. Detalle del árbol en `docs/CONTEXT.md`.
+Fecha de corte: 2026-12-24 (America/Santiago)
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; último commit verificado `e28f0d2` (dominio `oracle-dba-admin`); esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
 
 ## Estado actual
 
+- Dominio nuevo `skills/oracle-dba-admin/` (SG-28, commit `e28f0d2`): router, base, checklist y ocho módulos para Oracle 19c. Solo validación estática y revisión por agente; ningún comando ejecutado contra una base (detalle en `docs/CONTEXT.md`).
 - Dominio nuevo `skills/arquitectura-soluciones/` (SG-20).
 - `prompts/` reorganizado en `ajusta-skills/`, `audita-dominios/`, `audita-skills/` y `audita-skills2/` (SG-21); se eliminaron los prompts antiguos.
 - Cinco skills globales retiradas; quedan 10 (SG-22). `consolidar-sesion-proyecto` vuelve a no tener `model:` (coincide con `HEAD`).
@@ -15,7 +16,7 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `ab
 - Rectores alineados (ALR-01 a ALR-11): `git grep` sin rutas antiguas de `prompts/` ni la sección «Selección eficiente», `git diff --check` limpio y LF en los archivos tocados. Solo validación estática.
 - Publicado: `precheck-publica-repo` sin hallazgos bloqueantes; PR #3 fusionado con merge commit `b4c9b2f` (conserva `c2a69ce` y `13ed1a3`); rama borrada.
 - Roles homologados en Codex CLI y Antigravity (SG-26): reglas globales, subagentes por rol y modelo por defecto de la sesión principal (Astra High, Carbon High).
-- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-27); evidencia en [CONTEXT.md](CONTEXT.md).
+- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-28); evidencia en [CONTEXT.md](CONTEXT.md).
 
 ## Al retomar
 
@@ -25,12 +26,15 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `ab
 
 ## Próximas acciones
 
-1. **Commit de esta consolidación y push de `ab96980` y de ella** en `main` (requiere autorización). Cierre: `main` igual a `origin/main` y árbol limpio.
-2. **Probar los subagentes en Codex CLI y Antigravity** (los prueba el usuario): una tarea corta por rol en cada herramienta. Cierre: cada subagente respeta su rol y se observa qué modelo usó.
-3. **Observar SG-27** en la próxima consolidación de otro proyecto con envío pendiente. Cierre: el traspaso no afirma un estado del remoto que el envío deje obsoleto.
+1. **Publicar SG-28** según el «Flujo de cierre» de `AGENTS.md` (cada paso requiere autorización): commit de esta consolidación, `precheck-publica-repo` y push. Antes del push, resolver el pendiente de decisión sobre derechos. Cierre: `main` igual a `origin/main` y árbol limpio.
+2. **Probar los procedimientos de `oracle-dba-admin` en un ambiente no productivo** (usuario). Cierre: los módulos usados en producción tienen sus comandos ejecutados.
+3. **Verificar R1 y R2** con el revisor. Cierre: puerta `APROBADO`.
+4. **Probar los subagentes en Codex CLI y Antigravity** (usuario): una tarea corta por rol. Cierre: cada subagente respeta su rol y se observa qué modelo usó.
+5. **Observar SG-27** en la próxima consolidación de otro proyecto con envío pendiente. Cierre: el traspaso no afirma un estado del remoto que el envío deje obsoleto.
 
 ## Riesgos, bloqueos y discrepancias
 
+- **Oracle sin prueba funcional.** Algunos detalles de `oracle-dba-admin` no salen de los libros descargados (por ejemplo, `gv$session.blocking_session`) sino del conocimiento del modelo.
 - **Cambios previos sin revisión.** Los cambios de `alinear-rectores-proyecto`, `auditar-contratos-proyecto` y su matriz, `ingenieria-software` (paso 5) y el script `.ps1` se commitearon en `121fabc` a pedido del usuario, sin revisión de contenido en esta sesión.
 - **Merge por rebase y hashes nuevos.** Los PR #1 y #2 reescribieron los commits de sus ramas (`002655e`→`69949ba`, `bcc6913`→`c994421`; `22283d7`→`ca98fdc`, `b516182`→`672500f`, `87656e5`→`91cf0a2`, `65ffaaa`→`121fabc`). Ningún archivo versionado cita ya los hashes viejos (`git grep`); solo están en el reflog.
 - **CRLF en disco.** `LICENSE` y `VERSION` siguen en CRLF fuera del índice; Git los normaliza al tocarlos. Para verificar saltos de línea, usar `git ls-files --eol`: en este Bash, `grep -c $'\r'` dentro de `$(...)` da conteos falsos.
@@ -46,6 +50,7 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main` en `ab
 
 ## Pendientes de decisión del usuario
 
+- **Publicar `oracle-dba-admin`.** El texto es de redacción propia y los libros quedan fuera; no hubo muestreo completo de copia ni se verificó que la licencia de Oracle permita publicar un derivado.
 - **Versión.** Si se publica una versión, decidir la fuente de verdad entre `VERSION` (`v0.10.1`) y `CHANGELOG.md` `[Unreleased]`.
 - **Validación de `evaluacion-cruzada-tesis`.** Si requiere validación oficial y un ensayo con una tesis real.
 - **Reglas aplicables a `skills/skill-globales/`.** Si es un dominio sujeto a las reglas de `AGENTS.md` sobre `SKILL.md`, o un caso exento (`CONTRIBUTING.md` ya no existe).

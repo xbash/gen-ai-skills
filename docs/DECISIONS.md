@@ -57,6 +57,12 @@ Fecha de corte: 2026-12-19 (America/Santiago)
 | SG-26 | aprobada | 2026-12-19 | Los cuatro roles (SG-24) se homologan en Codex CLI y Antigravity, con modelos verificados en la documentación oficial del 2026-12-19. Codex: Analizador = sesión principal con `gpt-6.3-astra` (`high`, modelo por defecto en `~/.codex/config.toml`); subagentes en `~/.codex/agents/`: `planificador` (`gpt-6.2-sol`, `medium`), `ejecutor` (`gpt-6-luna`, `low`) y `revisor` (`gpt-6.3-astra`, `high`); reglas en `~/.codex/AGENTS.md`. Antigravity: Analizador = sesión principal con Gemini Carbon (High); subagentes en `~/.gemini/config/agents/` con niveles `pro` (planificador, revisor) y `flash` (ejecutor); reglas en `~/.gemini/GEMINI.md`. `~/.claude/CLAUDE.md` lleva la tabla completa de roles. Extiende SG-24. | El usuario usa Codex CLI y Antigravity además de Claude y pidió homologar los roles («configura ambos»; cambio del modelo por defecto aprobado). |
 | SG-27 | aprobada | 2026-12-19 | `consolidar-sesion-proyecto` registra el último commit verificado, indica que la consolidación va en el commit siguiente y deja el envío al remoto como próxima acción; no afirma un estado del remoto que ese envío dejará obsoleto. Regla en `references/principios-y-reglas.md` (commit `ab96980`). | La prueba del flujo de cierre en `mgtr-ti-tesis-v43` encontró un traspaso que daba por pendiente un push ya hecho. El usuario aprobó el ajuste («ajusta consolidar-sesion-proyecto»). |
 
+## Dominio Oracle DBA (2026-12-24)
+
+| ID | Estado | Fecha | Decisión | Motivo |
+|---|---|---|---|---|
+| SG-28 | aprobada | 2026-12-24 | Se crea el dominio `skills/oracle-dba-admin/` para operar y diagnosticar Oracle 19c en producción: ocho áreas (instalación y actualización, administración, respaldo y recuperación, multitenant, ASM, rendimiento, Data Guard y RAC), con redacción propia a partir de los libros oficiales 19c, que quedan fuera del repositorio. Los cursos 12c no son fuente de contenido; Seguridad no es un área. Diseño en `docs/superpowers/specs/2026-12-24-oracle-dba-admin-design.md`. | El usuario opera bases 19c en producción, pidió usar la documentación oficial, fijó las ocho áreas y aprobó el diseño («apruebo el diseño, prepara el plan y genera los módulos»). |
+
 ## Propuestas sin aprobación explícita (el usuario no las contradijo)
 
 - El script de sincronización usa por defecto `~/.claude/skills` y `~/.agents/skills`; `~/.codex/skills` ya no es destino.
