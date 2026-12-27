@@ -1,6 +1,6 @@
 # DECISIONS — Decisiones vigentes
 
-Fecha de corte: 2026-12-19 (America/Santiago)
+Fecha de corte: 2026-12-27 (America/Santiago)
 
 ## Integración de skills globales (IS-GLOBAL-20261011)
 
@@ -62,6 +62,13 @@ Fecha de corte: 2026-12-19 (America/Santiago)
 | ID | Estado | Fecha | Decisión | Motivo |
 |---|---|---|---|---|
 | SG-28 | aprobada | 2026-12-24 | Se crea el dominio `skills/oracle-dba-admin/` para operar y diagnosticar Oracle 19c en producción: ocho áreas (instalación y actualización, administración, respaldo y recuperación, multitenant, ASM, rendimiento, Data Guard y RAC), con redacción propia a partir de los libros oficiales 19c, que quedan fuera del repositorio. Los cursos 12c no son fuente de contenido; Seguridad no es un área. Diseño en `docs/superpowers/specs/2026-12-24-oracle-dba-admin-design.md`. | El usuario opera bases 19c en producción, pidió usar la documentación oficial, fijó las ocho áreas y aprobó el diseño («apruebo el diseño, prepara el plan y genera los módulos»). |
+
+## Skill de enfoque (2026-12-27)
+
+| ID | Estado | Fecha | Decisión | Motivo |
+|---|---|---|---|---|
+| SG-29 | aprobada | 2026-12-27 | Se agrega la skill global `enfocar-tareas-proyecto`, que mantiene el foco durante el trabajo con un tablero en `docs/BOARD.md` del proyecto; quedan 11 skills globales. Trabaja por ciclos (objetivo, pocas tareas, una en curso, cierre con evidencia y bandeja) y para llevar el tablero escribe solo en ese archivo. `retomar-sesion-proyecto` sigue a cargo de cargar el contexto y las decisiones, y `PLAN.md` sigue siendo el plan canónico (SG-06). | El usuario trabaja solo y quiere cerrar pendientes sin perder el foco ni la motivación; propuso el tablero y lo aprobó («sí, reescribe la skill con el tablero en docs/BOARD.md»). |
+| SG-30 | aprobada | 2026-12-27 | La skill se publica por separado, en una rama con PR (PR #4), sin incluir los commits de `oracle-dba-admin`. No resuelve si ese dominio se publica. | La publicación del dominio Oracle sigue pendiente de decisión. Pedido expreso del usuario («sube solo la skill en una rama con PR»). |
 
 ## Propuestas sin aprobación explícita (el usuario no las contradijo)
 
