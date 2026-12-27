@@ -1,11 +1,12 @@
 # HANDOFF — Punto de entrada para la siguiente sesión
 
 Fecha de corte: 2026-12-27 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; último commit verificado `c0b30a5` (integra `origin/main` tras el PR #4); esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; último commit verificado `e863d59` (`retomar` y `consolidar` leen el tablero); esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
 
 ## Estado actual
 
 - Skill global nueva `enfocar-tareas-proyecto` (SG-29): tablero de trabajo por ciclos en `docs/BOARD.md`. Probada con una simulación de seis turnos, antes de los últimos ajustes de redacción; sin uso en un proyecto real. Publicada sola en el PR #4, fusionado con merge commit `08a6e3b` (SG-30); rama borrada.
+- `retomar-sesion-proyecto` y `consolidar-sesion-proyecto` leen el tablero si existe (SG-31, `e863d59`). Solo comprobación estática.
 - Perfil sincronizado el 2026-12-27 en los tres destinos; segunda ejecución sin diferencias (33 copias). Reiniciar la sesión del agente para usar las copias nuevas.
 - Dominio nuevo `skills/oracle-dba-admin/` (SG-28, commit `e28f0d2`): router, base, checklist y ocho módulos para Oracle 19c. Solo validación estática y revisión por agente; ningún comando ejecutado contra una base (detalle en `docs/CONTEXT.md`).
 - Dominio nuevo `skills/arquitectura-soluciones/` (SG-20).
@@ -17,7 +18,7 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 - Rectores alineados (ALR-01 a ALR-11): `git grep` sin rutas antiguas de `prompts/` ni la sección «Selección eficiente», `git diff --check` limpio y LF en los archivos tocados. Solo validación estática.
 - Publicado: `precheck-publica-repo` sin hallazgos bloqueantes; PR #3 fusionado con merge commit `b4c9b2f` (conserva `c2a69ce` y `13ed1a3`); rama borrada.
 - Roles homologados en Codex CLI y Antigravity (SG-26): reglas globales, subagentes por rol y modelo por defecto de la sesión principal (Astra High, Carbon High).
-- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-30); evidencia en [CONTEXT.md](CONTEXT.md).
+- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-31); evidencia en [CONTEXT.md](CONTEXT.md).
 
 ## Al retomar
 
@@ -28,8 +29,8 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 ## Próximas acciones
 
 1. **Decidir la publicación de `oracle-dba-admin`** (usuario; ver pendientes de decisión). Hasta entonces no hacer push de `main`: publicaría `e28f0d2` y `1134901`. Cierre: decisión registrada en `docs/DECISIONS.md`.
-2. **Publicar `main`** según el «Flujo de cierre» de `AGENTS.md` si la decisión anterior lo permite (cada paso requiere autorización): commit de esta consolidación, `precheck-publica-repo` y push. Cierre: `main` igual a `origin/main` y árbol limpio. Si se quiere publicar algo antes de decidir, usar una rama desde `origin/main` con solo esos commits, como en el PR #4.
-3. **Usar `enfocar-tareas-proyecto` en un proyecto real** (usuario) y ajustar lo que falle. Cierre: un ciclo completo cerrado en `docs/BOARD.md` de ese proyecto.
+2. **Publicar `main`** según el «Flujo de cierre» de `AGENTS.md` si la decisión anterior lo permite (cada paso requiere autorización): commit de esta consolidación, `precheck-publica-repo` y push. Cierre: `main` igual a `origin/main` y árbol limpio. Si se quiere publicar algo antes de decidir, usar una rama desde `origin/main` con solo esos commits, como en el PR #4; `e863d59` se publica por esa vía (comprobar su PR en GitHub).
+3. **Usar `enfocar-tareas-proyecto` en un proyecto real** (usuario) y ajustar lo que falle; consolidar y retomar ese proyecto con el tablero abierto. Cierre: un ciclo completo cerrado en su `docs/BOARD.md`, y un traspaso que recoge las tareas abiertas.
 4. **Probar los procedimientos de `oracle-dba-admin` en un ambiente no productivo** (usuario). Cierre: los módulos usados en producción tienen sus comandos ejecutados.
 5. **Verificar R1 y R2** con el revisor. Su texto no está en el repositorio: recuperar el informe de esa revisión o repetirla completa. Cierre: puerta `APROBADO`.
 6. **Probar los subagentes en Codex CLI y Antigravity** (usuario): una tarea corta por rol. Cierre: cada subagente respeta su rol y se observa qué modelo usó.
@@ -38,7 +39,6 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 ## Riesgos, bloqueos y discrepancias
 
 - **`main` local contiene Oracle sin publicar.** Un push de `main` lo haría público en un repositorio abierto; retirarlo después exigiría reescribir el historial.
-- **Tablero fuera de la continuidad.** `retomar-sesion-proyecto` y `consolidar-sesion-proyecto` no leen `docs/BOARD.md`; al retomar un proyecto que lo use, hay que pedir verlo.
 - **Oracle sin prueba funcional.** Algunos detalles de `oracle-dba-admin` no salen de los libros descargados (por ejemplo, `gv$session.blocking_session`) sino del conocimiento del modelo.
 - **Cambios previos sin revisión.** Los cambios de `alinear-rectores-proyecto`, `auditar-contratos-proyecto` y su matriz, `ingenieria-software` (paso 5) y el script `.ps1` se commitearon en `121fabc` a pedido del usuario, sin revisión de contenido en esta sesión.
 - **Merge por rebase y hashes nuevos.** Los PR #1 y #2 reescribieron los commits de sus ramas (`002655e`→`69949ba`, `bcc6913`→`c994421`; `22283d7`→`ca98fdc`, `b516182`→`672500f`, `87656e5`→`91cf0a2`, `65ffaaa`→`121fabc`). Ningún archivo versionado cita ya los hashes viejos (`git grep`); solo están en el reflog.
@@ -56,7 +56,6 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 ## Pendientes de decisión del usuario
 
 - **Publicar `oracle-dba-admin`.** El texto es de redacción propia y los libros quedan fuera; no hubo muestreo completo de copia ni se verificó que la licencia de Oracle permita publicar un derivado.
-- **Tablero y continuidad.** Si `retomar-sesion-proyecto` y `consolidar-sesion-proyecto` deben leer `docs/BOARD.md`.
 - **Versión.** Si se publica una versión, decidir la fuente de verdad entre `VERSION` (`v0.10.1`) y `CHANGELOG.md` `[Unreleased]`.
 - **Validación de `evaluacion-cruzada-tesis`.** Si requiere validación oficial y un ensayo con una tesis real.
 - **Reglas aplicables a `skills/skill-globales/`.** Si es un dominio sujeto a las reglas de `AGENTS.md` sobre `SKILL.md`, o un caso exento (`CONTRIBUTING.md` ya no existe).
