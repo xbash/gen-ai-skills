@@ -29,6 +29,7 @@ Localizar y leer, cuando existan, en este orden funcional:
 - `docs/HANDOFF.md`: punto de interrupción, pendientes y bloqueos.
 - `docs/CONTEXT.md`: descripción y estado técnico vigente.
 - Plan vigente según el contrato local (`docs/PLAN.md` por defecto): acciones, dependencias y criterios de verificación.
+- `docs/BOARD.md`: tablero del ciclo de trabajo, con objetivo, tarea en curso, tareas por hacer, bloqueadas y bandeja. Es opcional: su ausencia no es una carencia de continuidad.
 - `README.md`: alcance, estructura y operación del proyecto.
 - `CHANGELOG.md`: cambios registrados más recientes.
 
@@ -44,11 +45,12 @@ Buscar ubicaciones alternativas razonables si esos archivos no están en `docs/`
 4. Detectar contradicciones entre documentos y estado observado. Tratar la documentación como declaración de intención o historial, y el repositorio como evidencia de implementación; ninguno sustituye por sí solo una validación ausente.
 5. Comparar la fecha de `HANDOFF.md` y `CONTEXT.md` (declarada en el documento o, si falta, la de modificación del archivo) con el historial de Git o con los cambios más recientes del árbol. Si el trabajo es posterior al documento, marcarlo como posiblemente desactualizado y `NO_VERIFICADO`.
 6. Ante una contradicción entre documentos, no establecer una jerarquía inventada: reportar ambas fuentes con su fecha y declarar la discrepancia como pendiente de decisión de quien dirige el proyecto.
-7. Si no hay Git, faltan archivos, o el workspace está inaccesible, indicar la limitación y trabajar solo con lo observable.
+7. Si el tablero tiene un ciclo abierto, contrastar la tarea en curso con los archivos y su criterio de cierre. Si el tablero y el traspaso difieren, aplicar el punto 6.
+8. Si no hay Git, faltan archivos, o el workspace está inaccesible, indicar la limitación y trabajar solo con lo observable.
 
 ### 4. Preparar la continuación
 
-Identificar el último hito verificable, las decisiones aún aplicables, las tareas abiertas ordenadas por prioridad y dependencia, riesgos o bloqueos y una única próxima acción acotada y verificable. Cuando existan identificadores de tareas, conservarlos literalmente. Proponer modelo y esfuerzo de razonamiento adecuados a la complejidad y al costo, sin presentar esa sugerencia como configuración aplicada.
+Identificar el último hito verificable, las decisiones aún aplicables, las tareas abiertas ordenadas por prioridad y dependencia, riesgos o bloqueos y una única próxima acción acotada y verificable. Si hay un ciclo abierto en el tablero, la próxima acción es continuar su tarea en curso, salvo que un bloqueo o una discrepancia lo impida; decir cuál. Cuando existan identificadores de tareas, conservarlos literalmente. Proponer modelo y esfuerzo de razonamiento adecuados a la complejidad y al costo, sin presentar esa sugerencia como configuración aplicada.
 
 ## Salida obligatoria
 
@@ -57,7 +59,7 @@ Entregar en español, de forma breve y estructurada:
 1. **Proyecto:** nombre, alcance y raíz examinada.
 2. **Estado actual:** último avance verificable y evidencia que lo sustenta. Incluir los documentos de continuidad presentes, ausentes y posiblemente desactualizados.
 3. **Decisiones vigentes:** solo las relevantes para continuar.
-4. **Pendientes priorizados:** identificadores, dependencias y criterios de cierre cuando consten.
+4. **Pendientes priorizados:** identificadores, dependencias y criterios de cierre cuando consten. Si hay tablero, indicar primero el objetivo del ciclo, su avance y la tarea en curso; de la bandeja, solo cuántas ideas esperan.
 5. **Riesgos, bloqueos o discrepancias:** indicar qué falta verificar.
 6. **Próxima acción recomendada:** una tarea concreta y acotada.
 7. **Modelo ejecutor sugerido:** modelo y esfuerzo, explicando brevemente el criterio.
@@ -68,7 +70,7 @@ Si el contexto no permite recomendar una acción con confianza, explicitar la in
 
 - Solo lectura: no crear, modificar, mover o eliminar archivos; no instalar paquetes ni alterar configuración, índices o ramas de Git.
 - No ejecutar pruebas, builds ni programas del proyecto que puedan producir efectos secundarios. Permitir únicamente comandos de inspección que no modifiquen el proyecto.
-- No actualizar `CONTEXT.md`, `DECISIONS.md` ni `HANDOFF.md`: esa responsabilidad pertenece al cierre o consolidación de sesión.
+- No actualizar `CONTEXT.md`, `DECISIONS.md` ni `HANDOFF.md`: esa responsabilidad pertenece al cierre o consolidación de sesión. El tablero lo actualiza `enfocar-tareas-proyecto`.
 - No asumir decisiones, resultados, fechas, versiones ni pruebas inexistentes.
 - No divulgar secretos ni reproducir credenciales detectadas durante la inspección.
 - Respetar las instrucciones de seguridad y el alcance del archivo de instrucciones del proyecto.
