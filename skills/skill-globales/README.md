@@ -8,6 +8,7 @@ Skills que todo agente o LLM de trabajo debe tener disponibles, sin importar la 
 |---|---|
 | `descubrir-definir-proyecto` | Define una idea, revisa un cambio de alcance o valida una definición, mediante entrevista en solo lectura |
 | `retomar-sesion-proyecto` | Recupera el contexto operativo de un proyecto (solo lectura) |
+| `enfocar-tareas-proyecto` | Reporte breve para decidir en qué trabajar ahora: estado, pendientes, obstáculos y hasta tres pasos (solo lectura) |
 | `alinear-rectores-proyecto` | Detecta y alinea los demás archivos rectores con los cambios, antes de consolidar |
 | `consolidar-sesion-proyecto` | Registra una decisión aprobada o prepara los tres documentos de continuidad para el cierre |
 | `planificar-cambios` | Genera planes atómicos y verificables, sin implementar |
@@ -24,7 +25,8 @@ Elige por la petición y la evidencia disponible. Las transiciones de esta tabla
 | Solicitud o condición | Acción |
 |---|---|
 | Idea con objetivos abiertos, cambio de alcance incierto o validación conceptual solicitada | Usar descubrimiento en INICIAR, REVISAR o VALIDAR. Leer primero lo que el proyecto ya resolvió. |
-| Recuperar el estado de una sesión anterior | Usar `retomar-sesion-proyecto` en lectura. |
+| Reconstruir el contexto completo de una sesión anterior o al cambiar de agente | Usar `retomar-sesion-proyecto` en lectura. |
+| Saber en qué estamos, qué falta o qué sigue, en cualquier momento del trabajo | Usar `enfocar-tareas-proyecto` en lectura. |
 | Diseñar un cambio suficientemente definido | Usar `planificar-cambios` y el contrato de planificación local. |
 | Ejecutar un plan aprobado o una corrección acotada ya definida | Usar `ingenieria-software` dentro de lo autorizado. Reabrir solo la decisión que impide avanzar. |
 | Evaluar pertinencia y coherencia de documentos / auditar comportamiento técnico | Elegir `auditar-contratos-proyecto` para documentos o `auditoria-software` para código. Un hallazgo puede justificar una propuesta posterior. |
