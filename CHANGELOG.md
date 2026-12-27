@@ -12,6 +12,7 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 
 - Dominio `skills/skill-globales/`: fuente única de las skills globales que todo agente debe tener (8 skills), con `README.md` y el script `sincronizar_skills_en_proyecto.ps1`, que las copia a `.agents/`, `.claude/` y `.gemini/` (versionadas) o al perfil de usuario.
 - Skill `alinear-rectores-proyecto`: detecta y alinea los archivos rectores con los cambios desde el último corte, antes de consolidar la sesión.
+- Skill global `enfocar-tareas-proyecto`: mantiene el foco durante el trabajo con un tablero en `docs/BOARD.md` (un objetivo por ciclo, pocas tareas, una en curso, cierre con evidencia y bandeja para lo nuevo). El README de `skill-globales` la registra y la delimita frente a `retomar-sesion-proyecto`.
 - `.editorconfig` y `.gitattributes` (LF y UTF-8 sin BOM) y la sección «Flujo de cierre» en `AGENTS.md`.
 - `.gitignore` en la raíz (secretos y configuración local, artefactos generados, bases locales, entornos, herramientas locales y archivos del sistema).
 - Dominio `skills/emprendimiento/`: enrutador y cinco skills (descubrir oportunidad, evaluar monetización de corto plazo y negocio de mediano plazo, validar oportunidad comercial y definir MVP), cada una con formato de salida.
