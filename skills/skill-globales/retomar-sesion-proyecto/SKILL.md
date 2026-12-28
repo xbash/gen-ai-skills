@@ -29,7 +29,7 @@ Localizar y leer, cuando existan, en este orden funcional:
 - `docs/HANDOFF.md`: punto de interrupción, pendientes y bloqueos.
 - `docs/CONTEXT.md`: descripción y estado técnico vigente.
 - Plan vigente según el contrato local (`docs/PLAN.md` por defecto): acciones, dependencias y criterios de verificación.
-- `docs/BOARD.md`: tablero del ciclo de trabajo, con objetivo, tarea en curso, tareas por hacer, bloqueadas y bandeja. Es opcional: su ausencia no es una carencia de continuidad.
+- `docs/seguimiento/BOARD.md` (o `docs/BOARD.md` en proyectos que no lo han movido): tablero del ciclo de trabajo, con objetivo, tarea en curso, tareas por hacer, bloqueadas y bandeja. Es opcional: su ausencia no es una carencia de continuidad.
 - `README.md`: alcance, estructura y operación del proyecto.
 - `CHANGELOG.md`: cambios registrados más recientes.
 

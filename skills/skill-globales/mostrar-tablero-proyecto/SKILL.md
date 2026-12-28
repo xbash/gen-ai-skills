@@ -1,20 +1,20 @@
 ---
 name: mostrar-tablero-proyecto
-description: Genera un tablero Kanban en HTML para revisar las tareas de un proyecto en el navegador, a partir de docs/BOARD.md y del historial de Git. Muestra la sesión de hoy y las columnas backlog, pendientes, en proceso, bloqueadas y terminadas. Usar cuando se pida ver, abrir, generar o actualizar el tablero visual, el kanban o el estado de las tareas en HTML. No usar para crear, mover o cerrar tareas (enfocar-tareas-proyecto).
+description: Genera un tablero Kanban en HTML para revisar las tareas de un proyecto en el navegador, a partir de docs/seguimiento/BOARD.md y del historial de Git. Muestra la sesión de hoy y las columnas backlog, pendientes, en proceso, bloqueadas y terminadas. Usar cuando se pida ver, abrir, generar o actualizar el tablero visual, el kanban o el estado de las tareas en HTML. No usar para crear, mover o cerrar tareas (enfocar-tareas-proyecto).
 ---
 
 # Mostrar tablero de proyecto
 
 ## Objetivo
 
-Dar una vista del trabajo que se pueda revisar en el navegador. Las tareas viven en un solo lugar, `docs/BOARD.md`; el HTML se genera desde ahí y nunca se edita a mano.
+Dar una vista del trabajo que se pueda revisar en el navegador. Las tareas viven en un solo lugar, el tablero `docs/seguimiento/BOARD.md`; el HTML se genera desde ahí y nunca se edita a mano.
 
-Si el proyecto guarda el tablero en `docs/seguimiento/BOARD.md`, el script usa ese y deja `BOARD.html` a su lado; lo que sigue sobre `docs/BOARD.md` se aplica a esa ruta.
+Si el proyecto todavía tiene el tablero en `docs/BOARD.md`, el script usa ese. En ambos casos deja `BOARD.html` al lado del tablero; lo que sigue llama `BOARD.md` y `BOARD.html` a esas rutas.
 
 ## Procedimiento
 
-1. Fijar la raíz del proyecto y comprobar que existe `docs/BOARD.md`. Si falta, decirlo y proponer crearlo con `enfocar-tareas-proyecto`; no inventar tareas.
-2. Si durante la sesión cambió alguna tarea y el tablero no lo refleja, actualizar primero `docs/BOARD.md` con las reglas de `enfocar-tareas-proyecto`.
+1. Fijar la raíz del proyecto y comprobar que existe `BOARD.md`. Si falta, decirlo y proponer crearlo con `enfocar-tareas-proyecto`; no inventar tareas.
+2. Si durante la sesión cambió alguna tarea y el tablero no lo refleja, actualizar primero `BOARD.md` con las reglas de `enfocar-tareas-proyecto`.
 3. Ejecutar el script de esta skill con Python 3.10 o superior; no necesita paquetes:
 
    ```text
@@ -22,11 +22,11 @@ Si el proyecto guarda el tablero en `docs/seguimiento/BOARD.md`, el script usa e
    ```
 
    Sin `--abrir`, solo genera el archivo.
-4. Informar la ruta de `docs/BOARD.html`, el conteo por columna y los avisos que imprima el script.
+4. Informar la ruta de `BOARD.html`, el conteo por columna y los avisos que imprima el script.
 
 ## Qué muestra
 
-| Columna | Sección de `docs/BOARD.md` |
+| Columna | Sección de `BOARD.md` |
 |---|---|
 | Backlog | `## Bandeja` |
 | Pendientes | `### Por hacer` |
@@ -49,7 +49,7 @@ Si el proyecto guarda el tablero en `docs/seguimiento/BOARD.md`, el script usa e
 
 ## Restricciones
 
-- El script solo escribe `docs/BOARD.html`. No hacer commit de ese archivo ni modificar `.gitignore` sin autorización.
-- Corregir un aviso cambia `docs/BOARD.md`: hacerlo solo si el dato consta en el proyecto; si no, preguntar.
+- El script solo escribe `BOARD.html`. No hacer commit de ese archivo ni modificar `.gitignore` sin autorización.
+- Corregir un aviso cambia `BOARD.md`: hacerlo solo si el dato consta en el proyecto; si no, preguntar.
 - El HTML incluye los mensajes de commit y los nombres de archivos sin confirmar. No publicarlo ni enviarlo sin autorización.
 - Al modificar el script, ejecutar `python scripts/probar_tablero.py`.

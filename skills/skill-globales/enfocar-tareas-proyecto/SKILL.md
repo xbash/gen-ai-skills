@@ -1,6 +1,6 @@
 ---
 name: enfocar-tareas-proyecto
-description: Mantiene el foco durante el trabajo en un proyecto con un tablero de tareas en docs/BOARD.md. Divide el objetivo de la sesión en pocas tareas cortas, se trabaja una a la vez, se cierran con evidencia, las ideas nuevas esperan en una bandeja y al terminar se arma el ciclo siguiente. Usar cuando se pida enfocarse, crear o ver el tablero, definir el objetivo de la sesión, cerrar pendientes, anotar una tarea nueva, marcar una como terminada o saber qué sigue. No usar para cargar el contexto y las decisiones de un proyecto al reanudarlo (retomar-sesion-proyecto) ni para diseñar el plan de un cambio (planificar-cambios).
+description: Mantiene el foco durante el trabajo en un proyecto con un tablero de tareas en docs/seguimiento/BOARD.md. Divide el objetivo de la sesión en pocas tareas cortas, se trabaja una a la vez, se cierran con evidencia, las ideas nuevas esperan en una bandeja y al terminar se arma el ciclo siguiente. Usar cuando se pida enfocarse, crear o ver el tablero, definir el objetivo de la sesión, cerrar pendientes, anotar una tarea nueva, marcar una como terminada o saber qué sigue. No usar para cargar el contexto y las decisiones de un proyecto al reanudarlo (retomar-sesion-proyecto) ni para diseñar el plan de un cambio (planificar-cambios).
 ---
 
 # Enfocar tareas de proyecto
@@ -9,7 +9,7 @@ description: Mantiene el foco durante el trabajo en un proyecto con un tablero d
 
 Ayudar a una persona que trabaja sola a terminar lo que empieza: un objetivo alcanzable, pocas tareas, una en curso y el avance a la vista. El trabajo avanza en ciclos cortos: definir, hacer, cerrar y volver a definir.
 
-El tablero es `docs/BOARD.md`, en la raíz del proyecto en que se trabaja. Guarda solo el ciclo de trabajo. El plan del proyecto sigue en `PLAN.md` y las decisiones en `DECISIONS.md`: el tablero los cita, no los copia ni los modifica.
+El tablero es `docs/seguimiento/BOARD.md`, en la raíz del proyecto en que se trabaja. Si el proyecto todavía lo tiene en `docs/BOARD.md`, se sigue usando esa ruta y no se crea otro; donde este texto dice «tablero», se refiere a la ruta en uso. Guarda solo el ciclo de trabajo. El plan del proyecto sigue en `PLAN.md` y las decisiones en `DECISIONS.md`: el tablero los cita, no los copia ni los modifica.
 
 ## Reglas del ciclo
 
@@ -107,7 +107,7 @@ Reconocer lo logrado con hechos («3 de 4, el login ya funciona»), sin elogios 
 
 ## Restricciones
 
-- Para llevar el tablero, escribir únicamente en `docs/BOARD.md` y crear `docs/` si falta. Los demás archivos cambian solo al ejecutar una tarea que el usuario haya pedido. No hacer commit del tablero ni modificar los documentos de continuidad.
+- Para llevar el tablero, escribir únicamente en el tablero y crear `docs/seguimiento/` si falta. Los demás archivos cambian solo al ejecutar una tarea que el usuario haya pedido. No hacer commit del tablero ni modificar los documentos de continuidad.
 - El tablero ordena el trabajo, no lo autoriza: ejecutar una tarea sigue las instrucciones del proyecto y lo que el usuario haya pedido. Si requiere permiso, anotarlo en la propia tarea y pedirlo al llegar a ella.
 - No inventar tareas, evidencia, plazos ni resultados.
 - No escribir credenciales, datos personales ni rutas privadas en el tablero.

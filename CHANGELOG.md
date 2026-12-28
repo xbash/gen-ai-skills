@@ -23,6 +23,7 @@ Registrar cambios públicos o cambios verificables de comportamiento o documenta
 
 ### Changed
 
+- El tablero de las skills globales pasa por defecto a `docs/seguimiento/BOARD.md`: `enfocar-tareas-proyecto` lo crea ahí, y `retomar-sesion-proyecto`, `consolidar-sesion-proyecto` y `mostrar-tablero-proyecto` lo leen ahí; los proyectos que aún lo tienen en `docs/BOARD.md` siguen usando esa ruta.
 - `academia` se organiza por tareas en `notebooks/`, `tesis-mti/` y `evaluacion-cruzada-tesis/`; el router distingue sus bases y condiciones de carga.
 - Las instrucciones existentes de notebooks se trasladan a `academia/notebooks/` y se actualizan las referencias activas del README raíz.
 

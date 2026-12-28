@@ -44,7 +44,7 @@ Para saber qué debe contener cada artefacto, lee `assets/contenido-artefactos.m
 
 ## Procedimiento
 
-1. **Ubicar el proyecto.** Determinar la raíz. No releer instrucciones del proyecto ya cargadas en el contexto. Leer completo `HANDOFF.md`. De `CONTEXT.md` y `DECISIONS.md`, listar primero los encabezados (`grep -n '^#'`) y leer solo las secciones afectadas por la sesión; en `DECISIONS.md`, siempre las propuestas pendientes y el último identificador. Si existe `docs/BOARD.md`, leerlo completo.
+1. **Ubicar el proyecto.** Determinar la raíz. No releer instrucciones del proyecto ya cargadas en el contexto. Leer completo `HANDOFF.md`. De `CONTEXT.md` y `DECISIONS.md`, listar primero los encabezados (`grep -n '^#'`) y leer solo las secciones afectadas por la sesión; en `DECISIONS.md`, siempre las propuestas pendientes y el último identificador. Si existe el tablero (`docs/seguimiento/BOARD.md` o, si no, `docs/BOARD.md`), leerlo completo.
 2. **Reunir y clasificar evidencia.** Usar `git log` y `git diff --stat` desde el commit de corte del handoff, y lo ya visto en la sesión; no releer archivos ya leídos ni correr pruebas si no hubo cambios de código. Clasificar en: decisión aprobada, propuesta sin aprobar, cambio realizado, resultado verificado y afirmación no verificada. Sólo lo que afecta el trabajo futuro pasa a los artefactos.
    Si hay tablero, contrastar sus tareas con los archivos y trasladarlas así:
    - Terminadas: cuentan como resultado verificado solo si su evidencia se comprueba.
@@ -58,7 +58,7 @@ Para saber qué debe contener cada artefacto, lee `assets/contenido-artefactos.m
 
 - Si el proyecto tiene componentes con documentación propia (por ejemplo, una carpeta por fase), esta skill consolida solo los artefactos de la raíz; los demás rectores se alinean con `alinear-rectores-proyecto`.
 - Se escriben **solamente** `docs/CONTEXT.md`, `docs/DECISIONS.md` y `docs/HANDOFF.md`. Los demás archivos rectores (`README.md`, `AGENTS.md`, `VERSION`, `CHANGELOG.md`, `docs/EVALUATION.md`, `docs/DATA.md`, `docs/MODEL.md`, `docs/RISKS.md`, entre otros) no se modifican: su actualización requiere autorización propia.
-- El tablero `docs/BOARD.md` se lee, pero no se modifica ni se crea: lo actualiza `enfocar-tareas-proyecto`. Si quedó desactualizado, declararlo en «Salida».
+- El tablero (`docs/seguimiento/BOARD.md` o `docs/BOARD.md`) se lee, pero no se modifica ni se crea: lo actualiza `enfocar-tareas-proyecto`. Si quedó desactualizado, declararlo en «Salida».
 - No se implementan cambios del proyecto durante la consolidación (código, datos, configuración).
 - No se hacen commits, envíos ni borrados; no se instalan paquetes.
 - No se presenta como hecho lo que no se verificó, ni como decisión lo que no se aprobó.
