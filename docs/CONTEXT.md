@@ -1,7 +1,7 @@
 # CONTEXT — Estado actual del repositorio
 
 Fecha de corte: 2026-12-27 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; último commit verificado `ca66b82` (skill del tablero, SG-33); esta consolidación va en el commit siguiente (`docs/HANDOFF.md`). El PR #4 (rama `skill-enfocar-tareas-proyecto`, commits `7b154d5` y `977090c`) se fusionó el 2026-12-27 con merge commit `08a6e3b` y publicó solo la skill `enfocar-tareas-proyecto`; la rama se borró en local y en GitHub. Esos dos commits son copias (cherry-pick) de `9364722` y `8b1815e`, por lo que en `main` local la skill aparece dos veces en el historial con el mismo contenido. El PR #3 (rama `arquitectura-soluciones-roles`, commits `c2a69ce` y `13ed1a3`) se fusionó con merge commit `b4c9b2f`, que conserva sus hashes; la rama se borró en local y en GitHub. `04294d7` ignora `.claude/settings.json` (SG-25) y `4e61601` lo registra en `CHANGELOG.md`; `7adcb7a` consolida la homologación de roles y `3082c8d` corrige en `docs/HANDOFF.md` la nota sobre CRLF; `c704d03` consolida las pruebas de los subagentes y `ab96980` agrega a `consolidar-sesion-proyecto` la regla del envío al remoto (SG-27). El PR #2 se fusionó por rebase el 2026-12-16: `22283d7`, `b516182`, `87656e5` y `65ffaaa` pasaron a `ca98fdc`, `672500f`, `91cf0a2` y `121fabc`.
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; último commit verificado `58df136` (consolidación de SG-33), publicado el 2026-12-27 junto con `ca66b82`; esta consolidación va en el commit siguiente (`docs/HANDOFF.md`). El PR #4 (rama `skill-enfocar-tareas-proyecto`, commits `7b154d5` y `977090c`) se fusionó el 2026-12-27 con merge commit `08a6e3b` y publicó solo la skill `enfocar-tareas-proyecto`; la rama se borró en local y en GitHub. Esos dos commits son copias (cherry-pick) de `9364722` y `8b1815e`, por lo que en `main` local la skill aparece dos veces en el historial con el mismo contenido. El PR #3 (rama `arquitectura-soluciones-roles`, commits `c2a69ce` y `13ed1a3`) se fusionó con merge commit `b4c9b2f`, que conserva sus hashes; la rama se borró en local y en GitHub. `04294d7` ignora `.claude/settings.json` (SG-25) y `4e61601` lo registra en `CHANGELOG.md`; `7adcb7a` consolida la homologación de roles y `3082c8d` corrige en `docs/HANDOFF.md` la nota sobre CRLF; `c704d03` consolida las pruebas de los subagentes y `ab96980` agrega a `consolidar-sesion-proyecto` la regla del envío al remoto (SG-27). El PR #2 se fusionó por rebase el 2026-12-16: `22283d7`, `b516182`, `87656e5` y `65ffaaa` pasaron a `ca98fdc`, `672500f`, `91cf0a2` y `121fabc`.
 
 ## Proyecto activo
 
@@ -63,7 +63,7 @@ Biblioteca modular de instrucciones para asistentes de IA, con dominios bajo `sk
 
 ## Estado del árbol de trabajo
 
-`git status` (2026-12-27): limpio en `ca66b82`, además de esta consolidación. La rama local `skill-mostrar-tablero-proyecto`, ya integrada en `main`, sigue sin borrar.
+`git status` (2026-12-27): limpio en `58df136`, además de esta consolidación. Única rama: `main`.
 
 - El archivo local `auditoria_skill_mrti_resultado.md` (SG-18) ya no existe en disco.
 - **Ignorados:** `setup-skills/` (SG-23) y `.claude/settings.json` y `settings.local.json` (SG-25).

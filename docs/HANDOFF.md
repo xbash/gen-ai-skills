@@ -1,7 +1,7 @@
 # HANDOFF — Punto de entrada para la siguiente sesión
 
 Fecha de corte: 2026-12-27 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; último commit verificado `ca66b82` (skill del tablero, SG-33); esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; último commit verificado `58df136` (consolidación de SG-33); esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
 
 ## Estado actual
 
@@ -17,7 +17,7 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 - Cuatro roles en `AGENTS.md` y en el workflow v1.1 (SG-24); subagentes `planificador`, `ejecutor` y `revisor` en `~/.claude/agents/`, probados en Claude Code con una tarea corta cada uno: respetaron su rol (detalle en `docs/CONTEXT.md`); el modelo efectivo de cada uno no se comprobó.
 - Flujo de cierre probado en `mgtr-ti-tesis-v43` (2026-12-19): consolidación, commit `1f13ee9`, `precheck-publica-repo` sin hallazgos críticos ni altos y push, cada paso autorizado. La prueba mostró que la consolidación anterior de ese proyecto afirmaba «2 commits sin subir», falso tras el push; de ahí la regla SG-27 en `consolidar-sesion-proyecto` (`ab96980`).
 - Rectores alineados (ALR-01 a ALR-11): `git grep` sin rutas antiguas de `prompts/` ni la sección «Selección eficiente», `git diff --check` limpio y LF en los archivos tocados. Solo validación estática.
-- Publicado: `precheck-publica-repo` sin hallazgos bloqueantes; PR #3 fusionado con merge commit `b4c9b2f` (conserva `c2a69ce` y `13ed1a3`); rama borrada.
+- Publicado hasta `58df136` (2026-12-27): `precheck-publica-repo` sin hallazgos críticos, altos ni medios en los dos commits de SG-33. En el historial antiguo se buscó solo por nombre de archivo, no por contenido.
 - Roles homologados en Codex CLI y Antigravity (SG-26): reglas globales, subagentes por rol y modelo por defecto de la sesión principal (Astra High, Carbon High).
 - Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-33); evidencia en [CONTEXT.md](CONTEXT.md).
 
@@ -29,7 +29,7 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 
 ## Próximas acciones
 
-1. **Publicar `main`** (requiere autorización): incluye `ca66b82` y esta consolidación. Antes, `precheck-publica-repo`. Cierre: `main` igual a `origin/main` y árbol limpio.
+1. **Publicar esta consolidación** (requiere autorización): commit y push de `main`. Cierre: `main` igual a `origin/main` y árbol limpio.
 2. **Cerrar un ciclo con la versión nueva de `enfocar-tareas-proyecto`** y retomar un proyecto con el tablero abierto. Cierre: `docs/BOARD.md` conserva las tareas terminadas, `mostrar-tablero-proyecto` las muestra y `retomar-sesion-proyecto` propone continuar la tarea en curso.
 3. **Probar los procedimientos de `oracle-dba-admin` en un ambiente no productivo** (usuario). Cierre: los módulos usados en producción tienen sus comandos ejecutados.
 4. **Verificar R1 y R2** con el revisor. Su texto no está en el repositorio: recuperar el informe de esa revisión o repetirla completa. Cierre: puerta `APROBADO`.
