@@ -1,24 +1,25 @@
 # HANDOFF — Punto de entrada para la siguiente sesión
 
 Fecha de corte: 2026-12-27 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; último commit verificado `c5da3f8` (consolidación de SG-31); esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; último commit verificado `ca66b82` (skill del tablero, SG-33); esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
 
 ## Estado actual
 
-- Skill global nueva `enfocar-tareas-proyecto` (SG-29): tablero de trabajo por ciclos en `docs/BOARD.md`. Probada con una simulación de seis turnos, antes de los últimos ajustes de redacción; sin uso en un proyecto real. Publicada sola en el PR #4, fusionado con merge commit `08a6e3b` (SG-30); rama borrada.
-- `retomar-sesion-proyecto` y `consolidar-sesion-proyecto` leen el tablero si existe (SG-31, `e863d59`). Solo comprobación estática.
-- Perfil sincronizado el 2026-12-27 en los tres destinos; segunda ejecución sin diferencias (33 copias). Reiniciar la sesión del agente para usar las copias nuevas.
+- Skill global nueva `mostrar-tablero-proyecto` (SG-33, `ca66b82`): Kanban de solo lectura en `docs/BOARD.html`, generado con Python sin dependencias. Sus 10 pruebas pasan; leyó completos los tableros de cinco proyectos y se revisó en navegador a 1440 y 390 px (detalle en `docs/CONTEXT.md`).
+- `enfocar-tareas-proyecto` (SG-29) ya se usa en cinco proyectos; en uno se cerró un ciclo completo y su traspaso recogió las tareas abiertas. Desde `ca66b82` conserva las tareas terminadas al cerrar un ciclo; ese ajuste aún no se ha usado en un cierre.
+- `retomar-sesion-proyecto` y `consolidar-sesion-proyecto` leen el tablero si existe (SG-31, `e863d59`). La segunda ya recogió un tablero abierto en un proyecto real; la primera solo tiene comprobación estática.
+- Perfil sincronizado el 2026-12-27 en los tres destinos; segunda ejecución sin diferencias (36 copias). Reiniciar la sesión del agente para usar las copias nuevas.
 - Dominio nuevo `skills/oracle-dba-admin/` (SG-28, commit `e28f0d2`): router, base, checklist y ocho módulos para Oracle 19c. Solo validación estática y revisión por agente; ningún comando ejecutado contra una base (detalle en `docs/CONTEXT.md`).
 - Dominio nuevo `skills/arquitectura-soluciones/` (SG-20).
 - `prompts/` reorganizado en `ajusta-skills/`, `audita-dominios/`, `audita-skills/` y `audita-skills2/` (SG-21); se eliminaron los prompts antiguos.
-- Cinco skills globales retiradas (SG-22); con la nueva son 11. `consolidar-sesion-proyecto` vuelve a no tener `model:` (coincide con `HEAD`).
+- Cinco skills globales retiradas (SG-22); con las dos nuevas son 12. `consolidar-sesion-proyecto` vuelve a no tener `model:` (coincide con `HEAD`).
 - `setup-skills/` y `.claude/settings.json` ignorados (SG-23, SG-25).
 - Cuatro roles en `AGENTS.md` y en el workflow v1.1 (SG-24); subagentes `planificador`, `ejecutor` y `revisor` en `~/.claude/agents/`, probados en Claude Code con una tarea corta cada uno: respetaron su rol (detalle en `docs/CONTEXT.md`); el modelo efectivo de cada uno no se comprobó.
 - Flujo de cierre probado en `mgtr-ti-tesis-v43` (2026-12-19): consolidación, commit `1f13ee9`, `precheck-publica-repo` sin hallazgos críticos ni altos y push, cada paso autorizado. La prueba mostró que la consolidación anterior de ese proyecto afirmaba «2 commits sin subir», falso tras el push; de ahí la regla SG-27 en `consolidar-sesion-proyecto` (`ab96980`).
 - Rectores alineados (ALR-01 a ALR-11): `git grep` sin rutas antiguas de `prompts/` ni la sección «Selección eficiente», `git diff --check` limpio y LF en los archivos tocados. Solo validación estática.
 - Publicado: `precheck-publica-repo` sin hallazgos bloqueantes; PR #3 fusionado con merge commit `b4c9b2f` (conserva `c2a69ce` y `13ed1a3`); rama borrada.
 - Roles homologados en Codex CLI y Antigravity (SG-26): reglas globales, subagentes por rol y modelo por defecto de la sesión principal (Astra High, Carbon High).
-- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-32); evidencia en [CONTEXT.md](CONTEXT.md).
+- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-33); evidencia en [CONTEXT.md](CONTEXT.md).
 
 ## Al retomar
 
@@ -28,8 +29,8 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 
 ## Próximas acciones
 
-1. **Publicar `main`** (autorizado, SG-32): push de `main`, incluido `oracle-dba-admin`. Cierre: `main` igual a `origin/main` y árbol limpio.
-2. **Usar `enfocar-tareas-proyecto` en un proyecto real** (usuario) y ajustar lo que falle; consolidar y retomar ese proyecto con el tablero abierto. Cierre: un ciclo completo cerrado en su `docs/BOARD.md`, y un traspaso que recoge las tareas abiertas.
+1. **Publicar `main`** (requiere autorización): incluye `ca66b82` y esta consolidación. Antes, `precheck-publica-repo`. Cierre: `main` igual a `origin/main` y árbol limpio.
+2. **Cerrar un ciclo con la versión nueva de `enfocar-tareas-proyecto`** y retomar un proyecto con el tablero abierto. Cierre: `docs/BOARD.md` conserva las tareas terminadas, `mostrar-tablero-proyecto` las muestra y `retomar-sesion-proyecto` propone continuar la tarea en curso.
 3. **Probar los procedimientos de `oracle-dba-admin` en un ambiente no productivo** (usuario). Cierre: los módulos usados en producción tienen sus comandos ejecutados.
 4. **Verificar R1 y R2** con el revisor. Su texto no está en el repositorio: recuperar el informe de esa revisión o repetirla completa. Cierre: puerta `APROBADO`.
 5. **Probar los subagentes en Codex CLI y Antigravity** (usuario): una tarea corta por rol. Cierre: cada subagente respeta su rol y se observa qué modelo usó.
