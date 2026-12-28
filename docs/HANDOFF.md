@@ -30,12 +30,11 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 
 ## Próximas acciones
 
-1. **Publicar esta consolidación** (requiere autorización): commit y push de `main`. Cierre: `main` igual a `origin/main` y árbol limpio.
-2. **Cerrar un ciclo con la versión nueva de `enfocar-tareas-proyecto`** y retomar un proyecto con el tablero abierto. Cierre: el tablero (`docs/seguimiento/BOARD.md` o `docs/BOARD.md`) conserva las tareas terminadas, `mostrar-tablero-proyecto` las muestra y `retomar-sesion-proyecto` propone continuar la tarea en curso.
-3. **Probar los procedimientos de `oracle-dba-admin` en un ambiente no productivo** (usuario). Cierre: los módulos usados en producción tienen sus comandos ejecutados.
-4. **Verificar R1 y R2** con el revisor. Su texto no está en el repositorio: recuperar el informe de esa revisión o repetirla completa. Cierre: puerta `APROBADO`.
-5. **Probar los subagentes en Codex CLI y Antigravity** (usuario): una tarea corta por rol. Cierre: cada subagente respeta su rol y se observa qué modelo usó.
-6. **Observar SG-27** en la próxima consolidación de otro proyecto con envío pendiente. Cierre: el traspaso no afirma un estado del remoto que el envío deje obsoleto.
+1. **Cerrar un ciclo con la versión nueva de `enfocar-tareas-proyecto`** y retomar un proyecto con el tablero abierto. Cierre: el tablero (`docs/seguimiento/BOARD.md` o `docs/BOARD.md`) conserva las tareas terminadas, `mostrar-tablero-proyecto` las muestra y `retomar-sesion-proyecto` propone continuar la tarea en curso.
+2. **Probar los procedimientos de `oracle-dba-admin` en un ambiente no productivo** (usuario). Cierre: los módulos usados en producción tienen sus comandos ejecutados.
+3. **Verificar R1 y R2** con el revisor. Su texto no está en el repositorio: recuperar el informe de esa revisión o repetirla completa. Cierre: puerta `APROBADO`.
+4. **Probar los subagentes en Codex CLI y Antigravity** (usuario): una tarea corta por rol. Cierre: cada subagente respeta su rol y se observa qué modelo usó.
+5. **Observar SG-27** en la próxima consolidación de otro proyecto con envío pendiente. Cierre: el traspaso no afirma un estado del remoto que el envío deje obsoleto.
 
 ## Riesgos, bloqueos y discrepancias
 
