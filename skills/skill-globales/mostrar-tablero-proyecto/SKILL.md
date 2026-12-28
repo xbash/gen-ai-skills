@@ -9,6 +9,8 @@ description: Genera un tablero Kanban en HTML para revisar las tareas de un proy
 
 Dar una vista del trabajo que se pueda revisar en el navegador. Las tareas viven en un solo lugar, `docs/BOARD.md`; el HTML se genera desde ahí y nunca se edita a mano.
 
+Si el proyecto guarda el tablero en `docs/seguimiento/BOARD.md`, el script usa ese y deja `BOARD.html` a su lado; lo que sigue sobre `docs/BOARD.md` se aplica a esa ruta.
+
 ## Procedimiento
 
 1. Fijar la raíz del proyecto y comprobar que existe `docs/BOARD.md`. Si falta, decirlo y proponer crearlo con `enfocar-tareas-proyecto`; no inventar tareas.

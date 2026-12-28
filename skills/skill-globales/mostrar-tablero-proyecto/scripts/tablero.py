@@ -1,6 +1,6 @@
-"""Genera docs/BOARD.html, un Kanban para revisar en el navegador, a partir de docs/BOARD.md.
+"""Genera BOARD.html, un Kanban para revisar en el navegador, junto al BOARD.md del proyecto.
 
-Solo lee docs/BOARD.md y el historial de Git; el HTML funciona sin red. Uso: python tablero.py [proyecto] [--abrir]
+Busca docs/seguimiento/BOARD.md y, si no existe, docs/BOARD.md. Solo lee ese archivo y el historial de Git; el HTML funciona sin red. Uso: python tablero.py [proyecto] [--abrir]
 """
 
 import argparse
@@ -97,7 +97,7 @@ def orden(raiz, *args):
 
 def leer_git(raiz, dia):
     """Commits del día en la rama actual y archivos sin commit, solo de esta carpeta; None si no hay Git."""
-    cambios = orden(raiz, "status", "--short", "--", ".", ":(exclude)docs/BOARD.html")
+    cambios = orden(raiz, "status", "--short", "--", ".", ":(exclude)docs/BOARD.html", ":(exclude)docs/seguimiento/BOARD.html")
     if cambios is None:
         return None
     registro = orden(raiz, "log", f"--since={dia} 00:00:00", f"--until={dia} 23:59:59", "--date=format:%H:%M", "--format=%h%x09%cd%x09%s", "--", ".")
@@ -182,7 +182,7 @@ def pagina(proyecto, t, git, ahora):
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tablero · {html.escape(proyecto)}</title><style>{CSS}</style></head><body>
 <h1>{html.escape(proyecto)}</h1>
-<p class="sub">Generado el {ahora:%d-%m-%Y a las %H:%M} desde docs/BOARD.md. Es una vista: los cambios se hacen en ese archivo.</p>
+<p class="sub">Generado el {ahora:%d-%m-%Y a las %H:%M} desde BOARD.md. Es una vista: los cambios se hacen en ese archivo.</p>
 <div class="caja">{objetivo}</div>
 <div class="caja"><h2>Sesión de hoy, {ahora:%d-%m-%Y}</h2><div class="dia">{sesion(t, git, ahora.date())}</div></div>
 {avisos}<main class="tablero">{tablero}</main>
@@ -198,7 +198,10 @@ def main():
     ap.add_argument("--abrir", action="store_true", help="abrir el resultado en el navegador")
     args = ap.parse_args()
     raiz = Path(args.proyecto).resolve()
-    origen, salida = raiz / "docs/BOARD.md", raiz / "docs/BOARD.html"
+    carpeta = raiz / "docs/seguimiento"
+    if not (carpeta / "BOARD.md").is_file():
+        carpeta = raiz / "docs"
+    origen, salida = carpeta / "BOARD.md", carpeta / "BOARD.html"
     try:
         t = leer(origen.read_text(encoding="utf-8-sig"))
         ahora = datetime.now()

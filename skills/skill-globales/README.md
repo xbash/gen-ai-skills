@@ -28,7 +28,7 @@ Elige por la petición y la evidencia disponible. Las transiciones de esta tabla
 | Idea con objetivos abiertos, cambio de alcance incierto o validación conceptual solicitada | Usar descubrimiento en INICIAR, REVISAR o VALIDAR. Leer primero lo que el proyecto ya resolvió. |
 | Cargar el contexto y las decisiones de un proyecto al reanudarlo o cambiar de agente | Usar `retomar-sesion-proyecto` en lectura. |
 | Enfocarse durante el trabajo: definir el objetivo de la sesión, cerrar tareas y anotar las nuevas | Usar `enfocar-tareas-proyecto`. Escribe solo en `docs/BOARD.md`. |
-| Ver las tareas del proyecto en un tablero visual | Usar `mostrar-tablero-proyecto`. Escribe solo `docs/BOARD.html`; requiere Python 3.10 o superior. |
+| Ver las tareas del proyecto en un tablero visual | Usar `mostrar-tablero-proyecto`. Escribe solo `BOARD.html`, junto al tablero (`docs/` o `docs/seguimiento/`); requiere Python 3.10 o superior. |
 | Diseñar un cambio suficientemente definido | Usar `planificar-cambios` y el contrato de planificación local. |
 | Ejecutar un plan aprobado o una corrección acotada ya definida | Usar `ingenieria-software` dentro de lo autorizado. Reabrir solo la decisión que impide avanzar. |
 | Evaluar pertinencia y coherencia de documentos / auditar comportamiento técnico | Elegir `auditar-contratos-proyecto` para documentos o `auditoria-software` para código. Un hallazgo puede justificar una propuesta posterior. |

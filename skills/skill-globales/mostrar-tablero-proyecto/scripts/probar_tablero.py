@@ -109,6 +109,16 @@ class Pruebas(unittest.TestCase):
             self.assertNotIn(b"\r", salida)
             self.assertIn("Sin historial de Git", salida.decode())
 
+    def test_tablero_en_seguimiento(self):
+        with tempfile.TemporaryDirectory() as d:
+            carpeta = Path(d) / "docs/seguimiento"
+            carpeta.mkdir(parents=True)
+            (carpeta / "BOARD.md").write_bytes(BUENO.encode())
+            r = subprocess.run([sys.executable, str(Path(tablero.__file__)), d], capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual((r.returncode, r.stderr), (0, ""))
+            self.assertTrue((carpeta / "BOARD.html").exists())
+            self.assertFalse((Path(d) / "docs/BOARD.html").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
