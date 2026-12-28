@@ -45,6 +45,7 @@ Inicio: <AAAA-MM-DD>
 
 ## Ciclos cerrados
 - Ciclo <n> (<fecha>): <resultado logrado>. <x> tareas terminadas
+  - [x] T1 <tarea>. Evidencia: <ruta, commit o confirmación>
 ```
 
 - Numerar las tareas de forma continua entre ciclos y no reutilizar números. Si la tarea ya tiene identificador en el proyecto, añadirlo entre paréntesis.
@@ -85,7 +86,7 @@ Si se bloquea, moverla a «Bloqueadas» con el motivo y tomar otra que no depend
 Un ciclo se cierra cuando se comprueba el objetivo, aunque queden tareas sin hacer, o cuando el usuario lo decide.
 
 1. Resumir en dos o tres líneas qué se logró, en términos de resultado y no de actividad.
-2. Mover a la bandeja lo no terminado, agregar una línea en «Ciclos cerrados» y retirar la sección completa del ciclo.
+2. Mover a la bandeja lo no terminado, agregar una línea en «Ciclos cerrados» con las tareas terminadas y su evidencia como subviñetas, y retirar la sección completa del ciclo.
 3. Revisar la bandeja con el usuario: proponer qué entra en el próximo ciclo, qué espera y qué conviene descartar. Descartar requiere su confirmación.
 4. Proponer el objetivo siguiente o, si termina la sesión, recomendar `consolidar-sesion-proyecto` para que lo pendiente llegue al traspaso.
 
