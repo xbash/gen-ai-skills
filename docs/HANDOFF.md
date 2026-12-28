@@ -62,6 +62,5 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 - **Dependencia diferida.** Cuándo retomar la dependencia de `ingenieria-software` y `auditoria-software` respecto de `skills/ingenieria-software/` (SG-07).
 - **`~/.codex/skills`.** Cuándo retirarlo (SG-09).
 - **Copias retiradas en el perfil.** Si se borran de `~/.claude/skills` y `~/.agents/skills` las copias de `grill-me` y `ponytail`, las únicas que quedan de las cinco skills globales retiradas (`ponytail` también llega por un plugin). El script no las borra.
-- **Tag `geoespacial-v1.0`.** Existe solo en local; su commit `86789ed` ya está en `origin/main`. Decidir si se publica.
 - **`logs/planificacion.jsonl`.** Registro interno de planificación, versionado y ya público; la búsqueda de patrones no halló datos sensibles, pero no se leyó completo. Decidir si se sigue versionando.
 - **Historial público.** Si se reescribe el historial para retirar los datos personales ya publicados (no se recomienda por defecto).
