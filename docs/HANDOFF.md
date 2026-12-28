@@ -1,14 +1,15 @@
 # HANDOFF — Punto de entrada para la siguiente sesión
 
-Fecha de corte: 2026-12-27 (America/Santiago)
-Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; último commit verificado `58df136` (consolidación de SG-33); esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
+Fecha de corte: 2026-12-28 (America/Santiago)
+Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; último commit verificado `eb1ce77` (ruta del tablero, SG-34); esta consolidación va en el commit siguiente. Detalle del árbol en `docs/CONTEXT.md`.
 
 ## Estado actual
 
-- Skill global nueva `mostrar-tablero-proyecto` (SG-33, `ca66b82`): Kanban de solo lectura en `docs/BOARD.html`, generado con Python sin dependencias. Sus 10 pruebas pasan; leyó completos los tableros de cinco proyectos y se revisó en navegador a 1440 y 390 px (detalle en `docs/CONTEXT.md`).
+- El tablero pasa por defecto a `docs/seguimiento/BOARD.md` (SG-34, `73db2db` y `eb1ce77`); los proyectos con `docs/BOARD.md` siguen usando esa ruta. En los textos de las skills el cambio solo tiene comprobación estática.
+- Skill global `mostrar-tablero-proyecto` (SG-33, `ca66b82`): Kanban de solo lectura en `BOARD.html`, junto al tablero, generado con Python sin dependencias. Sus 11 pruebas pasan, incluida la ruta nueva; antes de ese cambio leyó completos los tableros de cinco proyectos y se revisó en navegador a 1440 y 390 px (detalle en `docs/CONTEXT.md`).
 - `enfocar-tareas-proyecto` (SG-29) ya se usa en cinco proyectos; en uno se cerró un ciclo completo y su traspaso recogió las tareas abiertas. Desde `ca66b82` conserva las tareas terminadas al cerrar un ciclo; ese ajuste aún no se ha usado en un cierre.
 - `retomar-sesion-proyecto` y `consolidar-sesion-proyecto` leen el tablero si existe (SG-31, `e863d59`). La segunda ya recogió un tablero abierto en un proyecto real; la primera solo tiene comprobación estática.
-- Perfil sincronizado el 2026-12-27 en los tres destinos; segunda ejecución sin diferencias (36 copias). Reiniciar la sesión del agente para usar las copias nuevas.
+- Perfil sincronizado el 2026-12-28 en los tres destinos; comprobación posterior sin diferencias (36 copias). Reiniciar la sesión del agente para usar las copias nuevas.
 - Dominio nuevo `skills/oracle-dba-admin/` (SG-28, commit `e28f0d2`): router, base, checklist y ocho módulos para Oracle 19c. Solo validación estática y revisión por agente; ningún comando ejecutado contra una base (detalle en `docs/CONTEXT.md`).
 - Dominio nuevo `skills/arquitectura-soluciones/` (SG-20).
 - `prompts/` reorganizado en `ajusta-skills/`, `audita-dominios/`, `audita-skills/` y `audita-skills2/` (SG-21); se eliminaron los prompts antiguos.
@@ -17,9 +18,9 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 - Cuatro roles en `AGENTS.md` y en el workflow v1.1 (SG-24); subagentes `planificador`, `ejecutor` y `revisor` en `~/.claude/agents/`, probados en Claude Code con una tarea corta cada uno: respetaron su rol (detalle en `docs/CONTEXT.md`); el modelo efectivo de cada uno no se comprobó.
 - Flujo de cierre probado en `mgtr-ti-tesis-v43` (2026-12-19): consolidación, commit `1f13ee9`, `precheck-publica-repo` sin hallazgos críticos ni altos y push, cada paso autorizado. La prueba mostró que la consolidación anterior de ese proyecto afirmaba «2 commits sin subir», falso tras el push; de ahí la regla SG-27 en `consolidar-sesion-proyecto` (`ab96980`).
 - Rectores alineados (ALR-01 a ALR-11): `git grep` sin rutas antiguas de `prompts/` ni la sección «Selección eficiente», `git diff --check` limpio y LF en los archivos tocados. Solo validación estática.
-- Publicado hasta `58df136` (2026-12-27): `precheck-publica-repo` sin hallazgos críticos, altos ni medios en los dos commits de SG-33. En el historial antiguo se buscó solo por nombre de archivo, no por contenido.
+- Publicado hasta `eb1ce77` (2026-12-28): `precheck-publica-repo` sin hallazgos críticos, altos ni medios. En el historial se buscó por nombre de archivo y por formatos conocidos de tokens y llaves privadas; no se buscaron contraseñas en texto libre.
 - Roles homologados en Codex CLI y Antigravity (SG-26): reglas globales, subagentes por rol y modelo por defecto de la sesión principal (Astra High, Carbon High).
-- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-33); evidencia en [CONTEXT.md](CONTEXT.md).
+- Decisiones en [DECISIONS.md](DECISIONS.md) (SG-01 a SG-34); evidencia en [CONTEXT.md](CONTEXT.md).
 
 ## Al retomar
 
@@ -30,7 +31,7 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 ## Próximas acciones
 
 1. **Publicar esta consolidación** (requiere autorización): commit y push de `main`. Cierre: `main` igual a `origin/main` y árbol limpio.
-2. **Cerrar un ciclo con la versión nueva de `enfocar-tareas-proyecto`** y retomar un proyecto con el tablero abierto. Cierre: `docs/BOARD.md` conserva las tareas terminadas, `mostrar-tablero-proyecto` las muestra y `retomar-sesion-proyecto` propone continuar la tarea en curso.
+2. **Cerrar un ciclo con la versión nueva de `enfocar-tareas-proyecto`** y retomar un proyecto con el tablero abierto. Cierre: el tablero (`docs/seguimiento/BOARD.md` o `docs/BOARD.md`) conserva las tareas terminadas, `mostrar-tablero-proyecto` las muestra y `retomar-sesion-proyecto` propone continuar la tarea en curso.
 3. **Probar los procedimientos de `oracle-dba-admin` en un ambiente no productivo** (usuario). Cierre: los módulos usados en producción tienen sus comandos ejecutados.
 4. **Verificar R1 y R2** con el revisor. Su texto no está en el repositorio: recuperar el informe de esa revisión o repetirla completa. Cierre: puerta `APROBADO`.
 5. **Probar los subagentes en Codex CLI y Antigravity** (usuario): una tarea corta por rol. Cierre: cada subagente respeta su rol y se observa qué modelo usó.
@@ -61,4 +62,6 @@ Repositorio: `<ruta-local>\gen-ai-skills-root\gen-ai-skills`. Rama `main`; últi
 - **Dependencia diferida.** Cuándo retomar la dependencia de `ingenieria-software` y `auditoria-software` respecto de `skills/ingenieria-software/` (SG-07).
 - **`~/.codex/skills`.** Cuándo retirarlo (SG-09).
 - **Copias retiradas en el perfil.** Si se borran de `~/.claude/skills` y `~/.agents/skills` las copias de `grill-me` y `ponytail`, las únicas que quedan de las cinco skills globales retiradas (`ponytail` también llega por un plugin). El script no las borra.
+- **Tag `geoespacial-v1.0`.** Existe solo en local; su commit `86789ed` ya está en `origin/main`. Decidir si se publica.
+- **`logs/planificacion.jsonl`.** Registro interno de planificación, versionado y ya público; la búsqueda de patrones no halló datos sensibles, pero no se leyó completo. Decidir si se sigue versionando.
 - **Historial público.** Si se reescribe el historial para retirar los datos personales ya publicados (no se recomienda por defecto).
